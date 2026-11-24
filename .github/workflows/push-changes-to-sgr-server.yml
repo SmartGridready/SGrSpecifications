@@ -4,20 +4,17 @@ on:
   push:
     branches:
       - 'master'
-    paths:
-      - 'SchemaDatabase/**'
-      - 'XMLInstances/**'
 jobs:
   upload:
     runs-on: ubuntu-latest
     name: Push uploaded files to SGr server
     steps:
-    - uses: actions/checkout@v7
+    - uses: actions/checkout@v3
       with:
         fetch-depth: 0
 
     - name: Get changed files
-      uses: tj-actions/changed-files@v47
+      uses: tj-actions/changed-files@v46
       with:
         fetch_depth: 1
         output_renamed_files_as_deleted_and_added: 'true'
