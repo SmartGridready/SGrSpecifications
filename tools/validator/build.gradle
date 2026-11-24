@@ -5,28 +5,15 @@ plugins {
 }
 
 repositories {
-    mavenLocal()
     mavenCentral()
     gradlePluginPortal()
-
-    maven {
-        url = "https://nexus.library.smartgridready.ch/repository/maven-releases/"
-        mavenContent {
-            releasesOnly()
-        }
-    }
-    maven {
-        url = "https://nexus.library.smartgridready.ch/repository/maven-snapshots/"
-        mavenContent {
-            snapshotsOnly()
-        }
-    }
 }
 
 def xsdPath = "../../SchemaDatabase/SGr"
+def specPath = "../.."
 
 application {
-    mainClass.set('validator.CheckDeviceStructure')
+    mainClass.set('validator.DefaultMain')
 }
 
 java {
@@ -55,3 +42,14 @@ dependencies {
 tasks.withType(JavaCompile) {
     options.encoding = 'UTF-8'
 }
+
+tasks.withType(JavaExec) {
+    classpath = sourceSets.main.runtimeClasspath
+    args = [layout.projectDirectory.dir(specPath).asFile.canonicalPath]
+}
+
+task checkDeviceStructure(type: JavaExec) {
+    mainClass.set('validator.CheckDeviceStructure')
+}
+
+defaultTasks 'checkDeviceStructure'

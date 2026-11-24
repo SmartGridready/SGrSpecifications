@@ -2,6 +2,7 @@ package validator;
 
 import java.io.File;
 import java.io.FilenameFilter;
+import java.nio.file.Paths;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.HashMap;
@@ -9,23 +10,11 @@ import java.util.List;
 
 import com.smartgridready.ns.v0.*;
 
-import jakarta.xml.bind.JAXBContext;
 import jakarta.xml.bind.JAXBElement;
-import jakarta.xml.bind.JAXBException;
 import jakarta.xml.bind.Unmarshaller;
-
-import javax.xml.validation.Schema;
-import javax.xml.validation.SchemaFactory;
-
-import org.xml.sax.SAXException;
-
-import javax.xml.XMLConstants;
-
+import validator.xml.XmlUnmarshaller;
 
 public class CheckDeviceStructure {
-    // TODO make paths configurable
-    private static final String SPEC_PATH = "../../";
-    private static final String SPEC_PACKAGE = "com.smartgridready.ns.v0";
 
     private static final String UNDEFINED_VALUE = "UNDEFINED";
 
@@ -33,19 +22,16 @@ public class CheckDeviceStructure {
     private static final HashMap<String, List<FunctionalProfileFrame>> funcProfiles = new HashMap<>();
 
     public static void main(String[] args) {
+        final String specBasePath = (args.length > 0) ? args[0] : "";
+        System.out.println("Base path = " + specBasePath);
+
         try {
-            // create a JAXBContext capable of handling classes generated from XSD
-            JAXBContext jaxbContext = JAXBContext.newInstance(SPEC_PACKAGE);
-
-            // create XSD
-            Schema xsd = createXmlSchema();
-
             // create Unmarshaller
-            Unmarshaller nonValidatingUnmarshaller = createXmlUnmarshaller(jaxbContext);
-            Unmarshaller validatingUnmarshaller = createXmlUnmarshaller(jaxbContext, xsd);
+            Unmarshaller nonValidatingUnmarshaller = XmlUnmarshaller.create(false);
+            Unmarshaller validatingUnmarshaller = XmlUnmarshaller.create(false);
 
             // parse generic attributes
-            for (File file : new File(SPEC_PATH + "XMLInstances/GenericAttributes").listFiles(new FilenameFilter() {
+            for (File file : Paths.get(specBasePath, "XMLInstances", "GenericAttributes").toFile().listFiles(new FilenameFilter() {
                 @Override
                 public boolean accept(File dir, String name) {
                     return name.endsWith(".xml");
@@ -102,7 +88,8 @@ public class CheckDeviceStructure {
             System.out.flush();
 
             // parse functional profile definitions
-            for (File file : new File(SPEC_PATH + "XMLInstances/FuncProfiles").listFiles(new FilenameFilter() {
+            
+            for (File file : Paths.get(specBasePath, "XMLInstances", "FuncProfiles").toFile().listFiles(new FilenameFilter() {
                 @Override
                 public boolean accept(File dir, String name) {
                     return name.endsWith(".xml");
@@ -170,7 +157,7 @@ public class CheckDeviceStructure {
             System.out.flush();
 
             // parse EIDs
-            for (File file : new File(SPEC_PATH + "XMLInstances/ExtInterfaces").listFiles(new FilenameFilter() {
+            for (File file : Paths.get(specBasePath, "XMLInstances", "ExtInterfaces").toFile().listFiles(new FilenameFilter() {
                 @Override
                 public boolean accept(File dir, String name) {
                     return name.endsWith(".xml");
@@ -261,7 +248,7 @@ public class CheckDeviceStructure {
             System.out.flush();
 
             // parse communicators
-            for (File file : new File(SPEC_PATH + "XMLInstances/CommuncicatorDeclarations").listFiles(new FilenameFilter() {
+            for (File file : Paths.get(specBasePath, "XMLInstances", "CommuncicatorDeclarations").toFile().listFiles(new FilenameFilter() {
                 @Override
                 public boolean accept(File dir, String name) {
                     return name.endsWith(".xml");
@@ -624,22 +611,5 @@ public class CheckDeviceStructure {
         return (v != null)
             ? String.join(".", String.valueOf(v.getPrimaryVersionNumber()), String.valueOf(v.getSecondaryVersionNumber()), String.valueOf(v.getSubReleaseVersionNumber()))
             : UNDEFINED_VALUE;
-    }
-
-    private static Schema createXmlSchema() throws SAXException {
-        SchemaFactory sf = SchemaFactory.newInstance(XMLConstants.W3C_XML_SCHEMA_NS_URI);
-        return sf.newSchema(CheckDeviceStructure.class.getClassLoader().getResource("SGrIncluder.xsd"));
-    }
-
-    private static Unmarshaller createXmlUnmarshaller(JAXBContext jaxbContext, Schema validatingSchema) throws JAXBException {
-        Unmarshaller u = jaxbContext.createUnmarshaller();
-        if (validatingSchema != null) {
-            u.setSchema(validatingSchema);
-        }
-        return u;
-    }
-
-    private static Unmarshaller createXmlUnmarshaller(JAXBContext jaxbContext) throws JAXBException {
-        return createXmlUnmarshaller(jaxbContext, null);
     }
 }
