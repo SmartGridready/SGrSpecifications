@@ -36,8 +36,9 @@ These are the three layers the validator cross-references:
 1. `GenericAttributes/*.xml`: `GenericAttributeFrame` definitions, keyed by `name`.
 2. `FuncProfiles/*.xml`: standardized functional profiles (FP), keyed by `functionalProfileType@functionalProfileCategory` plus version and level of operation. Generic attributes an FP uses must exist in layer 1.
 3. `ExtInterfaces/*.xml`: product descriptions (EIDs, `DeviceFrame`). Each EID has one interface (Modbus/REST/Messaging/Contact/Generic) that embeds **copies** of FPs plus transport-specific data point configuration. The validator checks that each embedded FP matches a published FP (identity and version), and that its data points and generic attributes match that FP.
+4. `Communicators/*.xml`: communicator descriptions (`CommunicatorFrame`).
 
-`CommuncicatorDeclarations/` (the misspelling is intentional, since paths are URLs) holds communicator descriptions. `xsl/` holds the XSLT and CSS that render the XMLs in the library website. Every instance references it with `<?xml-stylesheet type="text/xsl" href="/xsl/SGr.xsl"?>`, and `xsi:schemaLocation` uses a relative path to the XSD (`../../SchemaDatabase/SGr/...`).
+`xsl/` holds the XSLT and CSS that render the XMLs in the library website. Every instance references it with `<?xml-stylesheet type="text/xsl" href="/xsl/SGr.xsl"?>`, and `xsi:schemaLocation` uses a relative path to the XSD (`../../SchemaDatabase/SGr/...`).
 
 When you change an FP, any EID that embeds it has to stay consistent with it. Re-run the validator after edits.
 
