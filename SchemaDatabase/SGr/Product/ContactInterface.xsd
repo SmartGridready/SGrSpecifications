@@ -38,7 +38,13 @@
       <documentation>Contact interface properties</documentation>
     </annotation>
     <sequence>
-      <element name="numberOfContacts" type="int" />
+      <element name="numberOfContacts">
+        <simpleType>
+          <restriction base="int">
+            <minInclusive value="1" />
+          </restriction>
+        </simpleType>
+      </element>
       <element name="contactStabilisationTimeMs" type="unsignedInt">
         <annotation>
           <documentation>Time in milliseconds until a contact has reached a stable state after

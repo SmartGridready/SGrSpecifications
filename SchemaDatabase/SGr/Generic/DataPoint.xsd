@@ -32,7 +32,9 @@
       <element name="unit" type="sgr:Units" />
       <element name="arrayLength" type="int" minOccurs="0">
         <annotation>
-          <documentation>Optional, if present the data point is an array of specified length</documentation>
+          <documentation>Optional. If absent or 0, the data point is a single value, not an
+            array. A positive value means the data point is an array of that length. A negative
+            value means the data point is an array of unbounded length.</documentation>
         </annotation>
       </element>
       <element name="minimumValue" type="double" minOccurs="0" />

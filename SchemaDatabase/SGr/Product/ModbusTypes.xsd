@@ -22,12 +22,19 @@
           <documentation>Step for increment, used to skip illegal values (for future use)</documentation>
         </annotation>
       </element>
-      <element name="sunssf" type="unsignedInt" minOccurs="0">
+      <element name="sunssf" minOccurs="0">
         <annotation>
           <documentation>a Sunpec specific attribute (scalefactor p -10 ... +10) generic value =
             dataPoint * 10^p note: Sunspec uses sunssf usually as Modbus Register with dynamic
             values check attribute "timeAlignedNotification" </documentation>
         </annotation>
+        <simpleType>
+          <!-- range -10..10 as a pattern: min/maxInclusive would make xjc map it to Integer
+               instead of Long -->
+          <restriction base="long">
+            <pattern value="[+\-]?0*([0-9]|10)" />
+          </restriction>
+        </simpleType>
       </element>
       <element name="pollingLatencyMs" type="unsignedInt" minOccurs="0">
         <annotation>
@@ -55,10 +62,15 @@
           <documentation>Start address of block</documentation>
         </annotation>
       </element>
-      <element name="size" type="int">
+      <element name="size">
         <annotation>
           <documentation>Block size in number of registers</documentation>
         </annotation>
+        <simpleType>
+          <restriction base="int">
+            <minInclusive value="1" />
+          </restriction>
+        </simpleType>
       </element>
       <element name="registerType" type="sgr:RegisterType">
         <annotation>
@@ -135,10 +147,15 @@
           <element name="writeRegisterType" type="sgr:RegisterType"/>
         </sequence>
       </choice>
-      <element name="numberOfRegisters" type="int">
+      <element name="numberOfRegisters">
         <annotation>
           <documentation>Number of 16-bit registers of this data point</documentation>
         </annotation>
+        <simpleType>
+          <restriction base="int">
+            <minInclusive value="1" />
+          </restriction>
+        </simpleType>
       </element>
     </sequence>
   </complexType>

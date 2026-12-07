@@ -428,9 +428,27 @@
       <documentation>a three digit version mumber system.</documentation>
     </annotation>
     <sequence>
-      <element name="primaryVersionNumber" type="int" />
-      <element name="secondaryVersionNumber" type="int" />
-      <element name="subReleaseVersionNumber" type="int" />
+      <element name="primaryVersionNumber">
+        <simpleType>
+          <restriction base="int">
+            <minInclusive value="0" />
+          </restriction>
+        </simpleType>
+      </element>
+      <element name="secondaryVersionNumber">
+        <simpleType>
+          <restriction base="int">
+            <minInclusive value="0" />
+          </restriction>
+        </simpleType>
+      </element>
+      <element name="subReleaseVersionNumber">
+        <simpleType>
+          <restriction base="int">
+            <minInclusive value="0" />
+          </restriction>
+        </simpleType>
+      </element>
     </sequence>
   </complexType>
   <simpleType name="DeviceCategory">

@@ -190,7 +190,7 @@ A data point contains almost the same information as the data point within a [fu
 | dataType | generic data type - same as in functional profile description |
 | value   | constant value of the data point - only for [constant data points](#constant-data-points) |
 | unit | the unit of the value |
-| arrayLength | Optional, if present the data point is an array of specified length |
+| arrayLength | Optional. If absent or 0, the data point is a single value, not an array. A positive value means the data point is an array of that length. A negative value means the data point is an array of unbounded length. |
 | minimumValue | minimum possible value (if standard libraries are used, smaller values result in an exception) |
 | maximumValue | minimum possible value (if standard libraries are used, bigger values result in an exception) |
 | unitConversionMultiplicator | factor for converting the device value into the value of the generic unit |
