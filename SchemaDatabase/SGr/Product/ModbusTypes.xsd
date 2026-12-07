@@ -1,6 +1,5 @@
 <?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<!-- Copyright (c) 2023, SmartGridready, Switzerland. All rights reserved. Source
-https://github.com/SmartgridReady/SGrSpecifications  -->
+<!-- Copyright (c) 2023 - 2026, SmartGridready, Switzerland. All rights reserved. Source https://github.com/SmartGridready/SGrSpecifications -->
 <schema xmlns="http://www.w3.org/2001/XMLSchema" xmlns:sgr="http://www.smartgridready.com/ns/V0/"
   attributeFormDefault="unqualified" elementFormDefault="qualified"
   targetNamespace="http://www.smartgridready.com/ns/V0/" version="0.2.2">
@@ -20,8 +19,7 @@ https://github.com/SmartgridReady/SGrSpecifications  -->
       </element>
       <element name="stepByIncrement" type="unsignedInt" minOccurs="0">
         <annotation>
-          <!-- TODO: not understandable -->
-          <documentation>each didgit</documentation>
+          <documentation>Step for increment, used to skip illegal values (for future use)</documentation>
         </annotation>
       </element>
       <element name="sunssf" type="unsignedInt" minOccurs="0">
@@ -147,13 +145,7 @@ https://github.com/SmartgridReady/SGrSpecifications  -->
 
   <complexType name="MasterFunctionsSupportedList">
     <annotation>
-      <documentation>
-        Available function/command codes for Master / Clients The various reading, writing and other operations are categorized as follows. The most "primitive" reads and writes are
-        A number of sources use alternative terminology, for example Force Single Coil where the standard uses Write Single Coil.[11] Prominent entities within a Modbus slave are:
-        ReadDiscreteInputs (code: 2) ReadCoils (code: 1) WriteSingleCoil (code: 5) WriteMultipleCoils (code:15) ReadInputRegisters (code:4) ReadMultipleHoldingRegisters (code:3)
-        WriteSingleHoldingRegister (code:6) WriteMultipleHoldingRegisters (code:16) the enum "Primitives" means, that the current register Type supports Single Trasnactions If dpSizeNrRegistarts
-        is &gt;1, also the multiple access functions must be supported 
-      </documentation>
+      <documentation>List of Modbus function codes supported by the device (server/slave).</documentation>
     </annotation>
     <sequence>
       <element name="masterFunctionsSupported" type="sgr:MasterFunctionsSupported" maxOccurs="unbounded"/>
@@ -162,24 +154,20 @@ https://github.com/SmartgridReady/SGrSpecifications  -->
 
   <simpleType name="MasterFunctionsSupported">
     <annotation>
-      <documentation> Available function/command codes for Master / Clients The various reading,
-        writing and other operations are categorized as follows. The most "primitive" reads and
-        writes are A number of sources use alternative terminology, for example Force Single
-        Coil where the standard uses Write Single Coil.[11] Prominent entities within a Modbus
-        slave are: ReadDiscreteInputs (code: 2) ReadCoils (code: 1) WriteSingleCoil (code: 5)
-        WriteMultipleCoils (code:15) ReadInputRegisters (code:4) ReadMultipleHoldingRegisters
-        (code:3) WriteSingleHoldingRegister (code:6) WriteMultipleHoldingRegisters (code:16) the
-        enum "Primitives" means, that the current register Type supports Single Trasnactions If
-        dpSizeNrRegistarts is &gt;1, also the multiple access functions must be supported </documentation>
+      <documentation>Modbus function code that a master (client) may use with the device. Each
+        value names one function code; "Primitives" stands for the basic read and write functions
+        of the addressed register type. If a data point spans more than one register
+        (numberOfRegisters &gt; 1), the corresponding multiple-register functions must be
+        supported as well.</documentation>
     </annotation>
     <restriction base="string">
       <enumeration value="Primitives">
         <annotation>
-          <documentation> "Primitives" support ReadDiscreteInputs (code: 2) ReadCoils (code: 1)
-            WriteSingleCoil (code: 5) ReadInputRegisters (code:4) WriteSingleHoldingRegister
-            (code:6) for single Register access if numberOfRegisters &gt; 1 "Primitives" supports
-            ReadMultipleHoldingRegisters (code:3) WriteMultipleCoils (code:15)
-            WriteMultipleHoldingRegisters (code:16) for the register Type being adressed </documentation>
+          <documentation>"Primitives": for single-register access, ReadCoils (code 1),
+            ReadDiscreteInputs (code 2), ReadInputRegisters (code 4), WriteSingleCoil (code 5) and
+            WriteSingleHoldingRegister (code 6). If numberOfRegisters &gt; 1, also
+            ReadMultipleHoldingRegisters (code 3), WriteMultipleCoils (code 15) and
+            WriteMultipleHoldingRegisters (code 16), for the register type being addressed.</documentation>
         </annotation>
       </enumeration>
       <enumeration value="ReadDiscreteInputs">
@@ -330,10 +318,15 @@ https://github.com/SmartgridReady/SGrSpecifications  -->
 
   <simpleType name="ModbusIpAddress">
     <annotation>
-      <documentation>Modbus device address</documentation>
+      <documentation>Modbus device address: IPv4 address, IPv6 address, host name, or a
+        {{placeholder}}</documentation>
     </annotation>
     <restriction base="string">
-      <pattern value="\d+\.\d+\.\d+\.\d+|\{\{.*\}\}"></pattern>
+      <pattern value="\d+\.\d+\.\d+\.\d+|\{\{.*\}\}" />
+      <!-- IPv6 address (also compressed and IPv4-mapped forms) -->
+      <pattern value="[0-9A-Fa-f]{0,4}(:[0-9A-Fa-f]{0,4}){2,7}(:\d+\.\d+\.\d+\.\d+)?" />
+      <!-- host name (RFC 1123 labels) -->
+      <pattern value="[A-Za-z0-9]([A-Za-z0-9\-]{0,61}[A-Za-z0-9])?(\.[A-Za-z0-9]([A-Za-z0-9\-]{0,61}[A-Za-z0-9])?)*" />
     </restriction>
   </simpleType>
 
@@ -469,10 +462,10 @@ https://github.com/SmartgridReady/SGrSpecifications  -->
     <annotation>
       <documentation>Modbus specific boolean definition</documentation>
     </annotation>
-    <choice>
+    <sequence>
       <element name="trueValue" type="unsignedShort" minOccurs="0" />
-      <element name="falseValue" type="unsignedShort"  minOccurs="0" />
-    </choice>
+      <element name="falseValue" type="unsignedShort" minOccurs="0" />
+    </sequence>
   </complexType>
 
   <complexType name="ModbusDataType">

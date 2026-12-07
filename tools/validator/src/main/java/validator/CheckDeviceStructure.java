@@ -261,7 +261,7 @@ public class CheckDeviceStructure {
             System.out.flush();
 
             // parse communicators
-            for (File file : new File(SPEC_PATH + "XMLInstances/CommuncicatorDeclarations").listFiles(new FilenameFilter() {
+            for (File file : new File(SPEC_PATH + "XMLInstances/Communicators").listFiles(new FilenameFilter() {
                 @Override
                 public boolean accept(File dir, String name) {
                     return name.endsWith(".xml");

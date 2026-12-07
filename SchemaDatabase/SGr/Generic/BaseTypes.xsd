@@ -1,6 +1,5 @@
 <?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<!-- Copyright (c) 2023, SmartGridready, Switzerland. All rights reserved. Source
-https://github.com/SmartgridReady/SGrSpecifications  -->
+<!-- Copyright (c) 2023 - 2026, SmartGridready, Switzerland. All rights reserved. Source https://github.com/SmartGridready/SGrSpecifications -->
 <schema xmlns="http://www.w3.org/2001/XMLSchema" xmlns:sgr="http://www.smartgridready.com/ns/V0/"
   attributeFormDefault="unqualified" elementFormDefault="qualified"
   targetNamespace="http://www.smartgridready.com/ns/V0/" version="0.2.2">
@@ -50,7 +49,7 @@ https://github.com/SmartgridReady/SGrSpecifications  -->
   </simpleType>
   <simpleType name="PrecisionPercent">
     <annotation>
-      <documentation> Precision defines the accuracy of a data point either related to a measurement
+      <documentation>Deprecated: not used by any schema. Precision defines the accuracy of a data point either related to a measurement
         value, a simulation result or of a setpoint value </documentation>
     </annotation>
     <restriction base="decimal">
@@ -119,7 +118,7 @@ https://github.com/SmartgridReady/SGrSpecifications  -->
   <complexType name="FunctionalProfileIdentification">
     <annotation>
       <documentation> Specification of design source 0 means: specified by SmartGridready, the
-        Profile number follows the SmargGirdready scheme &gt;0 means: specified by manufacturer hhhh,
+        Profile number follows the SmartGridready scheme &gt;0 means: specified by manufacturer hhhh,
         the Profile number follows a manufacturers scheme </documentation>
     </annotation>
     <sequence>
@@ -240,9 +239,7 @@ https://github.com/SmartgridReady/SGrSpecifications  -->
     <sequence>
       <element name="literal" type="string" />
       <element name="hexMask" type="hexBinary" />
-      <choice minOccurs="0">
-        <element name="description" type="string"/>
-      </choice>
+      <element name="description" type="string" minOccurs="0" />
     </sequence>
   </complexType>  
 
@@ -253,9 +250,7 @@ https://github.com/SmartgridReady/SGrSpecifications  -->
     </annotation>
     <sequence>
       <element name="literal" type="string" />
-      <choice minOccurs="0">
-        <element name="description" type="string"/>
-      </choice>
+      <element name="description" type="string" minOccurs="0" />
     </sequence>
   </complexType>  
 
@@ -308,6 +303,9 @@ https://github.com/SmartgridReady/SGrSpecifications  -->
   </complexType>
 
   <complexType name="RequestParam">
+    <annotation>
+      <documentation>Deprecated: not used by any schema.</documentation>
+    </annotation>
     <sequence>
       <element name="param" type="sgr:JSonElemFunctionalProfile" maxOccurs="unbounded"/>
     </sequence>
@@ -491,6 +489,12 @@ https://github.com/SmartgridReady/SGrSpecifications  -->
       </enumeration>
       <enumeration value="Actuator" />
       <enumeration value="CEM" />
+      <enumeration value="Sensor" />
+      <enumeration value="Controller" />
+      <enumeration value="EnvCondition" />
+      <enumeration value="FlexBuildingCampus" />
+      <enumeration value="Metering" />
+      <enumeration value="DynamicTariff" />
     </restriction>
   </simpleType>
   <simpleType name="Units">
@@ -513,7 +517,6 @@ https://github.com/SmartgridReady/SGrSpecifications  -->
       <!-- <enumeration value="CUBIC_FEET_PER_MINUTE" /> -->
       <!-- <enumeration value="CUBIC_FEET_PER_SECOND" /> -->
       <enumeration value="CUBIC_METERS" />
-      <!-- <enumeration value="CUBIC_METERS_PER_HOUR" /> -->
       <!-- <enumeration value="CUBIC_METERS_PER_MINUTE" /> -->
       <enumeration value="CUBIC_METERS_PER_SECOND" />
       <!-- <enumeration value="CURRENCY1" /> -->
@@ -588,12 +591,10 @@ https://github.com/SmartgridReady/SGrSpecifications  -->
       <enumeration value="KILOVOLT_AMPERE_HOURS" />
       <enumeration value="KILOVOLT_AMPERES_REACTIVE" />
       <enumeration value="KILOVOLT_AMPERES_REACTIVE_HOURS" />
-      <!-- <enumeration value="KILOVOLTS" /> -->
       <enumeration value="KILOWATT_HOURS" />
       <enumeration value="KILOWATTS" />
       <!-- <enumeration value="KW_HOURS_PER_SQUARE_FOOT" /> -->
       <!-- <enumeration value="KW_HOURS_PER_SQUARE_METER" /> -->
-      <!-- <enumeration value="LITERS" /> -->
       <!-- <enumeration value="LITERS_PER_HOUR" /> -->
       <!-- <enumeration value="LITERS_PER_MINUTE" /> -->
       <!-- <enumeration value="LITERS_PER_SECOND" /> -->
@@ -625,7 +626,6 @@ https://github.com/SmartgridReady/SGrSpecifications  -->
       <!-- <enumeration value="MILLIMETERS_PER_MINUTE" /> -->
       <!-- <enumeration value="MILLIMETERS_PER_SECOND" /> -->
       <!-- <enumeration value="MILLIOHMS" /> -->
-      <!-- <enumeration value="MILLISECONDS" /> -->
       <!-- <enumeration value="MILLIVOLTS" /> -->
       <!-- <enumeration value="MILLIWATTS" /> -->
       <enumeration value="MINUTES" />
@@ -634,7 +634,11 @@ https://github.com/SmartgridReady/SGrSpecifications  -->
       <!-- <enumeration value="NEWTON_METERS" /> -->
       <!-- <enumeration value="NEWTON_SECONDS" /> -->
       <!-- <enumeration value="NEWTONS_PER_METER" /> -->
-      <enumeration value="NO_UNITS" />
+      <enumeration value="NO_UNITS">
+        <annotation>
+          <documentation>Deprecated: use NONE.</documentation>
+        </annotation>
+      </enumeration>
       <!-- <enumeration value="OHM_METERS" /> -->
       <enumeration value="OHMS" />
       <!-- <enumeration value="PARTS_PER_BILLION" /> -->
@@ -689,6 +693,16 @@ https://github.com/SmartgridReady/SGrSpecifications  -->
       <!-- <enumeration value="WEEKS" /> -->
       <!-- <enumeration value="YEARS" /> -->
       <enumeration value="NONE" />
+      <!-- units added later are appended here to keep the order of the existing values -->
+      <enumeration value="LITERS" />
+      <enumeration value="CUBIC_METERS_PER_HOUR" />
+      <enumeration value="MILLISECONDS" />
+      <enumeration value="KILOVOLTS" />
+      <enumeration value="CHF_PER_KILOWATT_HOUR">
+        <annotation>
+          <documentation>Swiss francs per kilowatt hour (CHF/kWh), e.g. for energy tariffs</documentation>
+        </annotation>
+      </enumeration>
     </restriction>
   </simpleType>
   <complexType name="ScalingFactor">
@@ -709,18 +723,30 @@ https://github.com/SmartgridReady/SGrSpecifications  -->
   </simpleType>
 
   <simpleType name="EmptyOrFloat">
+    <annotation>
+      <documentation>Deprecated: not used by any schema.</documentation>
+    </annotation>
     <union memberTypes="float sgr:EmptyValue" />
   </simpleType>
 
   <simpleType name="EmptyOrDouble">
+    <annotation>
+      <documentation>Deprecated: not used by any schema.</documentation>
+    </annotation>
     <union memberTypes="double sgr:EmptyValue" />
   </simpleType>
 
   <simpleType name="EmptyOrDecimal">
+    <annotation>
+      <documentation>Deprecated: not used by any schema.</documentation>
+    </annotation>
     <union memberTypes="decimal sgr:EmptyValue" />
   </simpleType>
 
   <simpleType name="EmptyOrUnsignedLong">
+    <annotation>
+      <documentation>Deprecated: not used by any schema.</documentation>
+    </annotation>
     <union memberTypes="unsignedLong sgr:EmptyValue" />
   </simpleType>
 
@@ -745,13 +771,9 @@ https://github.com/SmartgridReady/SGrSpecifications  -->
   <complexType name="GenericAttributeProductEnd">
     <sequence>
       <element name="name" type="string" />
-      <choice>
-        <sequence>
-          <element name="dataType" type="sgr:DataTypeProduct" />
-          <element name="value" type="string"/>
-          <element name="unit" type="sgr:Units"/>
-        </sequence>
-      </choice>
+      <element name="dataType" type="sgr:DataTypeProduct" />
+      <element name="value" type="string"/>
+      <element name="unit" type="sgr:Units"/>
     </sequence>
   </complexType>
   <complexType name="GenericAttributeListFunctionalProfile">
@@ -772,6 +794,9 @@ https://github.com/SmartgridReady/SGrSpecifications  -->
 
   <!--  generic Enumeration Definitions  -->
   <simpleType name="MeasuredValueType">
+    <annotation>
+      <documentation>Deprecated: not used by any schema.</documentation>
+    </annotation>
     <restriction base="string">
       <enumeration value="value" />
       <enumeration value="min" />
@@ -782,7 +807,7 @@ https://github.com/SmartgridReady/SGrSpecifications  -->
   </simpleType>
   <simpleType name="MeasuredValueSource">
     <annotation>
-      <documentation>E0003</documentation>
+      <documentation>Deprecated: not used by any schema. E0003</documentation>
     </annotation>
     <restriction base="string">
       <enumeration value="measuredValue" />
@@ -805,7 +830,7 @@ https://github.com/SmartgridReady/SGrSpecifications  -->
   </simpleType>
   <simpleType name="SGCPServiceType">
     <annotation>
-      <documentation> E0013: Assistance type of a reaction / function. This Attribute indicates the
+      <documentation>Deprecated: not used by any schema. E0013: Assistance type of a reaction / function. This Attribute indicates the
         type of Flexibility Entity of the operation NET serviceable: Operation for the benefit of a
         distribution network operator (DSO) SYS serviceable: Operation of the total system operators
         (TSO) ENER serviceable: Operation for energy optimization </documentation>
@@ -818,7 +843,7 @@ https://github.com/SmartgridReady/SGrSpecifications  -->
   </simpleType>
   <simpleType name="ObligLVlType">
     <annotation>
-      <documentation>E0014: Obligation level of a reaction / function. SHALL: action is required
+      <documentation>Deprecated: not used by any schema. E0014: Obligation level of a reaction / function. SHALL: action is required
         SHOULD: action is strongly recommended MAY: action is permitted </documentation>
     </annotation>
     <restriction base="string">
@@ -829,7 +854,7 @@ https://github.com/SmartgridReady/SGrSpecifications  -->
   </simpleType>
   <simpleType name="HovType">
     <annotation>
-      <documentation>Ehov8:</documentation>
+      <documentation>Deprecated: not used by any schema. Ehov8</documentation>
     </annotation>
     <restriction base="string">
       <enumeration value="tbd" />
@@ -888,18 +913,23 @@ https://github.com/SmartgridReady/SGrSpecifications  -->
     <choice>
       <element name="plaintextFilter" type="sgr:PlaintextFilterType" />
       <element name="jmespathFilter" type="sgr:JMESPathFilterType" />
-      <element name="xpapathFilter" type="sgr:XPathFilterType" />
+      <element name="xpapathFilter" type="sgr:XPathFilterType">
+        <annotation>
+          <documentation>misspelled, should be xpathFilter (will be fixed in next major version).</documentation>
+        </annotation>
+      </element>
       <element name="regexFilter" type="sgr:RegexFilterType" />
       <element name="jsonataFilter" type="sgr:JSONataFilterType" />
     </choice>
   </complexType>
 
-  <complexType name="MessageQueryType" >
+  <complexType name="MessageQueryType">
+    <annotation>
+      <documentation>Deprecated: not used by any schema.</documentation>
+    </annotation>
     <sequence>
-      <sequence>
-        <element name="queryType" type="sgr:ResponseQueryType" />
-        <element name="expression" type="string" />
-      </sequence>
+      <element name="queryType" type="sgr:ResponseQueryType" />
+      <element name="expression" type="string" />
     </sequence>
   </complexType>
 
