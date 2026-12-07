@@ -8,7 +8,7 @@
 
   <complexType name="GenericAttributeListElement">
     <sequence>
-      <element name="name" type="string" maxOccurs="1" minOccurs="0"/>
+      <element name="name" type="string"/>
       <element name="dataType" type="sgr:DataTypeFunctionalProfile"/>
       <element name="unit" type="sgr:Units"/>
     </sequence>

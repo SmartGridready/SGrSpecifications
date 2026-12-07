@@ -322,7 +322,7 @@
         {{placeholder}}</documentation>
     </annotation>
     <restriction base="string">
-      <pattern value="\d+\.\d+\.\d+\.\d+|\{\{.*\}\}" />
+      <pattern value="\d+\.\d+\.\d+\.\d+|\{\{.+\}\}" />
       <!-- IPv6 address (also compressed and IPv4-mapped forms) -->
       <pattern value="[0-9A-Fa-f]{0,4}(:[0-9A-Fa-f]{0,4}){2,7}(:\d+\.\d+\.\d+\.\d+)?" />
       <!-- host name (RFC 1123 labels) -->

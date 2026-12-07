@@ -44,7 +44,7 @@
   <complexType name="MessageBrokerListElement">
     <sequence>
       <element name="host" type="string" />
-      <element name="port" type="string" />
+      <element name="port" type="sgr:unsignedIntParameter" />
       <element name="tls" minOccurs="0" type="sgr:booleanParameter" />
       <element name="tlsVerifyCertificate" minOccurs="0" type="sgr:booleanParameter" />
     </sequence>

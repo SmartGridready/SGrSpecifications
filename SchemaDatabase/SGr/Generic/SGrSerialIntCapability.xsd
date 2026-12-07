@@ -48,7 +48,7 @@
   </simpleType>
   <simpleType name="ParityParameter">
     <restriction base="string">
-      <pattern value="(\{\{.+\}\})|(^\d+$)|EVEN|ODD|NONE" />
+      <pattern value="\{\{.+\}\}|EVEN|ODD|NONE" />
     </restriction>
   </simpleType>
   <simpleType name="StopBitLength">
@@ -60,7 +60,7 @@
   </simpleType>
   <simpleType name="StopBitLengthParameter">
     <restriction base="string">
-      <pattern value="(\{\{.+\}\})|0|1|1.5|2" />
+      <pattern value="\{\{.+\}\}|1|1\.5|2" />
     </restriction>
   </simpleType>
   <complexType name="SerialInterfaceCapability">
