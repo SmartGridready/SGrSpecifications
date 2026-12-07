@@ -11,24 +11,60 @@
       <documentation>Rest Api interface properties</documentation>
     </annotation>
     <sequence>
-      <element name="restApiInterfaceSelection" type="sgr:RestApiInterfaceSelection" />
-      <element name="restApiUri" type="anyURI" minOccurs="1" />
+      <element name="restApiInterfaceSelection" type="sgr:RestApiInterfaceSelection">
+        <annotation>
+          <documentation>Type of addressing used for the communication, one of TCPV4, TCPV6 or URI; it must suit the address given in restApiUri.</documentation>
+        </annotation>
+      </element>
+      <element name="restApiUri" type="anyURI" minOccurs="1">
+        <annotation>
+          <documentation>Base URI of the web service, common to all data points of the interface; request paths are relative to it.</documentation>
+        </annotation>
+      </element>
       <element name="restApiAuthenticationMethod" type="sgr:RestApiAuthenticationMethod"
-        minOccurs="0" />
-      <element name="restApiBearer" type="sgr:RestApiBearer" minOccurs="0" />
-      <element name="restApiBasic" type="sgr:RestApiBasic" minOccurs="0" />
-      <element name="restApiVerifyCertificate" type="sgr:booleanParameter" minOccurs="0" />
+        minOccurs="0">
+        <annotation>
+          <documentation>Authentication method used for the web service calls.</documentation>
+        </annotation>
+      </element>
+      <element name="restApiBearer" type="sgr:RestApiBearer" minOccurs="0">
+        <annotation>
+          <documentation>Web service call that authenticates and returns the bearer token, used with BearerSecurityScheme.</documentation>
+        </annotation>
+      </element>
+      <element name="restApiBasic" type="sgr:RestApiBasic" minOccurs="0">
+        <annotation>
+          <documentation>Username and password for HTTP basic authentication, used with BasicSecurityScheme.</documentation>
+        </annotation>
+      </element>
+      <element name="restApiVerifyCertificate" type="sgr:booleanParameter" minOccurs="0">
+        <annotation>
+          <documentation>If true, the server certificate is verified for HTTPS connections; can be a configuration value.</documentation>
+        </annotation>
+      </element>
     </sequence>
   </complexType>
 
   <simpleType name="RestApiInterfaceSelection">
     <annotation>
-      <documentation>Type of Rest Api interface</documentation>
+      <documentation>Type of addressing used for the communication with the web service.</documentation>
     </annotation>
     <restriction base="string">
-      <enumeration value="TCPV4" />
-      <enumeration value="TCPV6" />
-      <enumeration value="URI" />
+      <enumeration value="TCPV4">
+        <annotation>
+          <documentation>Addressing by IPv4 address.</documentation>
+        </annotation>
+      </enumeration>
+      <enumeration value="TCPV6">
+        <annotation>
+          <documentation>Addressing by IPv6 address.</documentation>
+        </annotation>
+      </enumeration>
+      <enumeration value="URI">
+        <annotation>
+          <documentation>Addressing by URI.</documentation>
+        </annotation>
+      </enumeration>
     </restriction>
   </simpleType>
 
@@ -37,16 +73,40 @@
       <documentation>Detailed configuration for Rest api data point</documentation>
     </annotation>
     <sequence>
-      <element name="dataType" type="sgr:RestApiDataType" />
+      <element name="dataType" type="sgr:RestApiDataType">
+        <annotation>
+          <documentation>JSON data type of the data point value towards the generic interface.</documentation>
+        </annotation>
+      </element>
       <choice>
-        <element name="restApiServiceCall" type="sgr:RestApiServiceCall"/>
+        <element name="restApiServiceCall" type="sgr:RestApiServiceCall">
+          <annotation>
+            <documentation>Single service call for a read-only or write-only data point (deprecated, use restApiReadServiceCall and restApiWriteServiceCall instead).</documentation>
+          </annotation>
+        </element>
         <sequence>
-          <element name="restApiWriteServiceCall" type="sgr:RestApiServiceCall"/>
-          <element name="restApiReadServiceCall" type="sgr:RestApiServiceCall" minOccurs="0"/>
+          <element name="restApiWriteServiceCall" type="sgr:RestApiServiceCall">
+            <annotation>
+              <documentation>Service call to write the data point.</documentation>
+            </annotation>
+          </element>
+          <element name="restApiReadServiceCall" type="sgr:RestApiServiceCall" minOccurs="0">
+            <annotation>
+              <documentation>Service call to read the data point.</documentation>
+            </annotation>
+          </element>
         </sequence>
         <sequence>
-          <element name="restApiReadServiceCall" type="sgr:RestApiServiceCall"/>
-          <element name="restApiWriteServiceCall" type="sgr:RestApiServiceCall" minOccurs="0"/>
+          <element name="restApiReadServiceCall" type="sgr:RestApiServiceCall">
+            <annotation>
+              <documentation>Service call to read the data point.</documentation>
+            </annotation>
+          </element>
+          <element name="restApiWriteServiceCall" type="sgr:RestApiServiceCall" minOccurs="0">
+            <annotation>
+              <documentation>Service call to write the data point.</documentation>
+            </annotation>
+          </element>
         </sequence>
       </choice>
     </sequence>
@@ -57,12 +117,36 @@
       <documentation>Rest api specific data types</documentation>
     </annotation>
     <restriction base="string">
-      <enumeration value="null" />
-      <enumeration value="JSON_number" />
-      <enumeration value="JSON_string" />
-      <enumeration value="JSON_boolean" />
-      <enumeration value="JSON_object" />
-      <enumeration value="JSON_array" />
+      <enumeration value="null">
+        <annotation>
+          <documentation>No data type defined.</documentation>
+        </annotation>
+      </enumeration>
+      <enumeration value="JSON_number">
+        <annotation>
+          <documentation>Primitive JSON number.</documentation>
+        </annotation>
+      </enumeration>
+      <enumeration value="JSON_string">
+        <annotation>
+          <documentation>Simple JSON string.</documentation>
+        </annotation>
+      </enumeration>
+      <enumeration value="JSON_boolean">
+        <annotation>
+          <documentation>JSON boolean, true or false.</documentation>
+        </annotation>
+      </enumeration>
+      <enumeration value="JSON_object">
+        <annotation>
+          <documentation>Arbitrary structured JSON object.</documentation>
+        </annotation>
+      </enumeration>
+      <enumeration value="JSON_array">
+        <annotation>
+          <documentation>Array of similar JSON objects or primitive values.</documentation>
+        </annotation>
+      </enumeration>
     </restriction>
   </simpleType>
 
@@ -71,83 +155,238 @@
       <documentation>Maps from generic interface to device specific values.</documentation>
     </annotation>
     <sequence>
-      <element name="mapping" type="sgr:ValueMapping" maxOccurs="unbounded" />
+      <element name="mapping" type="sgr:ValueMapping" maxOccurs="unbounded">
+        <annotation>
+          <documentation>Mapping between a generic value and a device-specific value.</documentation>
+        </annotation>
+      </element>
     </sequence>
   </complexType>
 
   <complexType name="RestApiServiceCall">
+    <annotation>
+      <documentation>Web service call to read or write a data point, or to request an authentication token.</documentation>
+    </annotation>
     <sequence>
-      <element name="requestHeader" type="sgr:HeaderList" minOccurs="0" />
-      <element name="requestMethod" type="sgr:HttpMethod" />
-      <element name="requestPath" type="string" minOccurs="0" />
-      <element name="requestQuery" type="sgr:ParameterList" minOccurs="0" />
-      <element name="requestForm" type="sgr:ParameterList" minOccurs="0" />
-      <element name="requestBody" type="string" minOccurs="0" />
-      <element name="responseQuery" type="sgr:ResponseQuery" minOccurs="0" />
-      <element name="valueMapping" type="sgr:RestApiValueMapping" minOccurs="0" />
+      <element name="requestHeader" type="sgr:HeaderList" minOccurs="0">
+        <annotation>
+          <documentation>HTTP header entries added to the request.</documentation>
+        </annotation>
+      </element>
+      <element name="requestMethod" type="sgr:HttpMethod">
+        <annotation>
+          <documentation>HTTP method of the request, one of GET, POST, PUT, PATCH or DELETE.</documentation>
+        </annotation>
+      </element>
+      <element name="requestPath" type="string" minOccurs="0">
+        <annotation>
+          <documentation>Request path appended to the base restApiUri; may contain configuration placeholders {{...}} and dynamic parameters [[...]].</documentation>
+        </annotation>
+      </element>
+      <element name="requestQuery" type="sgr:ParameterList" minOccurs="0">
+        <annotation>
+          <documentation>Parameters added to the request URL as query parameters.</documentation>
+        </annotation>
+      </element>
+      <element name="requestForm" type="sgr:ParameterList" minOccurs="0">
+        <annotation>
+          <documentation>Parameters sent as form parameters in the request body.</documentation>
+        </annotation>
+      </element>
+      <element name="requestBody" type="string" minOccurs="0">
+        <annotation>
+          <documentation>Text template for the request body; may contain configuration placeholders and dynamic parameters.</documentation>
+        </annotation>
+      </element>
+      <element name="responseQuery" type="sgr:ResponseQuery" minOccurs="0">
+        <annotation>
+          <documentation>Query that extracts the value from the HTTP response; if omitted, the response is passed on as is.</documentation>
+        </annotation>
+      </element>
+      <element name="valueMapping" type="sgr:RestApiValueMapping" minOccurs="0">
+        <annotation>
+          <documentation>Mapping between device-specific values and the values of the generic interface.</documentation>
+        </annotation>
+      </element>
     </sequence>
   </complexType>
 
   <simpleType name="RestApiAuthenticationMethod">
+    <annotation>
+      <documentation>Authentication method used for the web service calls.</documentation>
+    </annotation>
     <restriction base="string">
-      <enumeration value="NoSecurityScheme" />
-      <enumeration value="BearerSecurityScheme" />
-      <enumeration value="ApiKeySecurityScheme" />
-      <enumeration value="BasicSecurityScheme" />
-      <enumeration value="DigestSecurityScheme" />
-      <enumeration value="PskSecurityScheme" />
-      <enumeration value="OAuth2SecurityScheme" />
-      <enumeration value="HawkSecurityScheme" />
-      <enumeration value="AwsSignatureSecurityScheme" />
+      <enumeration value="NoSecurityScheme">
+        <annotation>
+          <documentation>No authentication needed.</documentation>
+        </annotation>
+      </enumeration>
+      <enumeration value="BearerSecurityScheme">
+        <annotation>
+          <documentation>Bearer token in the HTTP header, requested with the service call in restApiBearer.</documentation>
+        </annotation>
+      </enumeration>
+      <enumeration value="ApiKeySecurityScheme">
+        <annotation>
+          <documentation>API key added to the HTTP header of each data point service call.</documentation>
+        </annotation>
+      </enumeration>
+      <enumeration value="BasicSecurityScheme">
+        <annotation>
+          <documentation>Username and password in the HTTP header (HTTP basic authentication), see restApiBasic.</documentation>
+        </annotation>
+      </enumeration>
+      <enumeration value="DigestSecurityScheme">
+        <annotation>
+          <documentation>Credentials exchanged as hash instead of plain text; reserved for future use.</documentation>
+        </annotation>
+      </enumeration>
+      <enumeration value="PskSecurityScheme">
+        <annotation>
+          <documentation>Communication secured with pre-shared keys (PSK); reserved for future use.</documentation>
+        </annotation>
+      </enumeration>
+      <enumeration value="OAuth2SecurityScheme">
+        <annotation>
+          <documentation>OAuth 2.0 authorization framework; reserved for future use.</documentation>
+        </annotation>
+      </enumeration>
+      <enumeration value="HawkSecurityScheme">
+        <annotation>
+          <documentation>Hawk security token/signature in the HTTP header; reserved for future use.</documentation>
+        </annotation>
+      </enumeration>
+      <enumeration value="AwsSignatureSecurityScheme">
+        <annotation>
+          <documentation>AWS Signature header added to each data point service call.</documentation>
+        </annotation>
+      </enumeration>
     </restriction>
   </simpleType>
 
   <complexType name="RestApiBearer">
+    <annotation>
+      <documentation>Web service call that requests the bearer token, which is added to all subsequent service calls.</documentation>
+    </annotation>
     <sequence>
-      <element name="restApiServiceCall" type="sgr:RestApiServiceCall" />
+      <element name="restApiServiceCall" type="sgr:RestApiServiceCall">
+        <annotation>
+          <documentation>Web service call that requests the bearer token and extracts it from the response.</documentation>
+        </annotation>
+      </element>
     </sequence>
   </complexType>
 
   <complexType name="RestApiBasic">
+    <annotation>
+      <documentation>Username and password for HTTP basic authentication.</documentation>
+    </annotation>
     <sequence>
-      <element name="restBasicUsername" type="string" />
-      <element name="restBasicPassword" type="string" />
+      <element name="restBasicUsername" type="string">
+        <annotation>
+          <documentation>User name for basic authentication, usually given as a configuration value.</documentation>
+        </annotation>
+      </element>
+      <element name="restBasicPassword" type="string">
+        <annotation>
+          <documentation>Password for basic authentication, usually given as a configuration value.</documentation>
+        </annotation>
+      </element>
     </sequence>
   </complexType>
 
   <complexType name="HeaderEntry">
+    <annotation>
+      <documentation>HTTP header entry, consisting of a name and a value.</documentation>
+    </annotation>
     <sequence>
-      <element name="headerName" type="string" />
-      <element name="value" type="string" />
+      <element name="headerName" type="string">
+        <annotation>
+          <documentation>Name of the HTTP header field.</documentation>
+        </annotation>
+      </element>
+      <element name="value" type="string">
+        <annotation>
+          <documentation>Value of the HTTP header field.</documentation>
+        </annotation>
+      </element>
     </sequence>
   </complexType>
 
   <complexType name="HeaderList">
+    <annotation>
+      <documentation>List of HTTP header entries added to a request.</documentation>
+    </annotation>
     <sequence>
-      <element name="header" type="sgr:HeaderEntry" minOccurs="0" maxOccurs="unbounded" />
+      <element name="header" type="sgr:HeaderEntry" minOccurs="0" maxOccurs="unbounded">
+        <annotation>
+          <documentation>HTTP header entry, consisting of a name and a value.</documentation>
+        </annotation>
+      </element>
     </sequence>
   </complexType>
 
   <simpleType name="HttpMethod">
+    <annotation>
+      <documentation>HTTP method of a request.</documentation>
+    </annotation>
     <restriction base="string">
-      <enumeration value="GET" />
-      <enumeration value="POST" />
-      <enumeration value="PUT" />
-      <enumeration value="PATCH" />
-      <enumeration value="DELETE" />
+      <enumeration value="GET">
+        <annotation>
+          <documentation>HTTP GET method.</documentation>
+        </annotation>
+      </enumeration>
+      <enumeration value="POST">
+        <annotation>
+          <documentation>HTTP POST method.</documentation>
+        </annotation>
+      </enumeration>
+      <enumeration value="PUT">
+        <annotation>
+          <documentation>HTTP PUT method.</documentation>
+        </annotation>
+      </enumeration>
+      <enumeration value="PATCH">
+        <annotation>
+          <documentation>HTTP PATCH method.</documentation>
+        </annotation>
+      </enumeration>
+      <enumeration value="DELETE">
+        <annotation>
+          <documentation>HTTP DELETE method.</documentation>
+        </annotation>
+      </enumeration>
     </restriction>
   </simpleType>
 
   <complexType name="ParameterEntry">
+    <annotation>
+      <documentation>Request parameter, consisting of a name and a value.</documentation>
+    </annotation>
     <sequence>
-      <element name="name" type="string"/>
-      <element name="value" type="string"/>
+      <element name="name" type="string">
+        <annotation>
+          <documentation>Name of the parameter.</documentation>
+        </annotation>
+      </element>
+      <element name="value" type="string">
+        <annotation>
+          <documentation>Value of the parameter.</documentation>
+        </annotation>
+      </element>
     </sequence>
   </complexType>
 
   <complexType name="ParameterList">
+    <annotation>
+      <documentation>List of request parameters, sent as query or form parameters.</documentation>
+    </annotation>
     <sequence>
-      <element name="parameter" type="sgr:ParameterEntry" maxOccurs="unbounded" />
+      <element name="parameter" type="sgr:ParameterEntry" maxOccurs="unbounded">
+        <annotation>
+          <documentation>Request parameter, consisting of a name and a value.</documentation>
+        </annotation>
+      </element>
     </sequence>
   </complexType>
 

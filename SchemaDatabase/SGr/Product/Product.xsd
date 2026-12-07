@@ -13,51 +13,111 @@
   <include schemaLocation="MessagingInterface.xsd" />
 
   <complexType name="ConfigurationDescription">
+    <annotation>
+      <documentation>Description of a configuration value in one language, with a short label.</documentation>
+    </annotation>
     <complexContent>
       <extension base="sgr:LegibleDescription">
         <sequence>
-          <element name="label" type="string" minOccurs="0" />
+          <element name="label" type="string" minOccurs="0">
+            <annotation>
+              <documentation>Short label displayed when configuring the device.</documentation>
+            </annotation>
+          </element>
         </sequence>
       </extension>
     </complexContent>
   </complexType>
 
   <complexType name="ConfigurationListElement">
+    <annotation>
+      <documentation>Configuration value that replaces the placeholder with the same name when the device is instantiated.</documentation>
+    </annotation>
     <sequence>
-      <element name="name" type="string" />
-      <element name="dataType" type="sgr:DataTypeProduct" />
-      <element name="defaultValue" type="string" minOccurs="0" />
-      <element name="configurationDescription" type="sgr:ConfigurationDescription" minOccurs="0" maxOccurs="4" />
+      <element name="name" type="string">
+        <annotation>
+          <documentation>Key of the configuration value, used in the placeholder {{name}}.</documentation>
+        </annotation>
+      </element>
+      <element name="dataType" type="sgr:DataTypeProduct">
+        <annotation>
+          <documentation>Data type of the configuration value.</documentation>
+        </annotation>
+      </element>
+      <element name="defaultValue" type="string" minOccurs="0">
+        <annotation>
+          <documentation>Default value of the configuration value.</documentation>
+        </annotation>
+      </element>
+      <element name="configurationDescription" type="sgr:ConfigurationDescription" minOccurs="0" maxOccurs="4">
+        <annotation>
+          <documentation>Description of the configuration value, once per language (up to 4).</documentation>
+        </annotation>
+      </element>
     </sequence>
   </complexType>
 
   <complexType name="ConfigurationList">
+    <annotation>
+      <documentation>List of configuration values that must be provided when the device is instantiated.</documentation>
+    </annotation>
     <sequence>
-      <element name="configurationListElement" type="sgr:ConfigurationListElement" minOccurs="1" maxOccurs="unbounded" />
+      <element name="configurationListElement" type="sgr:ConfigurationListElement" minOccurs="1" maxOccurs="unbounded">
+        <annotation>
+          <documentation>Configuration value that replaces the placeholder with the same name when the device is instantiated.</documentation>
+        </annotation>
+      </element>
     </sequence>
   </complexType>
 
   <simpleType name="TestState">
     <annotation>
-      <documentation>test state of this device</documentation>
+      <documentation>Test state of the EID.</documentation>
     </annotation>
     <restriction base="string">
-      <enumeration value="None" />
-      <enumeration value="Tested" />
-      <enumeration value="Confirmed" />
-      <enumeration value="Verified" />
+      <enumeration value="None">
+        <annotation>
+          <documentation>Not tested.</documentation>
+        </annotation>
+      </enumeration>
+      <enumeration value="Tested">
+        <annotation>
+          <documentation>Tested.</documentation>
+        </annotation>
+      </enumeration>
+      <enumeration value="Confirmed">
+        <annotation>
+          <documentation>Confirmed.</documentation>
+        </annotation>
+      </enumeration>
+      <enumeration value="Verified">
+        <annotation>
+          <documentation>Verified.</documentation>
+        </annotation>
+      </enumeration>
     </restriction>
   </simpleType>
 
   <complexType name="DeviceInformation">
+    <annotation>
+      <documentation>Common device information, together with a legible description.</documentation>
+    </annotation>
     <sequence>
-      <element name="alternativeNames" type="sgr:AlternativeNames" minOccurs="0" />
+      <element name="alternativeNames" type="sgr:AlternativeNames" minOccurs="0">
+        <annotation>
+          <documentation>Names of the product used in other standards.</documentation>
+        </annotation>
+      </element>
       <element name="legibleDescription" type="sgr:LegibleDescription" minOccurs="0" maxOccurs="4">
         <annotation>
           <documentation> Published and printable information related to this product</documentation>
         </annotation>
       </element>
-      <element name="deviceCategory" type="sgr:DeviceCategory" />
+      <element name="deviceCategory" type="sgr:DeviceCategory">
+        <annotation>
+          <documentation>Type of the product.</documentation>
+        </annotation>
+      </element>
       <element name="isLocalControl" type="boolean">
         <annotation>
           <documentation>Value "false" means "is cloud control device", indicating that this service
@@ -67,12 +127,12 @@
       </element>      
       <element name="softwareRevision" type="string" minOccurs="0">
         <annotation>
-          <documentation>software version information for this product declaration</documentation>
+          <documentation>Software version of the product this EID applies to.</documentation>
         </annotation>
       </element>
       <element name="hardwareRevision" type="string" minOccurs="0" >
         <annotation>
-          <documentation>hardware version information for this product declaration</documentation>
+          <documentation>Hardware version of the product this EID applies to.</documentation>
         </annotation>
       </element>
       <element name="brandName" type="string" minOccurs="0">
@@ -102,17 +162,24 @@
       </element>
       <element name="generalRemarks" type="string" minOccurs="0">
         <annotation>
-          <documentation>author of this sheet may add remarks / non disclaimer statements </documentation>
+          <documentation>Remarks and disclaimer statements of the EID author.</documentation>
         </annotation>
       </element>
       <element name="levelOfOperation" type="sgr:LevelOfOperation" minOccurs="0">
         <annotation>
-          <documentation> defines the SGr Label Level 1...6 of the highest level functional profile
-            of this device </documentation>
+          <documentation>Level of operation of the product, defined by the highest level of its functional profiles.</documentation>
         </annotation>
       </element>
-      <element name="versionNumber" type="sgr:VersionNumber" minOccurs="0" />
-      <element name="testState" type="sgr:TestState" minOccurs="0" />
+      <element name="versionNumber" type="sgr:VersionNumber" minOccurs="0">
+        <annotation>
+          <documentation>Version of the EID; the first two parts must match the version in the file name.</documentation>
+        </annotation>
+      </element>
+      <element name="testState" type="sgr:TestState" minOccurs="0">
+        <annotation>
+          <documentation>Test state of the EID, one of None, Tested, Confirmed or Verified.</documentation>
+        </annotation>
+      </element>
       <element name="programmerHints" type="sgr:LegibleDescription" maxOccurs="unbounded" minOccurs="0">
         <annotation>
           <documentation>additional device-specific implementation hints for this device</documentation>
@@ -126,15 +193,38 @@
       <documentation>List of supported interfaces</documentation>
     </annotation>
     <choice>
-      <element name="modbusInterface" type="sgr:ModbusInterface" />
-      <element name="restApiInterface" type="sgr:RestApiInterface" />
-      <element name="contactInterface" type="sgr:ContactInterface" />
-      <element name="genericInterface" type="sgr:GenericInterface" />
-      <element name="messagingInterface" type="sgr:MessagingInterface" />
+      <element name="modbusInterface" type="sgr:ModbusInterface">
+        <annotation>
+          <documentation>Modbus interface of the product.</documentation>
+        </annotation>
+      </element>
+      <element name="restApiInterface" type="sgr:RestApiInterface">
+        <annotation>
+          <documentation>REST API interface of the product.</documentation>
+        </annotation>
+      </element>
+      <element name="contactInterface" type="sgr:ContactInterface">
+        <annotation>
+          <documentation>Contact interface of a product controlled through electrical contacts.</documentation>
+        </annotation>
+      </element>
+      <element name="genericInterface" type="sgr:GenericInterface">
+        <annotation>
+          <documentation>Generic interface without a specified transport service.</documentation>
+        </annotation>
+      </element>
+      <element name="messagingInterface" type="sgr:MessagingInterface">
+        <annotation>
+          <documentation>Messaging interface of the product, e.g. MQTT.</documentation>
+        </annotation>
+      </element>
     </choice>
   </complexType>
 
   <complexType name="DeviceFrame">
+    <annotation>
+      <documentation>Product description (EID) with general device information, configuration values and the communication interface.</documentation>
+    </annotation>
     <sequence>
       <element name="deviceName" type="string">
         <annotation>
@@ -146,12 +236,36 @@
           <documentation>Name of the Manufacturer or OEM</documentation>
         </annotation>
       </element>
-      <element name="specificationOwnerIdentification" type="sgr:SpecificationOwnerIdentification" />
-      <element name="releaseNotes" type="sgr:ReleaseNotes" />
-      <element name="deviceInformation" type="sgr:DeviceInformation" />
-      <element name="configurationList" type="sgr:ConfigurationList" minOccurs="0" />
-      <element name="genericAttributeList" type="sgr:GenericAttributeListProduct" minOccurs="0" />
-      <element name="interfaceList" type="sgr:InterfaceList" />
+      <element name="specificationOwnerIdentification" type="sgr:SpecificationOwnerIdentification">
+        <annotation>
+          <documentation>Identifier of the owner of the declaration, assigned by the SmartGridready declaration office; usually the manufacturer.</documentation>
+        </annotation>
+      </element>
+      <element name="releaseNotes" type="sgr:ReleaseNotes">
+        <annotation>
+          <documentation>Publication state and change log of the EID.</documentation>
+        </annotation>
+      </element>
+      <element name="deviceInformation" type="sgr:DeviceInformation">
+        <annotation>
+          <documentation>Common device information, together with a legible description.</documentation>
+        </annotation>
+      </element>
+      <element name="configurationList" type="sgr:ConfigurationList" minOccurs="0">
+        <annotation>
+          <documentation>Configuration values that must be provided when the device is instantiated.</documentation>
+        </annotation>
+      </element>
+      <element name="genericAttributeList" type="sgr:GenericAttributeListProduct" minOccurs="0">
+        <annotation>
+          <documentation>Generic attributes that describe static characteristics of the product.</documentation>
+        </annotation>
+      </element>
+      <element name="interfaceList" type="sgr:InterfaceList">
+        <annotation>
+          <documentation>Communication interface of the product.</documentation>
+        </annotation>
+      </element>
     </sequence>
   </complexType>
 

@@ -16,7 +16,12 @@
     <complexContent>
       <extension base="sgr:FunctionalProfileDescription">
         <sequence>
-          <element name="dataPointListElement" type="sgr:DataPointBase" minOccurs="0" maxOccurs="unbounded" />
+          <element name="dataPointListElement" type="sgr:DataPointBase" minOccurs="0" maxOccurs="unbounded">
+            <annotation>
+              <documentation>A data point of the functional profile, with its generic description and optional generic
+                attributes.</documentation>
+            </annotation>
+          </element>
         </sequence>
       </extension>
     </complexContent>
@@ -29,7 +34,11 @@
       <extension base="sgr:CommunicatorBase">
         <sequence>
           <element name="functionalProfileListElement" type="sgr:CommunicatorFunctionalProfile"
-            maxOccurs="unbounded" />
+            maxOccurs="unbounded">
+            <annotation>
+              <documentation>A functional profile supported by the communicator.</documentation>
+            </annotation>
+          </element>
         </sequence>
       </extension>
     </complexContent>

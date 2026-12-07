@@ -12,9 +12,21 @@
       <documentation> Contains versioning, history and release states</documentation>
     </annotation>
     <sequence>
-      <element name="state" type="sgr:ReleaseState" />
-      <element name="remarks" type="string" minOccurs="0" />
-      <element name="changeLog" type="sgr:ChangeLog" maxOccurs="unbounded" minOccurs="0" />
+      <element name="state" type="sgr:ReleaseState">
+        <annotation>
+          <documentation>Release state of this file: Draft, Review, Published or Revoked.</documentation>
+        </annotation>
+      </element>
+      <element name="remarks" type="string" minOccurs="0">
+        <annotation>
+          <documentation>Optional free-text remarks, e.g. open points during the draft phase.</documentation>
+        </annotation>
+      </element>
+      <element name="changeLog" type="sgr:ChangeLog" maxOccurs="unbounded" minOccurs="0">
+        <annotation>
+          <documentation>Change log entry for one version of this file; can occur multiple times.</documentation>
+        </annotation>
+      </element>
     </sequence>
   </complexType>
   <simpleType name="ReleaseState">
@@ -22,10 +34,26 @@
       <documentation>release state of this XML</documentation>
     </annotation>
     <restriction base="string">
-      <enumeration value="Draft" />
-      <enumeration value="Review" />
-      <enumeration value="Published" />
-      <enumeration value="Revoked" />
+      <enumeration value="Draft">
+        <annotation>
+          <documentation>Under development.</documentation>
+        </annotation>
+      </enumeration>
+      <enumeration value="Review">
+        <annotation>
+          <documentation>Ready for review by the relevant stakeholders.</documentation>
+        </annotation>
+      </enumeration>
+      <enumeration value="Published">
+        <annotation>
+          <documentation>Passed the review and ready to be used.</documentation>
+        </annotation>
+      </enumeration>
+      <enumeration value="Revoked">
+        <annotation>
+          <documentation>Obsolete; must not be used for further declarations.</documentation>
+        </annotation>
+      </enumeration>
     </restriction>
   </simpleType>
   <complexType name="ChangeLog">
@@ -33,10 +61,26 @@
       <documentation>document history</documentation>
     </annotation>
     <sequence>
-      <element name="version" type="string" />
-      <element name="date" type="date" />
-      <element name="author" type="string" />
-      <element name="comment" type="string" />
+      <element name="version" type="string">
+        <annotation>
+          <documentation>Version of the file that this change log entry refers to, e.g. 1.0.0.</documentation>
+        </annotation>
+      </element>
+      <element name="date" type="date">
+        <annotation>
+          <documentation>Date of the change.</documentation>
+        </annotation>
+      </element>
+      <element name="author" type="string">
+        <annotation>
+          <documentation>Author of the change, e.g. name and organization.</documentation>
+        </annotation>
+      </element>
+      <element name="comment" type="string">
+        <annotation>
+          <documentation>Description of the change.</documentation>
+        </annotation>
+      </element>
     </sequence>
   </complexType>
   <simpleType name="SpecificationOwnerIdentification">
@@ -49,8 +93,7 @@
   </simpleType>
   <simpleType name="PrecisionPercent">
     <annotation>
-      <documentation>Deprecated: not used by any schema. Precision defines the accuracy of a data point either related to a measurement
-        value, a simulation result or of a setpoint value </documentation>
+      <documentation>Precision of a measurement, a calculated result or the result of a process, in percent.</documentation>
     </annotation>
     <restriction base="decimal">
       <minInclusive value="0.001" />
@@ -117,35 +160,44 @@
   
   <complexType name="FunctionalProfileIdentification">
     <annotation>
-      <documentation> Specification of design source 0 means: specified by SmartGridready, the
-        Profile number follows the SmartGridready scheme &gt;0 means: specified by manufacturer hhhh,
-        the Profile number follows a manufacturers scheme </documentation>
+      <documentation>Identification of a functional profile: specification owner, category, type, level of operation and version.</documentation>
     </annotation>
     <sequence>
-      <element name="specificationOwnerIdentification" type="sgr:SpecificationOwnerIdentification" />
+      <element name="specificationOwnerIdentification" type="sgr:SpecificationOwnerIdentification">
+        <annotation>
+          <documentation>Identifies the organization that owns the specification; 0 is reserved for SmartGridready, other owners receive a number from the SmartGridready declaration office.</documentation>
+        </annotation>
+      </element>
       <element name="functionalProfileCategory" type="sgr:FunctionalProfileCategory">
         <annotation>
-          <documentation>The Profile Identification identifies the main profile classes. The
-            enumeration text is also documented with numbers being referenced in the profile number
-            hhhh.nnnn.uuuu.ss.VV.vv as nnnn </documentation>
+          <documentation>Category of the functional profile.</documentation>
         </annotation>
       </element>
-      <element name="functionalProfileType" type="string" />
+      <element name="functionalProfileType" type="string">
+        <annotation>
+          <documentation>Type of the functional profile within its category, e.g. ActivePowerAC.</documentation>
+        </annotation>
+      </element>
       <element name="levelOfOperation" type="sgr:LevelOfOperation">
         <annotation>
-          <documentation> levelOfOperation defines a controls complexity level m) for read-only
-            monitoring data points level 1) single contact 2) 2 or more contacts /state controlled
-            interface 3) statistical defined characteristics tables 4) dynamic real-time control
-            combined with statistical defined characteristics tables 5) dynamic real-time control
-            combined with dynamic changeable characteristics tables 6) prediction based systems </documentation>
+          <documentation>Level of operation (complexity of the controls): m) monitoring, 1) on-off,
+            2) discrete values, 3) set of characteristic curves, 4) continuous values, 5) dynamically
+            changeable characteristics tables, 6) prediction based systems; m can be combined with a level, e.g. 4m.</documentation>
         </annotation>
       </element>
-      <element name="versionNumber" type="sgr:VersionNumber" />
+      <element name="versionNumber" type="sgr:VersionNumber">
+        <annotation>
+          <documentation>Version number of the functional profile (primary, secondary and sub-release version).</documentation>
+        </annotation>
+      </element>
     </sequence>
   </complexType>
 
   <!-- help construct to support definition of types valid for the code generator -->
   <complexType name="EmptyType">
+    <annotation>
+      <documentation>Empty type without content; the element name alone selects the data type.</documentation>
+    </annotation>
     <sequence />
   </complexType>
 
@@ -155,7 +207,11 @@
       <documentation>Enum of states. Maps device-specific register values (ordinals) to literals.</documentation>
     </annotation>
     <sequence>
-      <element name="enumEntry" type="sgr:EnumEntry" maxOccurs="unbounded" />
+      <element name="enumEntry" type="sgr:EnumEntry" maxOccurs="unbounded">
+        <annotation>
+          <documentation>Mapping of one device-specific ordinal value to its literal.</documentation>
+        </annotation>
+      </element>
       <element name="hexMask" type="hexBinary" minOccurs="0" >
         <annotation>
           <documentation>hex mask for bit-wise AND before evaluating the enum</documentation>
@@ -170,42 +226,102 @@
       <documentation>Maps a device specific ordinal to its literal</documentation>
     </annotation>
     <sequence>
-      <element name="literal" type="string" />
-      <element name="ordinal" type="int" />
-      <element name="description" type="string" minOccurs="0"/>
+      <element name="literal" type="string">
+        <annotation>
+          <documentation>Enum literal as used on the generic interface.</documentation>
+        </annotation>
+      </element>
+      <element name="ordinal" type="int">
+        <annotation>
+          <documentation>Device-specific integer value that represents the literal.</documentation>
+        </annotation>
+      </element>
+      <element name="description" type="string" minOccurs="0">
+        <annotation>
+          <documentation>Optional description of the enum literal.</documentation>
+        </annotation>
+      </element>
     </sequence>
   </complexType>
 
   <!-- defines a single mapping from an enum literal to an ordinal (integer) value -->
   <complexType name="EnumEntryRecordFunctionalProfile">
+    <annotation>
+      <documentation>Enum literal defined by a functional profile.</documentation>
+    </annotation>
     <sequence>
-      <element name="literal" type="string" />
-      <element name="description" type="string" minOccurs="0"/>
+      <element name="literal" type="string">
+        <annotation>
+          <documentation>Enum literal defined by the functional profile.</documentation>
+        </annotation>
+      </element>
+      <element name="description" type="string" minOccurs="0">
+        <annotation>
+          <documentation>Optional description of the enum literal.</documentation>
+        </annotation>
+      </element>
     </sequence>
   </complexType>
 
   <!-- defines a single mapping from an enum literal to an ordinal (integer) value -->
   <complexType name="EnumEntryProductRecord">
+    <annotation>
+      <documentation>Maps an enum literal to an optional device-specific ordinal value.</documentation>
+    </annotation>
     <sequence>
-      <element name="literal" type="string" />
-      <element name="ordinal" type="int" minOccurs="0" />
-      <element name="description" type="string" minOccurs="0"/>
+      <element name="literal" type="string">
+        <annotation>
+          <documentation>Enum literal as used on the generic interface.</documentation>
+        </annotation>
+      </element>
+      <element name="ordinal" type="int" minOccurs="0">
+        <annotation>
+          <documentation>Optional device-specific integer value that represents the literal.</documentation>
+        </annotation>
+      </element>
+      <element name="description" type="string" minOccurs="0">
+        <annotation>
+          <documentation>Optional description of the enum literal.</documentation>
+        </annotation>
+      </element>
     </sequence>
   </complexType>
 
   <!-- mapping table containing modbus to generic enumeration mapping records -->
   <complexType name="EnumMapFunctionalProfile">
+    <annotation>
+      <documentation>List of the enum literals defined by a functional profile.</documentation>
+    </annotation>
     <sequence>
-      <element name="enumEntry" type="sgr:EnumEntryRecordFunctionalProfile" minOccurs="0" maxOccurs="unbounded" />
-      <element name="hexMask" type="hexBinary" minOccurs="0"/>
+      <element name="enumEntry" type="sgr:EnumEntryRecordFunctionalProfile" minOccurs="0" maxOccurs="unbounded">
+        <annotation>
+          <documentation>Enum literal that the data point can take.</documentation>
+        </annotation>
+      </element>
+      <element name="hexMask" type="hexBinary" minOccurs="0">
+        <annotation>
+          <documentation>Optional hex mask for a bit-wise AND before evaluating the enum.</documentation>
+        </annotation>
+      </element>
     </sequence>
   </complexType>
 
   <!-- mapping table containing modbus to generic enumeration mapping records -->
   <complexType name="EnumMapProduct">
+    <annotation>
+      <documentation>Maps device-specific ordinal values to enum literals.</documentation>
+    </annotation>
     <sequence>
-      <element name="enumEntry" type="sgr:EnumEntryProductRecord" maxOccurs="unbounded" />
-      <element name="hexMask" type="hexBinary" minOccurs="0"/>
+      <element name="enumEntry" type="sgr:EnumEntryProductRecord" maxOccurs="unbounded">
+        <annotation>
+          <documentation>Mapping of an enum literal to its device-specific ordinal value.</documentation>
+        </annotation>
+      </element>
+      <element name="hexMask" type="hexBinary" minOccurs="0">
+        <annotation>
+          <documentation>Optional hex mask for a bit-wise AND before evaluating the enum.</documentation>
+        </annotation>
+      </element>
     </sequence>
   </complexType>
 
@@ -216,7 +332,11 @@
         bit patterns (as hex mask) to literals.</documentation>
     </annotation>
     <sequence>
-      <element name="bitmapEntry" type="sgr:BitmapEntryProduct" maxOccurs="unbounded"/>
+      <element name="bitmapEntry" type="sgr:BitmapEntryProduct" maxOccurs="unbounded">
+        <annotation>
+          <documentation>Mapping of a device-specific bit mask to a literal.</documentation>
+        </annotation>
+      </element>
     </sequence>
   </complexType>
 
@@ -227,7 +347,11 @@
         bit patterns (as hex mask) to literals.</documentation>
     </annotation>
     <sequence>
-      <element name="bitmapEntry" type="sgr:BitmapEntryFunctionalProfile" minOccurs="0" maxOccurs="unbounded"/>
+      <element name="bitmapEntry" type="sgr:BitmapEntryFunctionalProfile" minOccurs="0" maxOccurs="unbounded">
+        <annotation>
+          <documentation>Literal of a status bit defined by the functional profile.</documentation>
+        </annotation>
+      </element>
     </sequence>
   </complexType>
 
@@ -237,9 +361,21 @@
       <documentation>Maps a device-specific bit mask to a literal</documentation>
     </annotation>
     <sequence>
-      <element name="literal" type="string" />
-      <element name="hexMask" type="hexBinary" />
-      <element name="description" type="string" minOccurs="0" />
+      <element name="literal" type="string">
+        <annotation>
+          <documentation>Literal that represents the bits selected by hexMask.</documentation>
+        </annotation>
+      </element>
+      <element name="hexMask" type="hexBinary">
+        <annotation>
+          <documentation>Device-specific bit mask that selects the bits of this literal.</documentation>
+        </annotation>
+      </element>
+      <element name="description" type="string" minOccurs="0">
+        <annotation>
+          <documentation>Optional description of the literal.</documentation>
+        </annotation>
+      </element>
     </sequence>
   </complexType>  
 
@@ -249,8 +385,16 @@
       <documentation>Maps a device-specific bit mask to a literal</documentation>
     </annotation>
     <sequence>
-      <element name="literal" type="string" />
-      <element name="description" type="string" minOccurs="0" />
+      <element name="literal" type="string">
+        <annotation>
+          <documentation>Literal of a status bit.</documentation>
+        </annotation>
+      </element>
+      <element name="description" type="string" minOccurs="0">
+        <annotation>
+          <documentation>Optional description of the literal.</documentation>
+        </annotation>
+      </element>
     </sequence>
   </complexType>  
 
@@ -261,43 +405,126 @@
         into native data types in their programming language (java, python, go lang, ...)</documentation>
     </annotation>
     <choice>
-      <element name="boolean" type="sgr:EmptyType" />
-      <element name="int8" type="sgr:EmptyType" />
-      <element name="int16" type="sgr:EmptyType" />
-      <element name="int32" type="sgr:EmptyType" />
-      <element name="int64" type="sgr:EmptyType" />
-      <element name="int8U" type="sgr:EmptyType" />
-      <element name="int16U" type="sgr:EmptyType" />
-      <element name="int32U" type="sgr:EmptyType" />
-      <element name="int64U" type="sgr:EmptyType" />
-      <element name="float32" type="sgr:EmptyType" />
-      <element name="float64" type="sgr:EmptyType" />
-      <element name="dateTime" type="sgr:EmptyType" />
-      <element name="string" type="sgr:EmptyType" />
+      <element name="boolean" type="sgr:EmptyType">
+        <annotation>
+          <documentation>A boolean value.</documentation>
+        </annotation>
+      </element>
+      <element name="int8" type="sgr:EmptyType">
+        <annotation>
+          <documentation>An 8 bit signed integer.</documentation>
+        </annotation>
+      </element>
+      <element name="int16" type="sgr:EmptyType">
+        <annotation>
+          <documentation>A 16 bit signed integer.</documentation>
+        </annotation>
+      </element>
+      <element name="int32" type="sgr:EmptyType">
+        <annotation>
+          <documentation>A 32 bit signed integer.</documentation>
+        </annotation>
+      </element>
+      <element name="int64" type="sgr:EmptyType">
+        <annotation>
+          <documentation>A 64 bit signed integer.</documentation>
+        </annotation>
+      </element>
+      <element name="int8U" type="sgr:EmptyType">
+        <annotation>
+          <documentation>An 8 bit unsigned integer.</documentation>
+        </annotation>
+      </element>
+      <element name="int16U" type="sgr:EmptyType">
+        <annotation>
+          <documentation>A 16 bit unsigned integer.</documentation>
+        </annotation>
+      </element>
+      <element name="int32U" type="sgr:EmptyType">
+        <annotation>
+          <documentation>A 32 bit unsigned integer.</documentation>
+        </annotation>
+      </element>
+      <element name="int64U" type="sgr:EmptyType">
+        <annotation>
+          <documentation>A 64 bit unsigned integer.</documentation>
+        </annotation>
+      </element>
+      <element name="float32" type="sgr:EmptyType">
+        <annotation>
+          <documentation>A 32 bit floating point number (float).</documentation>
+        </annotation>
+      </element>
+      <element name="float64" type="sgr:EmptyType">
+        <annotation>
+          <documentation>A 64 bit floating point number (double).</documentation>
+        </annotation>
+      </element>
+      <element name="dateTime" type="sgr:EmptyType">
+        <annotation>
+          <documentation>A date/time value; the format is device specific.</documentation>
+        </annotation>
+      </element>
+      <element name="string" type="sgr:EmptyType">
+        <annotation>
+          <documentation>A string value.</documentation>
+        </annotation>
+      </element>
     </choice>
   </group>
 
   <!-- the basic data based used für the generic level of a communicator -->
   <complexType name="DataTypeProduct">
     <annotation>
-      <documentation>Generic high-devel data types. Implementations of this XSD map these types
+      <documentation>Generic high-level data types. Implementations of this XSD map these types
         into native data types in their programming language (java, python, go lang, ...)</documentation>
     </annotation>
     <choice>
-      <element name="enum" type="sgr:EnumMapProduct" />
-      <element name="bitmap" type="sgr:BitmapProduct" />
-      <element name="json" type="sgr:EmptyValue" />
+      <element name="enum" type="sgr:EnumMapProduct">
+        <annotation>
+          <documentation>Enumerated values; maps device-specific ordinal values to literals.</documentation>
+        </annotation>
+      </element>
+      <element name="bitmap" type="sgr:BitmapProduct">
+        <annotation>
+          <documentation>Bitmap values; maps device-specific bit masks to literals.</documentation>
+        </annotation>
+      </element>
+      <element name="json" type="sgr:EmptyValue">
+        <annotation>
+          <documentation>A JSON object or a JSON array.</documentation>
+        </annotation>
+      </element>
       <group ref="sgr:DataType" />
     </choice>
   </complexType>
 
   <complexType name="JSonElemFunctionalProfile">
+    <annotation>
+      <documentation>Key and value type of a JSON element in a functional profile.</documentation>
+    </annotation>
     <sequence>
-      <element name="key" type="string"/>
+      <element name="key" type="string">
+        <annotation>
+          <documentation>Key of the JSON element.</documentation>
+        </annotation>
+      </element>
       <choice>
-        <element name="date" type="sgr:EmptyValue"/>
-        <element name="string" type="sgr:EmptyValue"/>
-        <element name="number" type="sgr:EmptyValue"/>
+        <element name="date" type="sgr:EmptyValue">
+          <annotation>
+            <documentation>The JSON element holds a date value.</documentation>
+          </annotation>
+        </element>
+        <element name="string" type="sgr:EmptyValue">
+          <annotation>
+            <documentation>The JSON element holds a string value.</documentation>
+          </annotation>
+        </element>
+        <element name="number" type="sgr:EmptyValue">
+          <annotation>
+            <documentation>The JSON element holds a numeric value.</documentation>
+          </annotation>
+        </element>
       </choice>
     </sequence>
   </complexType>
@@ -307,24 +534,54 @@
       <documentation>Deprecated: not used by any schema.</documentation>
     </annotation>
     <sequence>
-      <element name="param" type="sgr:JSonElemFunctionalProfile" maxOccurs="unbounded"/>
+      <element name="param" type="sgr:JSonElemFunctionalProfile" maxOccurs="unbounded">
+        <annotation>
+          <documentation>Request parameter, described as a JSON element.</documentation>
+        </annotation>
+      </element>
     </sequence>
   </complexType>
 
   <complexType name="JSonArrayOutputFunctionalProfile">
+    <annotation>
+      <documentation>Structure of a JSON array in a functional profile.</documentation>
+    </annotation>
     <sequence>
-      <element name="name" type="string" minOccurs="0" maxOccurs="1"/>
+      <element name="name" type="string" minOccurs="0" maxOccurs="1">
+        <annotation>
+          <documentation>Optional name of the JSON array.</documentation>
+        </annotation>
+      </element>
       <choice minOccurs="0" maxOccurs="unbounded">
-        <element name="array" type="sgr:JSonArrayOutputFunctionalProfile"/>
-        <element name="elem" type="sgr:JSonElemFunctionalProfile"/>
+        <element name="array" type="sgr:JSonArrayOutputFunctionalProfile">
+          <annotation>
+            <documentation>Nested JSON array.</documentation>
+          </annotation>
+        </element>
+        <element name="elem" type="sgr:JSonElemFunctionalProfile">
+          <annotation>
+            <documentation>JSON element contained in the array.</documentation>
+          </annotation>
+        </element>
       </choice>
     </sequence>
   </complexType>
 
   <complexType name="JSonOutputFunctionalProfile">
+    <annotation>
+      <documentation>Optional description of the structure of JSON data in a functional profile.</documentation>
+    </annotation>
     <choice minOccurs="0" maxOccurs="unbounded">
-      <element name="array" type="sgr:JSonArrayOutputFunctionalProfile"/>
-      <element name="elem" type="sgr:JSonElemFunctionalProfile"/>
+      <element name="array" type="sgr:JSonArrayOutputFunctionalProfile">
+        <annotation>
+          <documentation>JSON array contained in the JSON structure.</documentation>
+        </annotation>
+      </element>
+      <element name="elem" type="sgr:JSonElemFunctionalProfile">
+        <annotation>
+          <documentation>JSON element contained in the JSON structure.</documentation>
+        </annotation>
+      </element>
     </choice>
   </complexType>
 
@@ -335,9 +592,21 @@
         into native data types in their programming language (java, python, golang, ...)</documentation>
     </annotation>
     <choice>
-      <element name="enum" type="sgr:EnumMapFunctionalProfile" />
-      <element name="bitmap" type="sgr:BitmapFunctionalProfile" />
-      <element name="json" type="sgr:JSonOutputFunctionalProfile"/>
+      <element name="enum" type="sgr:EnumMapFunctionalProfile">
+        <annotation>
+          <documentation>Enumerated values; lists the literals defined by the functional profile.</documentation>
+        </annotation>
+      </element>
+      <element name="bitmap" type="sgr:BitmapFunctionalProfile">
+        <annotation>
+          <documentation>Bitmap values; lists the status bit literals defined by the functional profile.</documentation>
+        </annotation>
+      </element>
+      <element name="json" type="sgr:JSonOutputFunctionalProfile">
+        <annotation>
+          <documentation>A JSON object or a JSON array, optionally with a description of its structure.</documentation>
+        </annotation>
+      </element>
       <group ref="sgr:DataType" />
     </choice>
   </complexType>
@@ -345,13 +614,25 @@
   <!-- enumeration to select mandatory, optional or recommended use of elements -->
   <simpleType name="PresenceLevel">
     <annotation>
-      <documentation>Indicates whether the element is mandatory (M), recommended (R, at least one of
-        the R elements must be present), or optional (O, can be omitted)</documentation>
+      <documentation>Indicates whether the element is mandatory (M, must be present), recommended (R,
+        should be present; if no element is mandatory, at least one R element must be present), or optional (O, can be omitted)</documentation>
     </annotation>
     <restriction base="string">
-      <enumeration value="M" />
-      <enumeration value="R" />
-      <enumeration value="O" />
+      <enumeration value="M">
+        <annotation>
+          <documentation>Mandatory: the data point must be present.</documentation>
+        </annotation>
+      </enumeration>
+      <enumeration value="R">
+        <annotation>
+          <documentation>Recommended: the data point should be present.</documentation>
+        </annotation>
+      </enumeration>
+      <enumeration value="O">
+        <annotation>
+          <documentation>Optional: the data point can be omitted.</documentation>
+        </annotation>
+      </enumeration>
     </restriction>
   </simpleType>
 
@@ -362,9 +643,21 @@
       <documentation>Read/write direction with read (R), write (W), read-write (RW)</documentation>
     </annotation>
     <restriction base="string">
-      <enumeration value="R" />
-      <enumeration value="W" />
-      <enumeration value="RW" />
+      <enumeration value="R">
+        <annotation>
+          <documentation>Read.</documentation>
+        </annotation>
+      </enumeration>
+      <enumeration value="W">
+        <annotation>
+          <documentation>Write.</documentation>
+        </annotation>
+      </enumeration>
+      <enumeration value="RW">
+        <annotation>
+          <documentation>Read and write.</documentation>
+        </annotation>
+      </enumeration>
     </restriction>
   </simpleType>
   <simpleType name="DataDirectionProduct">
@@ -373,11 +666,31 @@
         persistent storage (RWP), or constant (C)</documentation>
     </annotation>
     <restriction base="string">
-      <enumeration value="C" />
-      <enumeration value="R" />
-      <enumeration value="W" />
-      <enumeration value="RW" />
-      <enumeration value="RWP" />
+      <enumeration value="C">
+        <annotation>
+          <documentation>Constant value, defined in the value element.</documentation>
+        </annotation>
+      </enumeration>
+      <enumeration value="R">
+        <annotation>
+          <documentation>Read.</documentation>
+        </annotation>
+      </enumeration>
+      <enumeration value="W">
+        <annotation>
+          <documentation>Write.</documentation>
+        </annotation>
+      </enumeration>
+      <enumeration value="RW">
+        <annotation>
+          <documentation>Read and write.</documentation>
+        </annotation>
+      </enumeration>
+      <enumeration value="RWP">
+        <annotation>
+          <documentation>Read and write persistent.</documentation>
+        </annotation>
+      </enumeration>
     </restriction>
   </simpleType>
   <!-- create a new title as separator in between type definitions -->
@@ -417,18 +730,37 @@
         far en, de, fr and it is possible </documentation>
     </annotation>
     <restriction base="string">
-      <enumeration value="de" />
-      <enumeration value="en" />
-      <enumeration value="fr" />
-      <enumeration value="it" />
+      <enumeration value="de">
+        <annotation>
+          <documentation>German.</documentation>
+        </annotation>
+      </enumeration>
+      <enumeration value="en">
+        <annotation>
+          <documentation>English.</documentation>
+        </annotation>
+      </enumeration>
+      <enumeration value="fr">
+        <annotation>
+          <documentation>French.</documentation>
+        </annotation>
+      </enumeration>
+      <enumeration value="it">
+        <annotation>
+          <documentation>Italian.</documentation>
+        </annotation>
+      </enumeration>
     </restriction>
   </simpleType>
   <complexType name="VersionNumber">
     <annotation>
-      <documentation>a three digit version mumber system.</documentation>
+      <documentation>a three digit version number system.</documentation>
     </annotation>
     <sequence>
       <element name="primaryVersionNumber">
+        <annotation>
+          <documentation>Primary (major) version; incremented on breaking changes.</documentation>
+        </annotation>
         <simpleType>
           <restriction base="int">
             <minInclusive value="0" />
@@ -436,6 +768,9 @@
         </simpleType>
       </element>
       <element name="secondaryVersionNumber">
+        <annotation>
+          <documentation>Secondary (minor) version; incremented on backward compatible additions of functionality.</documentation>
+        </annotation>
         <simpleType>
           <restriction base="int">
             <minInclusive value="0" />
@@ -443,6 +778,9 @@
         </simpleType>
       </element>
       <element name="subReleaseVersionNumber">
+        <annotation>
+          <documentation>Sub-release version; incremented on non-functional changes such as descriptions, translations or remarks.</documentation>
+        </annotation>
         <simpleType>
           <restriction base="int">
             <minInclusive value="0" />
@@ -456,72 +794,271 @@
       <documentation>Device Category is inherited from EEBUS, a growing list of supported Devices</documentation>
     </annotation>
     <restriction base="string">
-      <enumeration value="Battery" />
-      <enumeration value="Compressor" />
-      <enumeration value="DeviceInformation" />
-      <enumeration value="DHWCircuit" />
-      <enumeration value="DHWStorage" />
-      <enumeration value="Dishwasher" />
-      <enumeration value="Dryer" />
-      <enumeration value="ElectricalImmersionHeater" />
-      <enumeration value="Fan" />
-      <enumeration value="GasHeatingAppliance" />
-      <enumeration value="Generic" />
-      <enumeration value="HeatingBufferStorage" />
-      <enumeration value="HeatingCircuit" />
-      <enumeration value="HeatingObject" />
-      <enumeration value="HeatingZone" />
-      <enumeration value="HeatPumpAppliance" />
-      <enumeration value="HeatSinkCircuit" />
-      <enumeration value="HeatSourceCircuit" />
-      <enumeration value="HeatSourceUnit" />
-      <enumeration value="HVACController" />
-      <enumeration value="HVACRoom" />
-      <enumeration value="InstantDHWHeater" />
-      <enumeration value="Inverter" />
-      <enumeration value="OilHeatingAppliance" />
-      <enumeration value="Pump" />
-      <enumeration value="RefrigerantCircuit" />
-      <enumeration value="SmartEnergyAppliance" />
-      <enumeration value="SolarDHWStorage" />
-      <enumeration value="SolarThermalCircuit" />
-      <enumeration value="SubMeterElectricity" />
-      <enumeration value="TemperatureSensor" />
-      <enumeration value="Washer" />
-      <enumeration value="BatterySystem" />
-      <enumeration value="ElectricityGenerationSystem" />
-      <enumeration value="ElectricityStorageSystem" />
+      <enumeration value="Battery">
+        <annotation>
+          <documentation>Battery.</documentation>
+        </annotation>
+      </enumeration>
+      <enumeration value="Compressor">
+        <annotation>
+          <documentation>Compressor.</documentation>
+        </annotation>
+      </enumeration>
+      <enumeration value="DeviceInformation">
+        <annotation>
+          <documentation>Device information.</documentation>
+        </annotation>
+      </enumeration>
+      <enumeration value="DHWCircuit">
+        <annotation>
+          <documentation>Domestic hot water circuit.</documentation>
+        </annotation>
+      </enumeration>
+      <enumeration value="DHWStorage">
+        <annotation>
+          <documentation>Domestic hot water storage.</documentation>
+        </annotation>
+      </enumeration>
+      <enumeration value="Dishwasher">
+        <annotation>
+          <documentation>Dishwasher.</documentation>
+        </annotation>
+      </enumeration>
+      <enumeration value="Dryer">
+        <annotation>
+          <documentation>Dryer.</documentation>
+        </annotation>
+      </enumeration>
+      <enumeration value="ElectricalImmersionHeater">
+        <annotation>
+          <documentation>Electrical immersion heater.</documentation>
+        </annotation>
+      </enumeration>
+      <enumeration value="Fan">
+        <annotation>
+          <documentation>Fan.</documentation>
+        </annotation>
+      </enumeration>
+      <enumeration value="GasHeatingAppliance">
+        <annotation>
+          <documentation>Gas heating appliance.</documentation>
+        </annotation>
+      </enumeration>
+      <enumeration value="Generic">
+        <annotation>
+          <documentation>Generic device.</documentation>
+        </annotation>
+      </enumeration>
+      <enumeration value="HeatingBufferStorage">
+        <annotation>
+          <documentation>Heating buffer storage.</documentation>
+        </annotation>
+      </enumeration>
+      <enumeration value="HeatingCircuit">
+        <annotation>
+          <documentation>Heating circuit.</documentation>
+        </annotation>
+      </enumeration>
+      <enumeration value="HeatingObject">
+        <annotation>
+          <documentation>Heating object.</documentation>
+        </annotation>
+      </enumeration>
+      <enumeration value="HeatingZone">
+        <annotation>
+          <documentation>Heating zone.</documentation>
+        </annotation>
+      </enumeration>
+      <enumeration value="HeatPumpAppliance">
+        <annotation>
+          <documentation>Heat pump appliance.</documentation>
+        </annotation>
+      </enumeration>
+      <enumeration value="HeatSinkCircuit">
+        <annotation>
+          <documentation>Heat sink circuit.</documentation>
+        </annotation>
+      </enumeration>
+      <enumeration value="HeatSourceCircuit">
+        <annotation>
+          <documentation>Heat source circuit.</documentation>
+        </annotation>
+      </enumeration>
+      <enumeration value="HeatSourceUnit">
+        <annotation>
+          <documentation>Heat source unit.</documentation>
+        </annotation>
+      </enumeration>
+      <enumeration value="HVACController">
+        <annotation>
+          <documentation>HVAC controller.</documentation>
+        </annotation>
+      </enumeration>
+      <enumeration value="HVACRoom">
+        <annotation>
+          <documentation>HVAC room.</documentation>
+        </annotation>
+      </enumeration>
+      <enumeration value="InstantDHWHeater">
+        <annotation>
+          <documentation>Instantaneous domestic hot water heater.</documentation>
+        </annotation>
+      </enumeration>
+      <enumeration value="Inverter">
+        <annotation>
+          <documentation>Inverter.</documentation>
+        </annotation>
+      </enumeration>
+      <enumeration value="OilHeatingAppliance">
+        <annotation>
+          <documentation>Oil heating appliance.</documentation>
+        </annotation>
+      </enumeration>
+      <enumeration value="Pump">
+        <annotation>
+          <documentation>Pump.</documentation>
+        </annotation>
+      </enumeration>
+      <enumeration value="RefrigerantCircuit">
+        <annotation>
+          <documentation>Refrigerant circuit.</documentation>
+        </annotation>
+      </enumeration>
+      <enumeration value="SmartEnergyAppliance">
+        <annotation>
+          <documentation>Smart energy appliance.</documentation>
+        </annotation>
+      </enumeration>
+      <enumeration value="SolarDHWStorage">
+        <annotation>
+          <documentation>Solar domestic hot water storage.</documentation>
+        </annotation>
+      </enumeration>
+      <enumeration value="SolarThermalCircuit">
+        <annotation>
+          <documentation>Solar thermal circuit.</documentation>
+        </annotation>
+      </enumeration>
+      <enumeration value="SubMeterElectricity">
+        <annotation>
+          <documentation>Electricity sub-meter.</documentation>
+        </annotation>
+      </enumeration>
+      <enumeration value="TemperatureSensor">
+        <annotation>
+          <documentation>Temperature sensor.</documentation>
+        </annotation>
+      </enumeration>
+      <enumeration value="Washer">
+        <annotation>
+          <documentation>Washing machine.</documentation>
+        </annotation>
+      </enumeration>
+      <enumeration value="BatterySystem">
+        <annotation>
+          <documentation>Battery system.</documentation>
+        </annotation>
+      </enumeration>
+      <enumeration value="ElectricityGenerationSystem">
+        <annotation>
+          <documentation>Electricity generation system.</documentation>
+        </annotation>
+      </enumeration>
+      <enumeration value="ElectricityStorageSystem">
+        <annotation>
+          <documentation>Electricity storage system.</documentation>
+        </annotation>
+      </enumeration>
       <enumeration value="SGCP">
         <annotation>
           <documentation>EEBUS: GridConnectionPointOfPremises</documentation>
         </annotation>
       </enumeration>
-      <enumeration value="Household" />
-      <enumeration value="PVSystem" />
-      <enumeration value="EV" />
-      <enumeration value="EVSE" />
+      <enumeration value="Household">
+        <annotation>
+          <documentation>Household.</documentation>
+        </annotation>
+      </enumeration>
+      <enumeration value="PVSystem">
+        <annotation>
+          <documentation>Photovoltaic system.</documentation>
+        </annotation>
+      </enumeration>
+      <enumeration value="EV">
+        <annotation>
+          <documentation>Electric vehicle (EV).</documentation>
+        </annotation>
+      </enumeration>
+      <enumeration value="EVSE">
+        <annotation>
+          <documentation>Electric vehicle supply equipment (EVSE).</documentation>
+        </annotation>
+      </enumeration>
       <enumeration value="ChargingStation">
         <annotation>
           <documentation>EEBUS: ChargingOutlet</documentation>
         </annotation>
       </enumeration>
-      <enumeration value="Actuator" />
-      <enumeration value="CEM" />
-      <enumeration value="Sensor" />
-      <enumeration value="Controller" />
-      <enumeration value="EnvCondition" />
-      <enumeration value="FlexBuildingCampus" />
-      <enumeration value="Metering" />
-      <enumeration value="DynamicTariff" />
+      <enumeration value="Actuator">
+        <annotation>
+          <documentation>Actuator.</documentation>
+        </annotation>
+      </enumeration>
+      <enumeration value="CEM">
+        <annotation>
+          <documentation>Customer energy manager (CEM).</documentation>
+        </annotation>
+      </enumeration>
+      <enumeration value="Sensor">
+        <annotation>
+          <documentation>Sensor.</documentation>
+        </annotation>
+      </enumeration>
+      <enumeration value="Controller">
+        <annotation>
+          <documentation>Controller.</documentation>
+        </annotation>
+      </enumeration>
+      <enumeration value="EnvCondition">
+        <annotation>
+          <documentation>Environmental conditions.</documentation>
+        </annotation>
+      </enumeration>
+      <enumeration value="FlexBuildingCampus">
+        <annotation>
+          <documentation>Flexible building or campus.</documentation>
+        </annotation>
+      </enumeration>
+      <enumeration value="Metering">
+        <annotation>
+          <documentation>Metering device.</documentation>
+        </annotation>
+      </enumeration>
+      <enumeration value="DynamicTariff">
+        <annotation>
+          <documentation>Dynamic tariff.</documentation>
+        </annotation>
+      </enumeration>
     </restriction>
   </simpleType>
   <simpleType name="Units">
+    <annotation>
+      <documentation>Unit of a value.</documentation>
+    </annotation>
     <restriction base="string">
       <!-- <enumeration value="AMPERE_SQUARE_METERS" /> -->
-      <enumeration value="AMPERES" />
+      <enumeration value="AMPERES">
+        <annotation>
+          <documentation>Amperes (A).</documentation>
+        </annotation>
+      </enumeration>
       <!-- <enumeration value="AMPERES_PER_METER" /> -->
       <!-- <enumeration value="AMPERES_PER_SQUARE_METER" /> -->
-      <enumeration value="BARS" />
+      <enumeration value="BARS">
+        <annotation>
+          <documentation>Bars (bar).</documentation>
+        </annotation>
+      </enumeration>
       <!-- <enumeration value="BTUS" /> -->
       <!-- <enumeration value="BTUS_PER_HOUR" /> -->
       <!-- <enumeration value="BTUS_PER_POUND" /> -->
@@ -534,9 +1071,17 @@
       <!-- <enumeration value="CUBIC_FEET" /> -->
       <!-- <enumeration value="CUBIC_FEET_PER_MINUTE" /> -->
       <!-- <enumeration value="CUBIC_FEET_PER_SECOND" /> -->
-      <enumeration value="CUBIC_METERS" />
+      <enumeration value="CUBIC_METERS">
+        <annotation>
+          <documentation>Cubic meters (m³).</documentation>
+        </annotation>
+      </enumeration>
       <!-- <enumeration value="CUBIC_METERS_PER_MINUTE" /> -->
-      <enumeration value="CUBIC_METERS_PER_SECOND" />
+      <enumeration value="CUBIC_METERS_PER_SECOND">
+        <annotation>
+          <documentation>Cubic meters per second (m³/s).</documentation>
+        </annotation>
+      </enumeration>
       <!-- <enumeration value="CURRENCY1" /> -->
       <!-- <enumeration value="CURRENCY10" /> -->
       <!-- <enumeration value="CURRENCY2" /> -->
@@ -553,16 +1098,28 @@
       <!-- <enumeration value="DEGREE_DAYS_CELSIUS" /> -->
       <!-- <enumeration value="DEGREE_DAYS_FAHRENHEIT" /> -->
       <!-- <enumeration value="DEGREES_ANGULAR" /> -->
-      <enumeration value="DEGREES_CELSIUS" />
+      <enumeration value="DEGREES_CELSIUS">
+        <annotation>
+          <documentation>Degrees Celsius (°C).</documentation>
+        </annotation>
+      </enumeration>
       <!-- <enumeration value="DEGREES_CELSIUS_PER_HOUR" /> -->
       <!-- <enumeration value="DEGREES_CELSIUS_PER_MINUTE" /> -->
       <!-- <enumeration value="DEGREES_FAHRENHEIT" /> -->
       <!-- <enumeration value="DEGREES_FAHRENHEIT_PER_HOUR" /> -->
       <!-- <enumeration value="DEGREES_FAHRENHEIT_PER_MINUTE" /> -->
-      <enumeration value="DEGREES_KELVIN" />
+      <enumeration value="DEGREES_KELVIN">
+        <annotation>
+          <documentation>Kelvin (K).</documentation>
+        </annotation>
+      </enumeration>
       <!-- <enumeration value="DEGREES_KELVIN_PER_HOUR" /> -->
       <!-- <enumeration value="DEGREES_KELVIN_PER_MINUTE" /> -->
-      <enumeration value="DEGREES_PHASE" />
+      <enumeration value="DEGREES_PHASE">
+        <annotation>
+          <documentation>Degrees of phase angle (°).</documentation>
+        </annotation>
+      </enumeration>
       <!-- <enumeration value="DELTA_DEGREES_FAHRENHEIT" /> -->
       <!-- <enumeration value="DELTA_DEGREES_KELVIN" /> -->
       <!-- <enumeration value="FARADS" /> -->
@@ -576,9 +1133,17 @@
       <!-- <enumeration value="GRAMS_PER_SECOND" /> -->
       <!-- <enumeration value="HECTOPASCALS" /> -->
       <!-- <enumeration value="HENRYS" /> -->
-      <enumeration value="HERTZ" />
+      <enumeration value="HERTZ">
+        <annotation>
+          <documentation>Hertz (Hz).</documentation>
+        </annotation>
+      </enumeration>
       <!-- <enumeration value="HORSEPOWER" /> -->
-      <enumeration value="HOURS" />
+      <enumeration value="HOURS">
+        <annotation>
+          <documentation>Hours (h).</documentation>
+        </annotation>
+      </enumeration>
       <!-- <enumeration value="HUNDREDTHS_SECONDS" /> -->
       <!-- <enumeration value="IMPERIAL_GALLONS" /> -->
       <!-- <enumeration value="IMPERIAL_GALLONS_PER_MINUTE" /> -->
@@ -586,13 +1151,21 @@
       <!-- <enumeration value="INCHES_OF_MERCURY" /> -->
       <!-- <enumeration value="INCHES_OF_WATER" /> -->
       <!-- <enumeration value="JOULE_SECONDS" /> -->
-      <enumeration value="JOULES" />
+      <enumeration value="JOULES">
+        <annotation>
+          <documentation>Joules (J).</documentation>
+        </annotation>
+      </enumeration>
       <!-- <enumeration value="JOULES_PER_DEGREE_KELVIN" /> -->
       <!-- <enumeration value="JOULES_PER_KILOGRAM_DEGREE_KELVIN" /> -->
       <!-- <enumeration value="JOULES_PER_KILOGRAM_DRY_AIR" /> -->
       <!-- <enumeration value="KILO_BTUS" /> -->
       <!-- <enumeration value="KILO_BTUS_PER_HOUR" /> -->
-      <enumeration value="KILOGRAMS" />
+      <enumeration value="KILOGRAMS">
+        <annotation>
+          <documentation>Kilograms (kg).</documentation>
+        </annotation>
+      </enumeration>
       <!-- <enumeration value="KILOGRAMS_PER_CUBIC_METER" /> -->
       <!-- <enumeration value="KILOGRAMS_PER_HOUR" /> -->
       <!-- <enumeration value="KILOGRAMS_PER_MINUTE" /> -->
@@ -605,12 +1178,36 @@
       <!-- <enumeration value="KILOJOULES_PER_KILOGRAM_DRY_AIR" /> -->
       <!-- <enumeration value="KILOMETERS_PER_HOUR" /> -->
       <!-- <enumeration value="KILOPASCALS" /> -->
-      <enumeration value="KILOVOLT_AMPERES" />
-      <enumeration value="KILOVOLT_AMPERE_HOURS" />
-      <enumeration value="KILOVOLT_AMPERES_REACTIVE" />
-      <enumeration value="KILOVOLT_AMPERES_REACTIVE_HOURS" />
-      <enumeration value="KILOWATT_HOURS" />
-      <enumeration value="KILOWATTS" />
+      <enumeration value="KILOVOLT_AMPERES">
+        <annotation>
+          <documentation>Kilovolt-amperes (kVA).</documentation>
+        </annotation>
+      </enumeration>
+      <enumeration value="KILOVOLT_AMPERE_HOURS">
+        <annotation>
+          <documentation>Kilovolt-ampere hours (kVAh).</documentation>
+        </annotation>
+      </enumeration>
+      <enumeration value="KILOVOLT_AMPERES_REACTIVE">
+        <annotation>
+          <documentation>Kilovolt-amperes reactive (kvar).</documentation>
+        </annotation>
+      </enumeration>
+      <enumeration value="KILOVOLT_AMPERES_REACTIVE_HOURS">
+        <annotation>
+          <documentation>Kilovolt-ampere reactive hours (kvarh).</documentation>
+        </annotation>
+      </enumeration>
+      <enumeration value="KILOWATT_HOURS">
+        <annotation>
+          <documentation>Kilowatt hours (kWh).</documentation>
+        </annotation>
+      </enumeration>
+      <enumeration value="KILOWATTS">
+        <annotation>
+          <documentation>Kilowatts (kW).</documentation>
+        </annotation>
+      </enumeration>
       <!-- <enumeration value="KW_HOURS_PER_SQUARE_FOOT" /> -->
       <!-- <enumeration value="KW_HOURS_PER_SQUARE_METER" /> -->
       <!-- <enumeration value="LITERS_PER_HOUR" /> -->
@@ -628,14 +1225,30 @@
       <!-- <enumeration value="MEGAVOLT_AMPERES" /> -->
       <!-- <enumeration value="MEGAVOLT_AMPERES_REACTIVE" /> -->
       <!-- <enumeration value="MEGAVOLTS" /> -->
-      <enumeration value="MEGAWATT_HOURS" />
+      <enumeration value="MEGAWATT_HOURS">
+        <annotation>
+          <documentation>Megawatt hours (MWh).</documentation>
+        </annotation>
+      </enumeration>
       <!-- <enumeration value="MEGAWATTS" /> -->
       <!-- <enumeration value="MEGOHMS" /> -->
-      <enumeration value="METERS" />
+      <enumeration value="METERS">
+        <annotation>
+          <documentation>Meters (m).</documentation>
+        </annotation>
+      </enumeration>
       <!-- <enumeration value="METERS_PER_HOUR" /> -->
       <!-- <enumeration value="METERS_PER_MINUTE" /> -->
-      <enumeration value="METERS_PER_SECOND" />
-      <enumeration value="METERS_PER_SECOND_PER_SECOND" />
+      <enumeration value="METERS_PER_SECOND">
+        <annotation>
+          <documentation>Meters per second (m/s).</documentation>
+        </annotation>
+      </enumeration>
+      <enumeration value="METERS_PER_SECOND_PER_SECOND">
+        <annotation>
+          <documentation>Meters per second squared (m/s²).</documentation>
+        </annotation>
+      </enumeration>
       <!-- <enumeration value="MILES_PER_HOUR" /> -->
       <!-- <enumeration value="MILLIAMPERES" /> -->
       <!-- <enumeration value="MILLIBARS" /> -->
@@ -646,7 +1259,11 @@
       <!-- <enumeration value="MILLIOHMS" /> -->
       <!-- <enumeration value="MILLIVOLTS" /> -->
       <!-- <enumeration value="MILLIWATTS" /> -->
-      <enumeration value="MINUTES" />
+      <enumeration value="MINUTES">
+        <annotation>
+          <documentation>Minutes (min).</documentation>
+        </annotation>
+      </enumeration>
       <!-- <enumeration value="MONTHS" /> -->
       <!-- <enumeration value="NEWTON" /> -->
       <!-- <enumeration value="NEWTON_METERS" /> -->
@@ -658,35 +1275,83 @@
         </annotation>
       </enumeration>
       <!-- <enumeration value="OHM_METERS" /> -->
-      <enumeration value="OHMS" />
+      <enumeration value="OHMS">
+        <annotation>
+          <documentation>Ohms (Ω).</documentation>
+        </annotation>
+      </enumeration>
       <!-- <enumeration value="PARTS_PER_BILLION" /> -->
-      <enumeration value="PARTS_PER_MILLION" />
-      <enumeration value="PASCALS" />
-      <enumeration value="PER_HOUR" />
+      <enumeration value="PARTS_PER_MILLION">
+        <annotation>
+          <documentation>Parts per million (ppm).</documentation>
+        </annotation>
+      </enumeration>
+      <enumeration value="PASCALS">
+        <annotation>
+          <documentation>Pascals (Pa).</documentation>
+        </annotation>
+      </enumeration>
+      <enumeration value="PER_HOUR">
+        <annotation>
+          <documentation>Per hour (1/h).</documentation>
+        </annotation>
+      </enumeration>
       <!-- <enumeration value="PER_MINUTE" /> -->
       <!-- <enumeration value="PER_SECOND" /> -->
-      <enumeration value="PERCENT" />
+      <enumeration value="PERCENT">
+        <annotation>
+          <documentation>Percent (%).</documentation>
+        </annotation>
+      </enumeration>
       <!-- <enumeration value="PERCENT_OBSCURATION_PER_FOOT" /> -->
       <!-- <enumeration value="PERCENT_OBSCURATION_PER_METER" /> -->
       <!-- <enumeration value="PERCENT_PER_SECOND" /> -->
-      <enumeration value="PERCENT_RELATIVE_HUMIDITY" />
+      <enumeration value="PERCENT_RELATIVE_HUMIDITY">
+        <annotation>
+          <documentation>Percent relative humidity (%RH).</documentation>
+        </annotation>
+      </enumeration>
       <!-- <enumeration value="POUNDS_FORCE_PER_SQUARE_INCH" /> -->
       <!-- <enumeration value="POUNDS_MASS" /> -->
       <!-- <enumeration value="POUNDS_MASS_PER_HOUR" /> -->
       <!-- <enumeration value="POUNDS_MASS_PER_MINUTE" /> -->
       <!-- <enumeration value="POUNDS_MASS_PER_SECOND" /> -->
-      <enumeration value="POWER_FACTOR" />
+      <enumeration value="POWER_FACTOR">
+        <annotation>
+          <documentation>Power factor (dimensionless).</documentation>
+        </annotation>
+      </enumeration>
       <!-- <enumeration value="PSI_PER_DEGREE_FAHRENHEIT" /> -->
-      <enumeration value="RADIANS" />
-      <enumeration value="RADIANS_PER_SECOND" />
-      <enumeration value="REVOLUTIONS_PER_MINUTE" />
-      <enumeration value="SECONDS" />
+      <enumeration value="RADIANS">
+        <annotation>
+          <documentation>Radians (rad).</documentation>
+        </annotation>
+      </enumeration>
+      <enumeration value="RADIANS_PER_SECOND">
+        <annotation>
+          <documentation>Radians per second (rad/s).</documentation>
+        </annotation>
+      </enumeration>
+      <enumeration value="REVOLUTIONS_PER_MINUTE">
+        <annotation>
+          <documentation>Revolutions per minute (rpm).</documentation>
+        </annotation>
+      </enumeration>
+      <enumeration value="SECONDS">
+        <annotation>
+          <documentation>Seconds (s).</documentation>
+        </annotation>
+      </enumeration>
       <!-- <enumeration value="SIEMENS" /> -->
       <!-- <enumeration value="SIEMENS_PER_METER" /> -->
       <!-- <enumeration value="SQUARE_CENTIMETERS" /> -->
       <!-- <enumeration value="SQUARE_FEET" /> -->
       <!-- <enumeration value="SQUARE_INCHES" /> -->
-      <enumeration value="SQUARE_METERS" />
+      <enumeration value="SQUARE_METERS">
+        <annotation>
+          <documentation>Square meters (m²).</documentation>
+        </annotation>
+      </enumeration>
       <!-- <enumeration value="SQUARE_METERS_PER_NEWTON" /> -->
       <!-- <enumeration value="TESLAS" /> -->
       <!-- <enumeration value="THERMS" /> -->
@@ -696,26 +1361,70 @@
       <!-- <enumeration value="TONS_REFRIGERATION" /> -->
       <!-- <enumeration value="US_GALLONS" /> -->
       <!-- <enumeration value="US_GALLONS_PER_MINUTE" /> -->
-      <enumeration value="VOLT_AMPERES" />
-      <enumeration value="VOLT_AMPERES_REACTIVE" />
-      <enumeration value="VOLTS" />
+      <enumeration value="VOLT_AMPERES">
+        <annotation>
+          <documentation>Volt-amperes (VA).</documentation>
+        </annotation>
+      </enumeration>
+      <enumeration value="VOLT_AMPERES_REACTIVE">
+        <annotation>
+          <documentation>Volt-amperes reactive (var).</documentation>
+        </annotation>
+      </enumeration>
+      <enumeration value="VOLTS">
+        <annotation>
+          <documentation>Volts (V).</documentation>
+        </annotation>
+      </enumeration>
       <!-- <enumeration value="VOLTS_PER_DEGREE_KELVIN" /> -->
       <!-- <enumeration value="VOLTS_PER_METER" /> -->
-      <enumeration value="WATT_HOURS" />
-      <enumeration value="WATTS" />
+      <enumeration value="WATT_HOURS">
+        <annotation>
+          <documentation>Watt hours (Wh).</documentation>
+        </annotation>
+      </enumeration>
+      <enumeration value="WATTS">
+        <annotation>
+          <documentation>Watts (W).</documentation>
+        </annotation>
+      </enumeration>
       <!-- <enumeration value="WATTS_PER_METER_PER_DEGREE_KELVIN" /> -->
       <!-- <enumeration value="WATTS_PER_SQUARE_FOOT" /> -->
-      <enumeration value="WATTS_PER_SQUARE_METER" />
+      <enumeration value="WATTS_PER_SQUARE_METER">
+        <annotation>
+          <documentation>Watts per square meter (W/m²).</documentation>
+        </annotation>
+      </enumeration>
       <!-- <enumeration value="WATTS_PER_SQUARE_METER_DEGREE_KELVIN" /> -->
       <!-- <enumeration value="WEBERS" /> -->
       <!-- <enumeration value="WEEKS" /> -->
       <!-- <enumeration value="YEARS" /> -->
-      <enumeration value="NONE" />
+      <enumeration value="NONE">
+        <annotation>
+          <documentation>No unit.</documentation>
+        </annotation>
+      </enumeration>
       <!-- units added later are appended here to keep the order of the existing values -->
-      <enumeration value="LITERS" />
-      <enumeration value="CUBIC_METERS_PER_HOUR" />
-      <enumeration value="MILLISECONDS" />
-      <enumeration value="KILOVOLTS" />
+      <enumeration value="LITERS">
+        <annotation>
+          <documentation>Liters (l).</documentation>
+        </annotation>
+      </enumeration>
+      <enumeration value="CUBIC_METERS_PER_HOUR">
+        <annotation>
+          <documentation>Cubic meters per hour (m³/h).</documentation>
+        </annotation>
+      </enumeration>
+      <enumeration value="MILLISECONDS">
+        <annotation>
+          <documentation>Milliseconds (ms).</documentation>
+        </annotation>
+      </enumeration>
+      <enumeration value="KILOVOLTS">
+        <annotation>
+          <documentation>Kilovolts (kV).</documentation>
+        </annotation>
+      </enumeration>
       <enumeration value="CHF_PER_KILOWATT_HOUR">
         <annotation>
           <documentation>Swiss francs per kilowatt hour (CHF/kWh), e.g. for energy tariffs</documentation>
@@ -729,98 +1438,203 @@
         convert integer data point values into floats only </documentation>
     </annotation>
     <sequence>
-      <element name="multiplicator" type="int" />
-      <element name="powerof10" type="int" />
+      <element name="multiplicator" type="int">
+        <annotation>
+          <documentation>Integer factor of the scaling: scaled value = value * multiplicator * 10^powerof10.</documentation>
+        </annotation>
+      </element>
+      <element name="powerof10" type="int">
+        <annotation>
+          <documentation>Power of ten exponent of the scaling: scaled value = value * multiplicator * 10^powerof10.</documentation>
+        </annotation>
+      </element>
     </sequence>
   </complexType>
 
   <simpleType name="EmptyValue">
+    <annotation>
+      <documentation>Empty string; used for elements whose name alone carries the information.</documentation>
+    </annotation>
     <restriction base="string">
-      <enumeration value="" />
+      <enumeration value="">
+        <annotation>
+          <documentation>Empty string.</documentation>
+        </annotation>
+      </enumeration>
     </restriction>
   </simpleType>
 
   <simpleType name="EmptyOrFloat">
     <annotation>
-      <documentation>Deprecated: not used by any schema.</documentation>
+      <documentation>Empty 32-bit floating-point value.</documentation>
     </annotation>
     <union memberTypes="float sgr:EmptyValue" />
   </simpleType>
 
   <simpleType name="EmptyOrDouble">
     <annotation>
-      <documentation>Deprecated: not used by any schema.</documentation>
+      <documentation>Empty 64-bit floating-point value.</documentation>
     </annotation>
     <union memberTypes="double sgr:EmptyValue" />
   </simpleType>
 
   <simpleType name="EmptyOrDecimal">
     <annotation>
-      <documentation>Deprecated: not used by any schema.</documentation>
+      <documentation>Empty decimal value.</documentation>
     </annotation>
     <union memberTypes="decimal sgr:EmptyValue" />
   </simpleType>
 
   <simpleType name="EmptyOrUnsignedLong">
     <annotation>
-      <documentation>Deprecated: not used by any schema.</documentation>
+      <documentation>Empty unsigned 64-bit integer value.</documentation>
     </annotation>
     <union memberTypes="unsignedLong sgr:EmptyValue" />
   </simpleType>
 
   <complexType name="GenericAttributeFunctionalProfile">
+    <annotation>
+      <documentation>Reference to a generic attribute used by a functional profile.</documentation>
+    </annotation>
     <sequence>
-      <element name="name" type="string" />
+      <element name="name" type="string">
+        <annotation>
+          <documentation>Name of a generic attribute used by the functional profile; it must be defined in the generic attribute definitions.</documentation>
+        </annotation>
+      </element>
     </sequence>
   </complexType>
   <complexType name="GenericAttributeProduct">
+    <annotation>
+      <documentation>Generic attribute of a product with either a value or a nested list of generic attributes.</documentation>
+    </annotation>
     <sequence>
-      <element name="name" type="string" />
+      <element name="name" type="string">
+        <annotation>
+          <documentation>Name of the generic attribute.</documentation>
+        </annotation>
+      </element>
       <choice>
         <sequence>
-          <element name="dataType" type="sgr:DataTypeProduct" />
-          <element name="value" type="string"/>
-          <element name="unit" type="sgr:Units"/>
+          <element name="dataType" type="sgr:DataTypeProduct">
+            <annotation>
+              <documentation>Data type of the generic attribute value.</documentation>
+            </annotation>
+          </element>
+          <element name="value" type="string">
+            <annotation>
+              <documentation>Value of the generic attribute.</documentation>
+            </annotation>
+          </element>
+          <element name="unit" type="sgr:Units">
+            <annotation>
+              <documentation>Unit of the generic attribute value.</documentation>
+            </annotation>
+          </element>
         </sequence>
-        <element name="genericAttributeList" type="sgr:GenericAttributeListProductEnd" />
+        <element name="genericAttributeList" type="sgr:GenericAttributeListProductEnd">
+          <annotation>
+            <documentation>Nested list of generic attributes, for generic attributes with several values such as SmoothTransition.</documentation>
+          </annotation>
+        </element>
       </choice>
     </sequence>
   </complexType>
   <complexType name="GenericAttributeProductEnd">
+    <annotation>
+      <documentation>Generic attribute of a product with a value, used in nested lists.</documentation>
+    </annotation>
     <sequence>
-      <element name="name" type="string" />
-      <element name="dataType" type="sgr:DataTypeProduct" />
-      <element name="value" type="string"/>
-      <element name="unit" type="sgr:Units"/>
+      <element name="name" type="string">
+        <annotation>
+          <documentation>Name of the generic attribute.</documentation>
+        </annotation>
+      </element>
+      <element name="dataType" type="sgr:DataTypeProduct">
+        <annotation>
+          <documentation>Data type of the generic attribute value.</documentation>
+        </annotation>
+      </element>
+      <element name="value" type="string">
+        <annotation>
+          <documentation>Value of the generic attribute.</documentation>
+        </annotation>
+      </element>
+      <element name="unit" type="sgr:Units">
+        <annotation>
+          <documentation>Unit of the generic attribute value.</documentation>
+        </annotation>
+      </element>
     </sequence>
   </complexType>
   <complexType name="GenericAttributeListFunctionalProfile">
+    <annotation>
+      <documentation>List of generic attributes used by a functional profile.</documentation>
+    </annotation>
     <sequence>
-      <element name="genericAttributeListElement" type="sgr:GenericAttributeFunctionalProfile" maxOccurs="unbounded" minOccurs="1" />
+      <element name="genericAttributeListElement" type="sgr:GenericAttributeFunctionalProfile" maxOccurs="unbounded" minOccurs="1">
+        <annotation>
+          <documentation>Generic attribute used by the functional profile.</documentation>
+        </annotation>
+      </element>
     </sequence>
   </complexType>
   <complexType name="GenericAttributeListProduct">
+    <annotation>
+      <documentation>List of generic attributes of a product.</documentation>
+    </annotation>
     <sequence>
-      <element name="genericAttributeListElement" type="sgr:GenericAttributeProduct" maxOccurs="unbounded" minOccurs="1" />
+      <element name="genericAttributeListElement" type="sgr:GenericAttributeProduct" maxOccurs="unbounded" minOccurs="1">
+        <annotation>
+          <documentation>Generic attribute with either a value or a nested list of generic attributes.</documentation>
+        </annotation>
+      </element>
     </sequence>
   </complexType>
   <complexType name="GenericAttributeListProductEnd">
+    <annotation>
+      <documentation>Nested list of generic attributes with values.</documentation>
+    </annotation>
     <sequence>
-      <element name="genericAttributeListElement" type="sgr:GenericAttributeProductEnd" maxOccurs="unbounded" minOccurs="1" />
+      <element name="genericAttributeListElement" type="sgr:GenericAttributeProductEnd" maxOccurs="unbounded" minOccurs="1">
+        <annotation>
+          <documentation>Generic attribute with its value.</documentation>
+        </annotation>
+      </element>
     </sequence>
   </complexType>
 
   <!--  generic Enumeration Definitions  -->
   <simpleType name="MeasuredValueType">
     <annotation>
-      <documentation>Deprecated: not used by any schema.</documentation>
+      <documentation>Kind of the measured value: actual value, minimum, maximum, average or standard deviation.</documentation>
     </annotation>
     <restriction base="string">
-      <enumeration value="value" />
-      <enumeration value="min" />
-      <enumeration value="max" />
-      <enumeration value="average" />
-      <enumeration value="stdDev" />
+      <enumeration value="value">
+        <annotation>
+          <documentation>Actual value.</documentation>
+        </annotation>
+      </enumeration>
+      <enumeration value="min">
+        <annotation>
+          <documentation>Minimum value.</documentation>
+        </annotation>
+      </enumeration>
+      <enumeration value="max">
+        <annotation>
+          <documentation>Maximum value.</documentation>
+        </annotation>
+      </enumeration>
+      <enumeration value="average">
+        <annotation>
+          <documentation>Average value.</documentation>
+        </annotation>
+      </enumeration>
+      <enumeration value="stdDev">
+        <annotation>
+          <documentation>Standard deviation.</documentation>
+        </annotation>
+      </enumeration>
     </restriction>
   </simpleType>
   <simpleType name="MeasuredValueSource">
@@ -828,9 +1642,21 @@
       <documentation>Deprecated: not used by any schema. E0003</documentation>
     </annotation>
     <restriction base="string">
-      <enumeration value="measuredValue" />
-      <enumeration value="calculatedValue" />
-      <enumeration value="empiricalValue" />
+      <enumeration value="measuredValue">
+        <annotation>
+          <documentation>Measured value.</documentation>
+        </annotation>
+      </enumeration>
+      <enumeration value="calculatedValue">
+        <annotation>
+          <documentation>Calculated value.</documentation>
+        </annotation>
+      </enumeration>
+      <enumeration value="empiricalValue">
+        <annotation>
+          <documentation>Empirical value.</documentation>
+        </annotation>
+      </enumeration>
     </restriction>
   </simpleType>
   <simpleType name="PowerSource">
@@ -838,12 +1664,36 @@
       <documentation>E0004</documentation>
     </annotation>
     <restriction base="string">
-      <enumeration value="unknown" />
-      <enumeration value="mains1Phase" />
-      <enumeration value="mains3Phase" />
-      <enumeration value="mains1Phase, mains3Phase" />
-      <enumeration value="battery" />
-      <enumeration value="dc" />
+      <enumeration value="unknown">
+        <annotation>
+          <documentation>Unknown power supply.</documentation>
+        </annotation>
+      </enumeration>
+      <enumeration value="mains1Phase">
+        <annotation>
+          <documentation>Single-phase mains supply.</documentation>
+        </annotation>
+      </enumeration>
+      <enumeration value="mains3Phase">
+        <annotation>
+          <documentation>Three-phase mains supply.</documentation>
+        </annotation>
+      </enumeration>
+      <enumeration value="mains1Phase, mains3Phase">
+        <annotation>
+          <documentation>Single-phase or three-phase mains supply.</documentation>
+        </annotation>
+      </enumeration>
+      <enumeration value="battery">
+        <annotation>
+          <documentation>Battery powered.</documentation>
+        </annotation>
+      </enumeration>
+      <enumeration value="dc">
+        <annotation>
+          <documentation>Direct current (DC) supply.</documentation>
+        </annotation>
+      </enumeration>
     </restriction>
   </simpleType>
   <simpleType name="SGCPServiceType">
@@ -854,9 +1704,21 @@
         (TSO) ENER serviceable: Operation for energy optimization </documentation>
     </annotation>
     <restriction base="string">
-      <enumeration value="AT_NetServiceable" />
-      <enumeration value="AT_SysServiceable" />
-      <enumeration value="AT_EnerServiceable" />
+      <enumeration value="AT_NetServiceable">
+        <annotation>
+          <documentation>Operation for the benefit of the distribution system operator (DSO).</documentation>
+        </annotation>
+      </enumeration>
+      <enumeration value="AT_SysServiceable">
+        <annotation>
+          <documentation>Operation for the benefit of the transmission system operator (TSO).</documentation>
+        </annotation>
+      </enumeration>
+      <enumeration value="AT_EnerServiceable">
+        <annotation>
+          <documentation>Operation for energy optimization.</documentation>
+        </annotation>
+      </enumeration>
     </restriction>
   </simpleType>
   <simpleType name="ObligLVlType">
@@ -865,9 +1727,21 @@
         SHOULD: action is strongly recommended MAY: action is permitted </documentation>
     </annotation>
     <restriction base="string">
-      <enumeration value="OL_SHALL" />
-      <enumeration value="OL_SHOULD" />
-      <enumeration value="OL_MAY" />
+      <enumeration value="OL_SHALL">
+        <annotation>
+          <documentation>Action is required.</documentation>
+        </annotation>
+      </enumeration>
+      <enumeration value="OL_SHOULD">
+        <annotation>
+          <documentation>Action is strongly recommended.</documentation>
+        </annotation>
+      </enumeration>
+      <enumeration value="OL_MAY">
+        <annotation>
+          <documentation>Action is permitted.</documentation>
+        </annotation>
+      </enumeration>
     </restriction>
   </simpleType>
   <simpleType name="HovType">
@@ -875,69 +1749,165 @@
       <documentation>Deprecated: not used by any schema. Ehov8</documentation>
     </annotation>
     <restriction base="string">
-      <enumeration value="tbd" />
+      <enumeration value="tbd">
+        <annotation>
+          <documentation>To be defined.</documentation>
+        </annotation>
+      </enumeration>
     </restriction>
   </simpleType>
 
   <complexType name="JMESPathMappingRecord">
+    <annotation>
+      <documentation>Single mapping from a JMESPath location in the device JSON data to a location in the generic JSON data.</documentation>
+    </annotation>
     <sequence>
-      <element name="from" type="string"/>
-      <element name="to" type="string"/>
-      <element name="name" minOccurs="0" type="string"/>
+      <element name="from" type="string">
+        <annotation>
+          <documentation>JMESPath expression that selects the value in the JSON data of the device.</documentation>
+        </annotation>
+      </element>
+      <element name="to" type="string">
+        <annotation>
+          <documentation>JMESPath expression that defines the target location in the JSON data of the generic interface.</documentation>
+        </annotation>
+      </element>
+      <element name="name" minOccurs="0" type="string">
+        <annotation>
+          <documentation>Optional name assigned to the mapped value.</documentation>
+        </annotation>
+      </element>
     </sequence>
   </complexType>
 
   <complexType name="JMESPathMapping">
+    <annotation>
+      <documentation>List of JMESPath mappings that restructure JSON data of the device into the JSON representation of the generic interface.</documentation>
+    </annotation>
     <sequence>
-      <element name="mapping" maxOccurs="unbounded" type="sgr:JMESPathMappingRecord" />
+      <element name="mapping" maxOccurs="unbounded" type="sgr:JMESPathMappingRecord">
+        <annotation>
+          <documentation>Single mapping from a device JSON path to a generic JSON path.</documentation>
+        </annotation>
+      </element>
     </sequence>
   </complexType>
 
   <complexType name="PlaintextFilterType">
+    <annotation>
+      <documentation>Message filter that accepts the message if the payload matches a regular expression.</documentation>
+    </annotation>
     <sequence>
-      <element name="matchesRegex" type="string" />
+      <element name="matchesRegex" type="string">
+        <annotation>
+          <documentation>Regular expression that the message payload must match for the message to be accepted.</documentation>
+        </annotation>
+      </element>
     </sequence>
   </complexType>
 
   <complexType name="JMESPathFilterType">
+    <annotation>
+      <documentation>Message filter that applies a JMESPath expression to the payload and accepts the message if the result matches a regular expression.</documentation>
+    </annotation>
     <sequence>
-      <element name="query" type="string" />
-      <element name="matchesRegex" type="string" />
+      <element name="query" type="string">
+        <annotation>
+          <documentation>JMESPath expression applied to the message payload.</documentation>
+        </annotation>
+      </element>
+      <element name="matchesRegex" type="string">
+        <annotation>
+          <documentation>Regular expression that the query result must match for the message to be accepted.</documentation>
+        </annotation>
+      </element>
     </sequence>
   </complexType>
 
   <complexType name="JSONataFilterType">
+    <annotation>
+      <documentation>Message filter that applies a JSONata expression to the payload and accepts the message if the result matches a regular expression.</documentation>
+    </annotation>
     <sequence>
-      <element name="query" type="string" />
-      <element name="matchesRegex" type="string" />
+      <element name="query" type="string">
+        <annotation>
+          <documentation>JSONata expression applied to the message payload.</documentation>
+        </annotation>
+      </element>
+      <element name="matchesRegex" type="string">
+        <annotation>
+          <documentation>Regular expression that the query result must match for the message to be accepted.</documentation>
+        </annotation>
+      </element>
     </sequence>
   </complexType>
 
   <complexType name="XPathFilterType">
+    <annotation>
+      <documentation>Message filter that applies an XPath expression to the payload and accepts the message if the result matches a regular expression.</documentation>
+    </annotation>
     <sequence>
-      <element name="query" type="string" />
-      <element name="matchesRegex" type="string" />
+      <element name="query" type="string">
+        <annotation>
+          <documentation>XPath expression applied to the message payload.</documentation>
+        </annotation>
+      </element>
+      <element name="matchesRegex" type="string">
+        <annotation>
+          <documentation>Regular expression that the query result must match for the message to be accepted.</documentation>
+        </annotation>
+      </element>
     </sequence>
   </complexType>
 
   <complexType name="RegexFilterType">
+    <annotation>
+      <documentation>Message filter that applies a regular expression to the payload and accepts the message if the result matches a regular expression.</documentation>
+    </annotation>
     <sequence>
-      <element name="query" type="string" />
-      <element name="matchesRegex" type="string" />
+      <element name="query" type="string">
+        <annotation>
+          <documentation>Regular expression applied to the message payload.</documentation>
+        </annotation>
+      </element>
+      <element name="matchesRegex" type="string">
+        <annotation>
+          <documentation>Regular expression that the query result must match for the message to be accepted.</documentation>
+        </annotation>
+      </element>
     </sequence>
   </complexType>
 
   <complexType name="MessageFilter">
+    <annotation>
+      <documentation>Filter that selects the incoming messages that belong to a data point.</documentation>
+    </annotation>
     <choice>
-      <element name="plaintextFilter" type="sgr:PlaintextFilterType" />
-      <element name="jmespathFilter" type="sgr:JMESPathFilterType" />
+      <element name="plaintextFilter" type="sgr:PlaintextFilterType">
+        <annotation>
+          <documentation>Accepts the message if the payload matches a regular expression.</documentation>
+        </annotation>
+      </element>
+      <element name="jmespathFilter" type="sgr:JMESPathFilterType">
+        <annotation>
+          <documentation>Accepts the message if the result of a JMESPath query on the payload matches a regular expression.</documentation>
+        </annotation>
+      </element>
       <element name="xpapathFilter" type="sgr:XPathFilterType">
         <annotation>
           <documentation>misspelled, should be xpathFilter (will be fixed in next major version).</documentation>
         </annotation>
       </element>
-      <element name="regexFilter" type="sgr:RegexFilterType" />
-      <element name="jsonataFilter" type="sgr:JSONataFilterType" />
+      <element name="regexFilter" type="sgr:RegexFilterType">
+        <annotation>
+          <documentation>Accepts the message if the result of a regular expression query on the payload matches a regular expression.</documentation>
+        </annotation>
+      </element>
+      <element name="jsonataFilter" type="sgr:JSONataFilterType">
+        <annotation>
+          <documentation>Accepts the message if the result of a JSONata query on the payload matches a regular expression.</documentation>
+        </annotation>
+      </element>
     </choice>
   </complexType>
 
@@ -946,67 +1916,150 @@
       <documentation>Deprecated: not used by any schema.</documentation>
     </annotation>
     <sequence>
-      <element name="queryType" type="sgr:ResponseQueryType" />
-      <element name="expression" type="string" />
+      <element name="queryType" type="sgr:ResponseQueryType">
+        <annotation>
+          <documentation>Language of the query expression.</documentation>
+        </annotation>
+      </element>
+      <element name="expression" type="string">
+        <annotation>
+          <documentation>Query expression.</documentation>
+        </annotation>
+      </element>
     </sequence>
   </complexType>
 
   <simpleType name="ResponseQueryType">
+    <annotation>
+      <documentation>Query language used to extract or restructure values of a response or message.</documentation>
+    </annotation>
     <restriction base="string">
-      <enumeration value="JMESPathExpression" />
-      <enumeration value="XPathExpression" />
-      <enumeration value="RegularExpression" />
-      <enumeration value="JMESPathMapping" />
-      <enumeration value="JSONataExpression" />
+      <enumeration value="JMESPathExpression">
+        <annotation>
+          <documentation>JMESPath expression that queries a JSON object.</documentation>
+        </annotation>
+      </enumeration>
+      <enumeration value="XPathExpression">
+        <annotation>
+          <documentation>XPath expression that queries an XML response or message.</documentation>
+        </annotation>
+      </enumeration>
+      <enumeration value="RegularExpression">
+        <annotation>
+          <documentation>Regular expression that extracts a value from the response or message.</documentation>
+        </annotation>
+      </enumeration>
+      <enumeration value="JMESPathMapping">
+        <annotation>
+          <documentation>JMESPath mappings that restructure JSON data of the device into the JSON representation of the generic interface.</documentation>
+        </annotation>
+      </enumeration>
+      <enumeration value="JSONataExpression">
+        <annotation>
+          <documentation>JSONata expression that restructures JSON data of the device into the JSON representation of the generic interface.</documentation>
+        </annotation>
+      </enumeration>
     </restriction>
   </simpleType>
 
   <complexType name="ResponseQuery">
+    <annotation>
+      <documentation>Query that extracts or restructures the value of a response or message.</documentation>
+    </annotation>
     <sequence>
-      <element name="queryType" type="sgr:ResponseQueryType" />
+      <element name="queryType" type="sgr:ResponseQueryType">
+        <annotation>
+          <documentation>Query language: JMESPathExpression, XPathExpression, RegularExpression, JMESPathMapping or JSONataExpression.</documentation>
+        </annotation>
+      </element>
       <choice minOccurs="0">
-        <element name="query" type="string" />
-        <element name="jmesPathMappings" type="sgr:JMESPathMapping" />
+        <element name="query" type="string">
+          <annotation>
+            <documentation>Query expression in the language given by queryType, extracting the value from the response or message.</documentation>
+          </annotation>
+        </element>
+        <element name="jmesPathMappings" type="sgr:JMESPathMapping">
+          <annotation>
+            <documentation>List of JMESPath mappings, used with queryType JMESPathMapping.</documentation>
+          </annotation>
+        </element>
       </choice>
     </sequence>
   </complexType>
 
   <simpleType name="unsignedIntParameter">
+    <annotation>
+      <documentation>Unsigned integer or a {{placeholder}} that is replaced by a configuration value.</documentation>
+    </annotation>
     <restriction base="string">
       <pattern value="\{\{.+\}\}|\d+" />
     </restriction>
   </simpleType>
 
   <simpleType name="booleanParameter">
+    <annotation>
+      <documentation>Boolean (true or false) or a {{placeholder}} that is replaced by a configuration value.</documentation>
+    </annotation>
     <restriction base="string">
       <pattern value="\{\{.+\}\}|true|false" />
     </restriction>
   </simpleType>
 
   <complexType name="DynamicParameterDescription">
+    <annotation>
+      <documentation>Description of a dynamic parameter in one language, with an optional label.</documentation>
+    </annotation>
     <complexContent>
       <extension base="sgr:LegibleDescription">
         <sequence>
-          <element name="label" type="string" minOccurs="0" />
+          <element name="label" type="string" minOccurs="0">
+            <annotation>
+              <documentation>Optional short label displayed when configuring the parameter.</documentation>
+            </annotation>
+          </element>
         </sequence>
       </extension>
     </complexContent>
   </complexType>
 
   <complexType name="DynamicParameterDescriptionListElement">
+    <annotation>
+      <documentation>Definition of a dynamic parameter: name, data type, optional default value and descriptions.</documentation>
+    </annotation>
     <sequence>
-      <element name="name" type="string" />
-      <element name="dataType" type="sgr:DataTypeProduct" />
-      <element name="defaultValue" type="string" minOccurs="0" />
-      <element name="parameterDescription" type="sgr:DynamicParameterDescription" minOccurs="0" maxOccurs="unbounded" />
+      <element name="name" type="string">
+        <annotation>
+          <documentation>Name of the parameter, used in the placeholder [[name]].</documentation>
+        </annotation>
+      </element>
+      <element name="dataType" type="sgr:DataTypeProduct">
+        <annotation>
+          <documentation>Data type of the parameter value.</documentation>
+        </annotation>
+      </element>
+      <element name="defaultValue" type="string" minOccurs="0">
+        <annotation>
+          <documentation>Optional default value of the parameter.</documentation>
+        </annotation>
+      </element>
+      <element name="parameterDescription" type="sgr:DynamicParameterDescription" minOccurs="0" maxOccurs="unbounded">
+        <annotation>
+          <documentation>Optional description of the parameter, once per language.</documentation>
+        </annotation>
+      </element>
     </sequence>
   </complexType>
 
   <complexType name="DynamicParameterDescriptionList">
     <annotation>
+      <documentation>List of dynamic parameters that a request needs, e.g. the start and end of a period to read tariffs.</documentation>
     </annotation>
     <sequence>
-      <element name="parameterListElement" minOccurs="0" maxOccurs="unbounded" type="sgr:DynamicParameterDescriptionListElement"/>
+      <element name="parameterListElement" minOccurs="0" maxOccurs="unbounded" type="sgr:DynamicParameterDescriptionListElement">
+        <annotation>
+          <documentation>Definition of one parameter.</documentation>
+        </annotation>
+      </element>
     </sequence>
   </complexType>
 
@@ -1015,8 +2068,16 @@
       <documentation>Maps one value to another value</documentation>
     </annotation>
     <sequence>
-      <element name="genericValue" type="string"/>
-      <element name="deviceValue" type="string"/>
+      <element name="genericValue" type="string">
+        <annotation>
+          <documentation>Value as represented on the generic interface.</documentation>
+        </annotation>
+      </element>
+      <element name="deviceValue" type="string">
+        <annotation>
+          <documentation>Value as represented on the device.</documentation>
+        </annotation>
+      </element>
     </sequence>
   </complexType>
 

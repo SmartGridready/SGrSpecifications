@@ -12,6 +12,9 @@
     </annotation>
     <sequence>
       <element name="dataPoint">
+        <annotation>
+          <documentation>Generic description of the data point as defined by the functional profile.</documentation>
+        </annotation>
         <complexType>
           <annotation>
             <documentation>Generic data point description</documentation>
@@ -19,20 +22,33 @@
           <sequence>
             <element name="dataPointName" type="string">
               <annotation>
-                <documentation> Bezeichnung des Datenpunktes: «Schlagwort», welches die Bedeutung
-                  identifiziert. Diese Bezeichnung gilt neben der Indexnummer als Definition für den
-                  SmartGridready Namespace für die maschinenlesbaren Daten. </documentation>
+                <documentation>Name of the data point. The generic API accesses the data point by this name.</documentation>
               </annotation>
             </element>
-            <element name="dataDirection" type="sgr:DataDirectionFunctionalProfile" />
-            <element name="presenceLevel" type="sgr:PresenceLevel" />
-            <element name="dataType" type="sgr:DataTypeFunctionalProfile" />
-            <element name="unit" type="sgr:Units" />
+            <element name="dataDirection" type="sgr:DataDirectionFunctionalProfile">
+              <annotation>
+                <documentation>Access direction of the data point: R (read), W (write) or RW (read and write).</documentation>
+              </annotation>
+            </element>
+            <element name="presenceLevel" type="sgr:PresenceLevel">
+              <annotation>
+                <documentation>Presence of the data point in a product implementing the functional profile: M
+                  (mandatory), R (recommended) or O (optional).</documentation>
+              </annotation>
+            </element>
+            <element name="dataType" type="sgr:DataTypeFunctionalProfile">
+              <annotation>
+                <documentation>Data type of the data point value.</documentation>
+              </annotation>
+            </element>
+            <element name="unit" type="sgr:Units">
+              <annotation>
+                <documentation>Unit of the data point value.</documentation>
+              </annotation>
+            </element>
             <element name="arrayLength" type="int" minOccurs="0">
               <annotation>
-                <documentation>Optional. If absent or 0, the data point is a single value, not an
-                  array. A positive value means the data point is an array of that length. A negative
-                  value means the data point is an array of unbounded length.</documentation>
+                <documentation>Optional. If absent, the data point provides a single value. A value of zero or greater means an array of fixed size, a value less than zero means an array of variable size.</documentation>
               </annotation>
             </element>
             <element name="parameterList" type="sgr:DynamicParameterDescriptionList" minOccurs="0" >
@@ -43,7 +59,11 @@
                 </documentation>
               </annotation>
             </element>
-            <element name="alternativeNames" type="sgr:AlternativeNames" minOccurs="0" />
+            <element name="alternativeNames" type="sgr:AlternativeNames" minOccurs="0">
+              <annotation>
+                <documentation>Names of the data point used in other standards like EEBUS, IEC 61850 or SAREF4ENER.</documentation>
+              </annotation>
+            </element>
             <element name="legibleDescription" type="sgr:LegibleDescription" maxOccurs="4" minOccurs="0">
               <annotation>
                 <documentation>Published and printable information related to this data point</documentation>
@@ -52,7 +72,11 @@
           </sequence>
         </complexType>
       </element>
-      <element name="genericAttributeList" type="sgr:GenericAttributeListFunctionalProfile" minOccurs="0" />
+      <element name="genericAttributeList" type="sgr:GenericAttributeListFunctionalProfile" minOccurs="0">
+        <annotation>
+          <documentation>Optional generic attributes that apply to this data point.</documentation>
+        </annotation>
+      </element>
     </sequence>
   </complexType>
   <complexType name="FunctionalProfileDataPointList">
@@ -61,7 +85,11 @@
     </annotation>
     <sequence>
       <element name="dataPointListElement" type="sgr:FunctionalProfileDataPoint"
-        maxOccurs="unbounded" />
+        maxOccurs="unbounded">
+        <annotation>
+          <documentation>A data point of the functional profile.</documentation>
+        </annotation>
+      </element>
     </sequence>
   </complexType>
   <!-- Functional Profile definitions -->
@@ -71,16 +99,32 @@
     </annotation>
     <complexType>
       <sequence>
-        <element name="releaseNotes" type="sgr:ReleaseNotes" minOccurs="0" />
+        <element name="releaseNotes" type="sgr:ReleaseNotes" minOccurs="0">
+          <annotation>
+            <documentation>Publication state and change log of the functional profile.</documentation>
+          </annotation>
+        </element>
         <element name="functionalProfile">
+          <annotation>
+            <documentation>Identification and general description of the functional profile.</documentation>
+          </annotation>
           <complexType>
             <annotation>
               <documentation>Functional profile element</documentation>
             </annotation>
             <sequence>
               <element name="functionalProfileIdentification"
-                type="sgr:FunctionalProfileIdentification" />
-              <element name="alternativeNames" type="sgr:AlternativeNames" minOccurs="0" />
+                type="sgr:FunctionalProfileIdentification">
+                <annotation>
+                  <documentation>Identification of the functional profile (specification owner, category, type, level of
+                    operation and version).</documentation>
+                </annotation>
+              </element>
+              <element name="alternativeNames" type="sgr:AlternativeNames" minOccurs="0">
+                <annotation>
+                  <documentation>Names of the functional profile used in other standards like EEBUS, IEC 61850 or SAREF4ENER.</documentation>
+                </annotation>
+              </element>
               <element name="legibleDescription" type="sgr:LegibleDescription"
                 maxOccurs="4" minOccurs="0">
                 <annotation>
@@ -91,8 +135,16 @@
             </sequence>
           </complexType>
         </element>
-        <element name="genericAttributeList" type="sgr:GenericAttributeListFunctionalProfile" minOccurs="0" />
-        <element name="dataPointList" type="sgr:FunctionalProfileDataPointList" minOccurs="0" />
+        <element name="genericAttributeList" type="sgr:GenericAttributeListFunctionalProfile" minOccurs="0">
+          <annotation>
+            <documentation>Optional generic attributes that apply to all data points of the functional profile.</documentation>
+          </annotation>
+        </element>
+        <element name="dataPointList" type="sgr:FunctionalProfileDataPointList" minOccurs="0">
+          <annotation>
+            <documentation>List of the data points defined by the functional profile.</documentation>
+          </annotation>
+        </element>
       </sequence>
     </complexType>
   </element>

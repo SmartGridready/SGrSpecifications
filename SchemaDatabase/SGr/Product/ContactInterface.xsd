@@ -12,14 +12,25 @@
       <documentation>List of data points</documentation>
     </annotation>
     <sequence>
-      <element name="dataPointListElement" type="sgr:DataPointBase" maxOccurs="unbounded" />
+      <element name="dataPointListElement" type="sgr:DataPointBase" maxOccurs="unbounded">
+        <annotation>
+          <documentation>Data point; contact interface data points have no interface-specific configuration.</documentation>
+        </annotation>
+      </element>
     </sequence>
   </complexType>
   <complexType name="ContactFunctionalProfile">
+    <annotation>
+      <documentation>Functional profile of a contact interface, with its data points.</documentation>
+    </annotation>
     <complexContent>
       <extension base="sgr:FunctionalProfileBase">
         <sequence>
-          <element name="dataPointList" type="sgr:ContactsDataPointList" />
+          <element name="dataPointList" type="sgr:ContactsDataPointList">
+            <annotation>
+              <documentation>List of the data points of this functional profile.</documentation>
+            </annotation>
+          </element>
         </sequence>
       </extension>
     </complexContent>
@@ -30,7 +41,11 @@
     </annotation>
     <sequence>
       <element name="functionalProfileListElement" type="sgr:ContactFunctionalProfile"
-        maxOccurs="unbounded" />
+        maxOccurs="unbounded">
+        <annotation>
+          <documentation>Functional profile supported by the contact interface.</documentation>
+        </annotation>
+      </element>
     </sequence>
   </complexType>
   <complexType name="ContactInterfaceDescription">
@@ -39,6 +54,9 @@
     </annotation>
     <sequence>
       <element name="numberOfContacts">
+        <annotation>
+          <documentation>Number of contacts of the device.</documentation>
+        </annotation>
         <simpleType>
           <restriction base="int">
             <minInclusive value="1" />
@@ -58,8 +76,16 @@
       <documentation>Container for a device with contacts</documentation>
     </annotation>
     <sequence>
-      <element name="contactInterfaceDescription" type="sgr:ContactInterfaceDescription" />
-      <element name="functionalProfileList" type="sgr:ContactFunctionalProfileList" />
+      <element name="contactInterfaceDescription" type="sgr:ContactInterfaceDescription">
+        <annotation>
+          <documentation>Properties of the contact interface.</documentation>
+        </annotation>
+      </element>
+      <element name="functionalProfileList" type="sgr:ContactFunctionalProfileList">
+        <annotation>
+          <documentation>List of the functional profiles supported by the contact interface.</documentation>
+        </annotation>
+      </element>
     </sequence>
   </complexType>
 </schema>

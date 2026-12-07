@@ -12,8 +12,16 @@
       <documentation>Functional profile element</documentation>
     </annotation>
     <sequence>
-      <element name="functionalProfile" type="sgr:FunctionalProfileDescription" />
-      <element name="genericAttributeList" type="sgr:GenericAttributeListProduct" minOccurs="0" />
+      <element name="functionalProfile" type="sgr:FunctionalProfileDescription">
+        <annotation>
+          <documentation>Identification and general description of the functional profile.</documentation>
+        </annotation>
+      </element>
+      <element name="genericAttributeList" type="sgr:GenericAttributeListProduct" minOccurs="0">
+        <annotation>
+          <documentation>Optional generic attributes that apply to all data points of this functional profile.</documentation>
+        </annotation>
+      </element>
     </sequence>
   </complexType>
   <complexType name="FunctionalProfileDescription">
@@ -21,9 +29,23 @@
       <documentation>Functional profile properties</documentation>
     </annotation>
     <sequence>
-      <element name="functionalProfileName" type="string" />
-      <element name="functionalProfileIdentification" type="sgr:FunctionalProfileIdentification" />
-      <element name="alternativeNames" type="sgr:AlternativeNames" minOccurs="0" />
+      <element name="functionalProfileName" type="string">
+        <annotation>
+          <documentation>Instance name of the functional profile, used to address its data points. Different instance
+            names allow the same functional profile to be implemented more than once.</documentation>
+        </annotation>
+      </element>
+      <element name="functionalProfileIdentification" type="sgr:FunctionalProfileIdentification">
+        <annotation>
+          <documentation>Identification of the standardized functional profile (specification owner, category, type,
+            level of operation and version).</documentation>
+        </annotation>
+      </element>
+      <element name="alternativeNames" type="sgr:AlternativeNames" minOccurs="0">
+        <annotation>
+          <documentation>Names of the functional profile used in other standards like EEBUS, IEC 61850 or SAREF4ENER.</documentation>
+        </annotation>
+      </element>
       <element name="legibleDescription" type="sgr:LegibleDescription" maxOccurs="4" minOccurs="0">
         <annotation>
           <documentation>Published and printable information related to this functional profile</documentation>

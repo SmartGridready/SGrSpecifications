@@ -12,14 +12,25 @@
       <documentation>List of data points</documentation>
     </annotation>
     <sequence>
-      <element name="dataPointListElement" type="sgr:DataPointBase" maxOccurs="unbounded" />
+      <element name="dataPointListElement" type="sgr:DataPointBase" maxOccurs="unbounded">
+        <annotation>
+          <documentation>Data point; generic interface data points have no interface-specific configuration.</documentation>
+        </annotation>
+      </element>
     </sequence>
   </complexType>
   <complexType name="GenericFunctionalProfile">
+    <annotation>
+      <documentation>Functional profile of a generic interface, with its data points.</documentation>
+    </annotation>
     <complexContent>
       <extension base="sgr:FunctionalProfileBase">
         <sequence>
-          <element name="dataPointList" type="sgr:GenericDataPointList" />
+          <element name="dataPointList" type="sgr:GenericDataPointList">
+            <annotation>
+              <documentation>List of the data points of this functional profile.</documentation>
+            </annotation>
+          </element>
         </sequence>
       </extension>
     </complexContent>
@@ -29,7 +40,11 @@
       <documentation>List of functional profiles</documentation>
     </annotation>
     <sequence>
-      <element name="functionalProfileListElement" type="sgr:GenericFunctionalProfile" maxOccurs="unbounded" />
+      <element name="functionalProfileListElement" type="sgr:GenericFunctionalProfile" maxOccurs="unbounded">
+        <annotation>
+          <documentation>Functional profile supported by the generic interface.</documentation>
+        </annotation>
+      </element>
     </sequence>
   </complexType>
   <complexType name="GenericInterface">
@@ -37,7 +52,11 @@
       <documentation>Container for a device without supported transport service</documentation>
     </annotation>
     <sequence>
-      <element name="functionalProfileList" type="sgr:GenericFunctionalProfileList" />
+      <element name="functionalProfileList" type="sgr:GenericFunctionalProfileList">
+        <annotation>
+          <documentation>List of the functional profiles supported by the generic interface.</documentation>
+        </annotation>
+      </element>
     </sequence>
   </complexType>
 </schema>

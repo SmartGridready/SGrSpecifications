@@ -4,255 +4,258 @@
   attributeFormDefault="unqualified" elementFormDefault="qualified"
   targetNamespace="http://www.smartgridready.com/ns/V0/" version="0.2.3">
   <simpleType name="FunctionalProfileCategory">
+    <annotation>
+      <documentation>Functional profile category, related to the type of a product and its functionalities.</documentation>
+    </annotation>
     <restriction base="string">
       <enumeration value="Battery">
         <annotation>
-          <documentation>1: Batterie</documentation>
+          <documentation>1: Battery.</documentation>
         </annotation>
       </enumeration>
       <enumeration value="Compressor">
         <annotation>
-          <documentation>2: Kompressor</documentation>
+          <documentation>2: Compressor.</documentation>
         </annotation>
       </enumeration>
       <enumeration value="DeviceInformation">
         <annotation>
-          <documentation>3: Geräteinformation</documentation>
+          <documentation>3: Device information.</documentation>
         </annotation>
       </enumeration>
       <enumeration value="DHWCircuit">
         <annotation>
-          <documentation>4: WarmWasserHeizung</documentation>
+          <documentation>4: Domestic hot water circuit.</documentation>
         </annotation>
       </enumeration>
       <enumeration value="DHWStorage">
         <annotation>
-          <documentation>5: WarmWasserSpeicher</documentation>
+          <documentation>5: Domestic hot water storage.</documentation>
         </annotation>
       </enumeration>
       <enumeration value="Dishwasher">
         <annotation>
-          <documentation> 6: Geschirrspülmaschine </documentation>
+          <documentation>6: Dishwasher.</documentation>
         </annotation>
       </enumeration>
       <enumeration value="Dryer">
         <annotation>
-          <documentation>7: Trockner</documentation>
+          <documentation>7: Dryer.</documentation>
         </annotation>
       </enumeration>
       <enumeration value="ElectricalImmersionHeater">
         <annotation>
-          <documentation>8: elTauchSieder</documentation>
+          <documentation>8: Electrical immersion heater.</documentation>
         </annotation>
       </enumeration>
       <enumeration value="Fan">
         <annotation>
-          <documentation>9: Ventilator</documentation>
+          <documentation>9: Fan.</documentation>
         </annotation>
       </enumeration>
       <enumeration value="GasHeatingAppliance">
         <annotation>
-          <documentation>10: GasWärmeAnwendung</documentation>
+          <documentation>10: Gas heating appliance.</documentation>
         </annotation>
       </enumeration>
       <enumeration value="Metering">
         <annotation>
-          <documentation>11: Metering (formerly also listed as 48)</documentation>
+          <documentation>11: Metering (formerly also listed as 48).</documentation>
         </annotation>
       </enumeration>
       <enumeration value="HeatingBufferStorage">
         <annotation>
-          <documentation> 12: WaermeBufferSpeicher </documentation>
+          <documentation>12: Heating buffer storage.</documentation>
         </annotation>
       </enumeration>
       <enumeration value="HeatingCircuit">
         <annotation>
-          <documentation>13: Heizkreis</documentation>
+          <documentation>13: Heating circuit.</documentation>
         </annotation>
       </enumeration>
       <enumeration value="HeatingObject">
         <annotation>
-          <documentation>14: Heizungsobjekt</documentation>
+          <documentation>14: Heating object.</documentation>
         </annotation>
       </enumeration>
       <enumeration value="HeatingZone">
         <annotation>
-          <documentation>15: Heizzone</documentation>
+          <documentation>15: Heating zone.</documentation>
         </annotation>
       </enumeration>
       <enumeration value="HeatPumpControl">
         <annotation>
-          <documentation> 16: WärmePumpenAnwendung </documentation>
+          <documentation>16: Heat pump control.</documentation>
         </annotation>
       </enumeration>
       <enumeration value="HeatSinkCircuit">
         <annotation>
-          <documentation> 17: KuehlKoerperSchaltung </documentation>
+          <documentation>17: Heat sink circuit.</documentation>
         </annotation>
       </enumeration>
       <enumeration value="HeatSourceCircuit">
         <annotation>
-          <documentation> 18: WärmekörperSchaltung </documentation>
+          <documentation>18: Heat source circuit.</documentation>
         </annotation>
       </enumeration>
       <enumeration value="HeatSourceUnit">
         <annotation>
-          <documentation>19: Wärmequelle</documentation>
+          <documentation>19: Heat source unit.</documentation>
         </annotation>
       </enumeration>
       <enumeration value="HVACController">
         <annotation>
-          <documentation>20: HLKController</documentation>
+          <documentation>20: HVAC controller.</documentation>
         </annotation>
       </enumeration>
       <enumeration value="HVACRoom">
         <annotation>
-          <documentation>21: HLKRaum</documentation>
+          <documentation>21: HVAC room.</documentation>
         </annotation>
       </enumeration>
       <enumeration value="InstantDHWHeater">
         <annotation>
-          <documentation> 22: DurchflussWarmwasserHeizung </documentation>
+          <documentation>22: Instantaneous domestic hot water heater.</documentation>
         </annotation>
       </enumeration>
       <enumeration value="Inverter">
         <annotation>
-          <documentation> 23: Wechselrichter / Wandler </documentation>
+          <documentation>23: Inverter.</documentation>
         </annotation>
       </enumeration>
       <enumeration value="OilHeatingAppliance">
         <annotation>
-          <documentation> 24: OelWaermeAnwendung </documentation>
+          <documentation>24: Oil heating appliance.</documentation>
         </annotation>
       </enumeration>
       <enumeration value="Pump">
         <annotation>
-          <documentation>25: Pumpe</documentation>
+          <documentation>25: Pump.</documentation>
         </annotation>
       </enumeration>
       <enumeration value="RefrigerantCircuit">
         <annotation>
-          <documentation> 26: Kältemittelkreislauf </documentation>
+          <documentation>26: Refrigerant circuit.</documentation>
         </annotation>
       </enumeration>
       <enumeration value="SmartEnergyAppliance">
         <annotation>
-          <documentation> 27: SmartEnergyAppliance </documentation>
+          <documentation>27: Smart energy appliance.</documentation>
         </annotation>
       </enumeration>
       <enumeration value="SolarDHWStorage">
         <annotation>
-          <documentation> 28: SolarWarmwasserSpeicher </documentation>
+          <documentation>28: Solar domestic hot water storage.</documentation>
         </annotation>
       </enumeration>
       <enumeration value="SolarThermalCircuit">
         <annotation>
-          <documentation> 29: SolarWarmwasserKreislauf </documentation>
+          <documentation>29: Solar thermal circuit.</documentation>
         </annotation>
       </enumeration>
       <enumeration value="SubMeterElectricity">
         <annotation>
-          <documentation> 30: SubMeter Elektrisch </documentation>
+          <documentation>30: Electricity sub-meter.</documentation>
         </annotation>
       </enumeration>
       <enumeration value="TemperatureSensor">
         <annotation>
-          <documentation>31: Temperatursensor</documentation>
+          <documentation>31: Temperature sensor.</documentation>
         </annotation>
       </enumeration>
       <enumeration value="Washer">
         <annotation>
-          <documentation>32: Waschmaschine</documentation>
+          <documentation>32: Washing machine.</documentation>
         </annotation>
       </enumeration>
       <enumeration value="BatterySystem">
         <annotation>
-          <documentation>33: Batteriesystem</documentation>
+          <documentation>33: Battery system (battery combined with an inverter).</documentation>
         </annotation>
       </enumeration>
       <enumeration value="ElectricityGenerationSystem">
         <annotation>
-          <documentation> 34: Generator Elektrisch </documentation>
+          <documentation>34: Electricity generation system.</documentation>
         </annotation>
       </enumeration>
       <enumeration value="ElectricityStorageSystem">
         <annotation>
-          <documentation> 35: ElektroSpeicher System </documentation>
+          <documentation>35: Electricity storage system.</documentation>
         </annotation>
       </enumeration>
       <enumeration value="SGCP">
         <annotation>
-          <documentation> 36: GridConnectionPoint Nachbarschaft </documentation>
+          <documentation>36: Smart grid connection point (SGCP).</documentation>
         </annotation>
       </enumeration>
       <enumeration value="Household">
         <annotation>
-          <documentation>37: Haushalt</documentation>
+          <documentation>37: Household.</documentation>
         </annotation>
       </enumeration>
       <enumeration value="PVSystem">
         <annotation>
-          <documentation>38: PV System</documentation>
+          <documentation>38: PV system.</documentation>
         </annotation>
       </enumeration>
       <enumeration value="EV">
         <annotation>
-          <documentation>39: Elektromobil</documentation>
+          <documentation>39: Electric vehicle.</documentation>
         </annotation>
       </enumeration>
       <enumeration value="EVSE">
         <annotation>
-          <documentation> 40: Ladestationscontroller für Elektrofahrzeug </documentation>
+          <documentation>40: Electric vehicle supply equipment (EVSE).</documentation>
         </annotation>
       </enumeration>
       <enumeration value="ChargingOutlet">
         <annotation>
-          <documentation>41: Ladestation</documentation>
+          <documentation>41: Charging outlet.</documentation>
         </annotation>
       </enumeration>
       <enumeration value="CEM">
         <annotation>
-          <documentation> 42: Energiemanager für Endverbraucher </documentation>
+          <documentation>42: Customer energy manager (CEM).</documentation>
         </annotation>
       </enumeration>
       <enumeration value="Actuator">
         <annotation>
-          <documentation>43:allgemein fuer Aktor</documentation>
+          <documentation>43: Actuator.</documentation>
         </annotation>
       </enumeration>
       <enumeration value="Sensor">
         <annotation>
-          <documentation>44: allgemein fuer Messdatenaufnahme</documentation>
+          <documentation>44: Sensor.</documentation>
         </annotation>
       </enumeration>
       <enumeration value="Controller">
         <annotation>
-          <documentation>45:Steuergeraet</documentation>
+          <documentation>45: Controller.</documentation>
         </annotation>
       </enumeration>
       <enumeration value="EnvCondition">
         <annotation>
-          <documentation>46:Umweltbedingungen</documentation>
+          <documentation>46: Environmental conditions.</documentation>
         </annotation>
       </enumeration>
       <enumeration value="FlexBuildingCampus">
         <annotation>
-          <documentation>47: Gebäude und Campus.elektrische Flexibilität </documentation>
+          <documentation>47: Electrical flexibility of buildings and campuses.</documentation>
         </annotation>
       </enumeration>
       <enumeration value="DynamicTariff">
         <annotation>
-          <documentation>48: Dynamic Tariff</documentation>
+          <documentation>48: Dynamic tariff.</documentation>
         </annotation>
       </enumeration>
       <enumeration value="R49">
         <annotation>
-          <documentation>49: Reserve</documentation>
+          <documentation>49: Reserved.</documentation>
         </annotation>
       </enumeration>
       <enumeration value="R50">
         <annotation>
-          <documentation>50: Reserve</documentation>
+          <documentation>50: Reserved.</documentation>
         </annotation>
       </enumeration>
     </restriction>

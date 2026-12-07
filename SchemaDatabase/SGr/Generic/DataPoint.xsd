@@ -12,8 +12,16 @@
       <documentation>Data point element</documentation>
     </annotation>
     <sequence>
-      <element name="dataPoint" type="sgr:DataPointDescription" />
-      <element name="genericAttributeList" type="sgr:GenericAttributeListProduct" minOccurs="0" />
+      <element name="dataPoint" type="sgr:DataPointDescription">
+        <annotation>
+          <documentation>Generic description of the data point towards the generic interface.</documentation>
+        </annotation>
+      </element>
+      <element name="genericAttributeList" type="sgr:GenericAttributeListProduct" minOccurs="0">
+        <annotation>
+          <documentation>Optional generic attributes that apply to this data point.</documentation>
+        </annotation>
+      </element>
     </sequence>
   </complexType>
   <complexType name="DataPointDescription">
@@ -26,20 +34,48 @@
           <documentation>Name of the data point (unique on functional profile)</documentation>
         </annotation>
       </element>
-      <element name="dataDirection" type="sgr:DataDirectionProduct" />
-      <element name="dataType" type="sgr:DataTypeProduct" />
-      <element name="value" type="string" minOccurs="0" />
-      <element name="unit" type="sgr:Units" />
-      <element name="arrayLength" type="int" minOccurs="0">
+      <element name="dataDirection" type="sgr:DataDirectionProduct">
         <annotation>
-          <documentation>Optional. If absent or 0, the data point is a single value, not an
-            array. A positive value means the data point is an array of that length. A negative
-            value means the data point is an array of unbounded length.</documentation>
+          <documentation>Access direction of the data point: R (read), W (write), RW (read and write), RWP (read and
+            write persistent) or C (constant).</documentation>
         </annotation>
       </element>
-      <element name="minimumValue" type="double" minOccurs="0" />
-      <element name="maximumValue" type="double" minOccurs="0" />
-      <element name="unitConversionMultiplicator" type="float" minOccurs="0" />
+      <element name="dataType" type="sgr:DataTypeProduct">
+        <annotation>
+          <documentation>Data type of the data point value.</documentation>
+        </annotation>
+      </element>
+      <element name="value" type="string" minOccurs="0">
+        <annotation>
+          <documentation>Constant value of the data point, required if the data direction is C.</documentation>
+        </annotation>
+      </element>
+      <element name="unit" type="sgr:Units">
+        <annotation>
+          <documentation>Unit of the data point value.</documentation>
+        </annotation>
+      </element>
+      <element name="arrayLength" type="int" minOccurs="0">
+        <annotation>
+          <documentation>Optional. If absent, the data point provides a single value. A value of zero or greater means an array of fixed size, a value less than zero means an array of variable size.</documentation>
+        </annotation>
+      </element>
+      <element name="minimumValue" type="double" minOccurs="0">
+        <annotation>
+          <documentation>Minimum value allowed for this data point.</documentation>
+        </annotation>
+      </element>
+      <element name="maximumValue" type="double" minOccurs="0">
+        <annotation>
+          <documentation>Maximum value allowed for this data point.</documentation>
+        </annotation>
+      </element>
+      <element name="unitConversionMultiplicator" type="float" minOccurs="0">
+        <annotation>
+          <documentation>Factor to convert the value if the unit used by the device differs from the unit of the
+            generic interface (e.g. W to kW).</documentation>
+        </annotation>
+      </element>
       <element name="parameterList" type="sgr:DynamicParameterDescriptionList" minOccurs="0" maxOccurs="1" >
         <annotation>
           <documentation>
@@ -48,7 +84,11 @@
           </documentation>
         </annotation>
       </element>
-      <element name="alternativeNames" type="sgr:AlternativeNames" minOccurs="0" />
+      <element name="alternativeNames" type="sgr:AlternativeNames" minOccurs="0">
+        <annotation>
+          <documentation>Names of the data point used in other standards like EEBUS, IEC 61850 or SAREF4ENER.</documentation>
+        </annotation>
+      </element>
       <element name="legibleDescription" type="sgr:LegibleDescription" maxOccurs="4" minOccurs="0">
         <annotation>
           <documentation>Published and printable information related to this data point</documentation>

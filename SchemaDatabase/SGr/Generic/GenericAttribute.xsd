@@ -7,30 +7,76 @@
   <include schemaLocation="BaseTypes.xsd" />
 
   <complexType name="GenericAttributeListElement">
+    <annotation>
+      <documentation>Element of a generic attribute with several values, with its name, data type and unit.</documentation>
+    </annotation>
     <sequence>
-      <element name="name" type="string"/>
-      <element name="dataType" type="sgr:DataTypeFunctionalProfile"/>
-      <element name="unit" type="sgr:Units"/>
+      <element name="name" type="string">
+        <annotation>
+          <documentation>Name of the generic attribute element.</documentation>
+        </annotation>
+      </element>
+      <element name="dataType" type="sgr:DataTypeFunctionalProfile">
+        <annotation>
+          <documentation>Data type of the generic attribute element value.</documentation>
+        </annotation>
+      </element>
+      <element name="unit" type="sgr:Units">
+        <annotation>
+          <documentation>Unit of the generic attribute element value.</documentation>
+        </annotation>
+      </element>
     </sequence>
   </complexType>
 
   <complexType name="GenericAttributeList">
+    <annotation>
+      <documentation>List of the elements of a generic attribute with several values.</documentation>
+    </annotation>
     <sequence>
-      <element name="genericAttributeListElement" type="sgr:GenericAttributeListElement" maxOccurs="unbounded" minOccurs="1"/>
+      <element name="genericAttributeListElement" type="sgr:GenericAttributeListElement" maxOccurs="unbounded" minOccurs="1">
+        <annotation>
+          <documentation>A single element of a generic attribute with several values.</documentation>
+        </annotation>
+      </element>
     </sequence>
   </complexType>
 
   <complexType name="GenericAttributeFrame">
+    <annotation>
+      <documentation>Definition of a generic attribute: its name, and either its data type and unit or a list of elements.</documentation>
+    </annotation>
     <sequence>
-      <element name="name" type="string"/>
+      <element name="name" type="string">
+        <annotation>
+          <documentation>Name of the generic attribute, used to reference it in functional profiles, products
+            and communicators.</documentation>
+        </annotation>
+      </element>
       <choice>
-        <element name="genericAttributeList" type="sgr:GenericAttributeList"/>
+        <element name="genericAttributeList" type="sgr:GenericAttributeList">
+          <annotation>
+            <documentation>List of elements, for generic attributes with several values (e.g. SmoothTransition).</documentation>
+          </annotation>
+        </element>
         <sequence>
-          <element name="dataType" type="sgr:DataTypeFunctionalProfile"/>
-          <element name="unit" type="sgr:Units"/>
+          <element name="dataType" type="sgr:DataTypeFunctionalProfile">
+            <annotation>
+              <documentation>Data type of the generic attribute value, for generic attributes with a single value.</documentation>
+            </annotation>
+          </element>
+          <element name="unit" type="sgr:Units">
+            <annotation>
+              <documentation>Unit of the generic attribute value, for generic attributes with a single value.</documentation>
+            </annotation>
+          </element>
         </sequence>
       </choice>
-      <element name="legibleDescription" type="sgr:LegibleDescription" maxOccurs="4" minOccurs="0" />
+      <element name="legibleDescription" type="sgr:LegibleDescription" maxOccurs="4" minOccurs="0">
+        <annotation>
+          <documentation>Published and printable description of the generic attribute, once per language.</documentation>
+        </annotation>
+      </element>
     </sequence>
   </complexType>
 

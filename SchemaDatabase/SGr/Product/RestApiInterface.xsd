@@ -9,10 +9,17 @@
   <include schemaLocation="RestApiTypes.xsd" />
 
   <complexType name="RestApiDataPoint">
+    <annotation>
+      <documentation>Data point of a REST API interface, with its REST API configuration.</documentation>
+    </annotation>
     <complexContent>
       <extension base="sgr:DataPointBase">
         <sequence>
-          <element name="restApiDataPointConfiguration" type="sgr:RestApiDataPointConfiguration" minOccurs="0" />
+          <element name="restApiDataPointConfiguration" type="sgr:RestApiDataPointConfiguration" minOccurs="0">
+            <annotation>
+              <documentation>REST API service calls to read and write the data point.</documentation>
+            </annotation>
+          </element>
         </sequence>
       </extension>
     </complexContent>
@@ -22,14 +29,25 @@
       <documentation>List of data points</documentation>
     </annotation>
     <sequence>
-      <element name="dataPointListElement" type="sgr:RestApiDataPoint" maxOccurs="unbounded" />
+      <element name="dataPointListElement" type="sgr:RestApiDataPoint" maxOccurs="unbounded">
+        <annotation>
+          <documentation>Data point of the functional profile, with its REST API configuration.</documentation>
+        </annotation>
+      </element>
     </sequence>
   </complexType>
   <complexType name="RestApiFunctionalProfile">
+    <annotation>
+      <documentation>Functional profile of a REST API interface, with its data points.</documentation>
+    </annotation>
     <complexContent>
       <extension base="sgr:FunctionalProfileBase">
         <sequence>
-          <element name="dataPointList" type="sgr:RestApiDataPointList" />
+          <element name="dataPointList" type="sgr:RestApiDataPointList">
+            <annotation>
+              <documentation>Data points of the functional profile.</documentation>
+            </annotation>
+          </element>
         </sequence>
       </extension>
     </complexContent>
@@ -40,7 +58,11 @@
     </annotation>
     <sequence>
       <element name="functionalProfileListElement" type="sgr:RestApiFunctionalProfile"
-        maxOccurs="unbounded" />
+        maxOccurs="unbounded">
+        <annotation>
+          <documentation>Functional profile supported by the REST API interface, with its data points.</documentation>
+        </annotation>
+      </element>
     </sequence>
   </complexType>
   <complexType name="RestApiInterface">
@@ -48,8 +70,16 @@
       <documentation>Container for a rest api device</documentation>
     </annotation>
     <sequence>
-      <element name="restApiInterfaceDescription" type="sgr:RestApiInterfaceDescription" />
-      <element name="functionalProfileList" type="sgr:RestApiFunctionalProfileList" />
+      <element name="restApiInterfaceDescription" type="sgr:RestApiInterfaceDescription">
+        <annotation>
+          <documentation>Communication settings of the web service, such as base URI and authentication.</documentation>
+        </annotation>
+      </element>
+      <element name="functionalProfileList" type="sgr:RestApiFunctionalProfileList">
+        <annotation>
+          <documentation>Functional profiles supported by the REST API interface.</documentation>
+        </annotation>
+      </element>
     </sequence>
   </complexType>
 </schema>
