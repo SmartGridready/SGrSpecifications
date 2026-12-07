@@ -42,7 +42,7 @@ These are the three layers the validator cross-references:
 
 When you change an FP, any EID that embeds it has to stay consistent with it. Re-run the validator after edits.
 
-### Conventions (from `doc/`)
+### Conventions (see `CONTRIBUTING.md`)
 - EID file names: `SGr_[LevelOfOperation 2 digits]_[ManufacturerId|mmmm]_[DeclarationId|dddd]_[Manufacturer]_[ProductName]_V[major].[minor].xml`. The first two parts of `versionNumber` must match the file name.
 - FP file names: `FP_[specificationOwnerId]_[Category]_[Type]_[levelOfOperation]_[major].[minor].xml`.
 - Placeholders in EIDs that are filled in when a device is instantiated use double braces, e.g. `{{ipaddress}}`.
@@ -50,7 +50,7 @@ When you change an FP, any EID that embeds it has to stay consistent with it. Re
 - Each file records its history in `releaseNotes/changeLog` (version, date, author, comment) and a `state` (e.g. Draft, Review, Published, Revoked). Add a changeLog entry when you change a file.
 - To publish a new version, add a new file with the new version in its name. Older versions stay in place, and outdated FPs are set to the Revoked state rather than deleted.
 
-Detailed element-level docs: `doc/product.md`, `doc/functionalProfile.md`, `doc/communicator.md`, `doc/SGrSchema.md`, `doc/GenericAttributes.md`, `doc/LevelOfOperation.md`.
+Detailed element-level docs are on the SmartGridready documentation site (source: the `SmartGridready/SmartGridready.github.io` repository), e.g. https://smartgridready.github.io/docs/content/product-description-file.html and https://smartgridready.github.io/docs/content/functional-profiles.html. Schema and XML conventions are in `CONTRIBUTING.md`.
 
 ### Dynamic tariffs: `DynamicTariff/`
 This part is separate from the XML schema. It holds JSON Schemas and OpenAPI templates for VSE-compatible dynamic grid tariffs (v1 for 2026, v2 for 2027), and changes are tracked in `DynamicTariff/CHANGELOG.md`. The DynamicTariff EIDs in `XMLInstances/ExtInterfaces/SGr_00_mmmm_dddd_DynamicTariff_*` are REST API products that consume these APIs.
