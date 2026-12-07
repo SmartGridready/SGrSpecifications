@@ -985,7 +985,7 @@
 
                   <p>Information necessary for configuring the interface or for defining use cases to the control the device can be specified during the declaration
                      either for the entire device or for individual data points
-                     (see <a href="https://github.com/SmartGridready/SGrSpecifications/blob/master/doc/GenericAttributes.md#static-data-point-attributes">Generic Attributes</a>).
+                     (see <a href="https://smartgridready.github.io/docs/content/functional-profiles.html#static-data-point-attributes">Generic Attributes</a>).
                      </p>
                 ]]>
               </textElement>
@@ -1012,7 +1012,7 @@
 
                   <p>Angaben, die für die Konfiguration der Schnittstelle oder für den Aufbau von Use-Cases zur Steuerung nötig sind können während der Deklaration
                      für das gesamte Gerät oder für einzelne Datenpunkte angegeben werden
-                     (siehe <a href="https://github.com/SmartGridready/SGrSpecifications/blob/master/doc/GenericAttributes.md#static-data-point-attributes">Generische Attribute</a>).
+                     (siehe <a href="https://smartgridready.github.io/docs/content/functional-profiles.html#static-data-point-attributes">Generische Attribute</a>).
                 ]]>
               </textElement>
               <language>de</language>

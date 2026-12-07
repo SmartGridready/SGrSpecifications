@@ -35,7 +35,7 @@
         several time values, so that this starts with a random time delay,
         changes via a ramp and an expiry time with return to the initial
         value (see IEC-61850-90-7).
-        <br/>See <a href="https://github.com/SmartGridready/SGrSpecifications/blob/master/doc/GenericAttributes.md#smooth-transition">Smooth Transition</a>
+        <br/>See <a href="https://smartgridready.github.io/docs/content/functional-profiles.html#smooth-transition">Smooth Transition</a>
       ]]>
     </textElement>
     <language>en</language>
@@ -48,7 +48,7 @@
         so dass dieser mit einer zufälligen Zeitverzögerung startet,
         Änderungen erfolgen über eine Rampe und eine Ablaufzeit mit Rückkehr zum Ausgangszustand
         Wert (siehe IEC-61850-90-7).
-        <br/>Siehe <a href="https://github.com/SmartGridready/SGrSpecifications/blob/master/doc/GenericAttributes.md#smooth-transition">Smooth Transition</a>
+        <br/>Siehe <a href="https://smartgridready.github.io/docs/content/functional-profiles.html#smooth-transition">Smooth Transition</a>
       ]]>
     </textElement>
     <language>de</language>
