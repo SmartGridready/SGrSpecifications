@@ -125,24 +125,51 @@
             </td>
         </tr>
 
-        <tr class="transportDetails">
-            <td class="modbusattribute">Register</td>
-            <td>
-                <xsl:value-of select="sgr:registerType" />&#160; <xsl:value-of
-                    select="sgr:address" />
-                <xsl:choose>
-                    <xsl:when test="sgr:registerType = 'Coil'"> bit <xsl:value-of
-                            select="sgr:bitRank" />
-                    </xsl:when>
-
-                    <xsl:when
-                        test="sgr:registerType = 'DiscreteInput'"> bit <xsl:value-of
-                            select="sgr:bitRank" />
-                    </xsl:when>
-                </xsl:choose>
-                (Size <xsl:value-of select="sgr:numberOfRegisters" />) </td>
-        </tr>
+        <xsl:choose>
+            <!-- separate read and write registers: (readAddress, writeAddress) and/or (readRegisterType, writeRegisterType) -->
+            <xsl:when test="sgr:readAddress or sgr:readRegisterType">
+                <tr class="transportDetails">
+                    <td class="modbusattribute">Read Register</td>
+                    <td>
+                        <xsl:call-template name="ModbusRegister">
+                            <xsl:with-param name="registerType" select="sgr:registerType | sgr:readRegisterType" />
+                            <xsl:with-param name="address" select="sgr:address | sgr:readAddress" />
+                        </xsl:call-template>
+                    </td>
+                </tr>
+                <tr class="transportDetails">
+                    <td class="modbusattribute">Write Register</td>
+                    <td>
+                        <xsl:call-template name="ModbusRegister">
+                            <xsl:with-param name="registerType" select="sgr:registerType | sgr:writeRegisterType" />
+                            <xsl:with-param name="address" select="sgr:address | sgr:writeAddress" />
+                        </xsl:call-template>
+                    </td>
+                </tr>
+            </xsl:when>
+            <xsl:otherwise>
+                <tr class="transportDetails">
+                    <td class="modbusattribute">Register</td>
+                    <td>
+                        <xsl:call-template name="ModbusRegister">
+                            <xsl:with-param name="registerType" select="sgr:registerType" />
+                            <xsl:with-param name="address" select="sgr:address" />
+                        </xsl:call-template>
+                    </td>
+                </tr>
+            </xsl:otherwise>
+        </xsl:choose>
     </xsl:template>
+
+    <!-- Register of a modbusDataPointConfiguration: type, address, bit rank (coils and discrete inputs) and size -->
+    <xsl:template name="ModbusRegister">
+        <xsl:param name="registerType" />
+        <xsl:param name="address" />
+        <xsl:value-of select="$registerType" />&#160; <xsl:value-of select="$address" />
+        <xsl:if test="$registerType = 'Coil' or $registerType = 'DiscreteInput'"> bit <xsl:value-of
+                select="sgr:bitRank" />
+        </xsl:if>
+        (Size <xsl:value-of select="sgr:numberOfRegisters" />) </xsl:template>
 
     <!-- Attributes Modbus -->
     <xsl:template match="sgr:modbusAttributes">
