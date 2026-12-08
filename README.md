@@ -3,6 +3,8 @@ Contains the schema for SmartgridReady product declarations, communicator declar
 
 License see [LICENSE](LICENSE) file
 
+For contribution guidelines (file naming, schema and XML conventions, validation) see [CONTRIBUTING.md](CONTRIBUTING.md).
+
 ## Vision
 To reach the global climate goals energy production from renewable sources will gain an increased share. But
 renewables can be erratic and less predictable in production. On the consumer side energy consumption will increase
@@ -27,16 +29,21 @@ Energy Management System (EMS), installed in your house, can act as a communicat
 (heat pumps, EV charging stations, photovoltaic installations, ...) and be a product towards the distribution grid (e.g.
 offering services for flexible load management).
 
-![SmartGridready architecture](doc/architecture.png)
+![SmartGridready architecture](https://smartgridready.github.io/docs/_images/architecture.png)
+
+## Documentation
+
+The specification is documented on the [SmartGridready documentation site](https://smartgridready.github.io/docs/index.html).
 
 ## Building Blocks
 | Block | Description |
 |-------|-------------|
-| [Product Description](doc/product.md) | A machine- and human-readable description of the products communication interface. |
-| [Functional Profile](doc/functionalProfile.md) | A set of use-case related data points (read or write) offered by the product. |
-| [Communicator Description](doc/communicator.md) | A machine- and human-readable description of the communicators capabilities |
+| [Product Description](https://smartgridready.github.io/docs/content/product-description-file.html) | A machine- and human-readable description of the products communication interface. |
+| [Functional Profile](https://smartgridready.github.io/docs/content/functional-profiles.html) | A set of use-case related data points (read or write) offered by the product. |
+| Communicator Description | A machine- and human-readable description of the communicators capabilities |
 
-Every building block is described through a common [XML schema](doc/SGrSchema.md).
+Every building block is described through a common XML schema (see `SchemaDatabase/SGr`). Conventions for the schema
+and the XML instances are described in [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Visualization
 
@@ -53,9 +60,9 @@ This section provides additional information about product types / groups
 
 | Product Type | Description |
 |-------|-------------|
-| [Heat Pump Appliances](doc/FP_HeatPumpAppliance/HeatPumpAppliances.md) | Heat pump appliances for heating and cooling. |
-| [EVSE](doc/FP_EVSE/EVSE.md) | Electric Vehicle Supply Equipment. |
+| [Heat Pump Appliances](https://smartgridready.github.io/docs/content/functional-profile-categories/heatpump-control.html) | Heat pump appliances for heating and cooling. |
+| [EVSE](https://smartgridready.github.io/docs/content/functional-profile-categories/evse.html) | Electric Vehicle Supply Equipment. |
 
-## Glossar (deutsch)
+## Glossary
 
-[Glossar](doc/Glossary.md)
+[Glossary](https://smartgridready.github.io/docs/content/glossary.html)

@@ -9,3 +9,5 @@
 
 *.html
 *.htm
+
+/.claude/*.local.json

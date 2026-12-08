@@ -1,9 +1,8 @@
 <?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<!-- Copyright (c) 2023, SmartGridready, Switzerland. All rights reserved. Source
-https://github.com/SmartgridReady/SGrSpecifications  -->
+<!-- Copyright (c) 2023 - 2026, SmartGridready, Switzerland. All rights reserved. Source https://github.com/SmartGridready/SGrSpecifications -->
 <schema xmlns="http://www.w3.org/2001/XMLSchema" xmlns:sgr="http://www.smartgridready.com/ns/V0/"
   attributeFormDefault="unqualified" elementFormDefault="qualified"
-  targetNamespace="http://www.smartgridready.com/ns/V0/" version="0.2.2">
+  targetNamespace="http://www.smartgridready.com/ns/V0/" version="0.2.3">
 
   <include schemaLocation="../Generic/SGrSerialIntCapability.xsd" />
   <include schemaLocation="../Generic/BaseTypes.xsd" />
@@ -20,24 +19,38 @@ https://github.com/SmartgridReady/SGrSpecifications  -->
       </element>
       <element name="stepByIncrement" type="unsignedInt" minOccurs="0">
         <annotation>
-          <!-- TODO: not understandable -->
-          <documentation>each didgit</documentation>
+          <documentation>Step for increment, used to skip illegal values (for future use)</documentation>
         </annotation>
       </element>
-      <element name="sunssf" type="unsignedInt" minOccurs="0">
+      <element name="sunssf" minOccurs="0">
         <annotation>
           <documentation>a Sunpec specific attribute (scalefactor p -10 ... +10) generic value =
             dataPoint * 10^p note: Sunspec uses sunssf usually as Modbus Register with dynamic
             values check attribute "timeAlignedNotification" </documentation>
         </annotation>
+        <simpleType>
+          <!-- range -10..10 as a pattern: min/maxInclusive would make xjc map it to Integer
+               instead of Long -->
+          <restriction base="long">
+            <pattern value="[+\-]?0*([0-9]|10)" />
+          </restriction>
+        </simpleType>
       </element>
       <element name="pollingLatencyMs" type="unsignedInt" minOccurs="0">
         <annotation>
-          <documentation>The time for a master slave communication cycle in ms </documentation>
+          <documentation>Latency in ms (delay between sending a request and receiving a response) of the data read from the device.</documentation>
         </annotation>
       </element>
-      <element name="accessProtection" type="sgr:AccessProtectionEnabled" minOccurs="0" />
-      <element name="layer6Deviation" type="sgr:ModbusLayer6Deviation" minOccurs="0" />
+      <element name="accessProtection" type="sgr:AccessProtectionEnabled" minOccurs="0">
+        <annotation>
+          <documentation>Modbus exception codes by which the data point access is protected, and whether they are enabled.</documentation>
+        </annotation>
+      </element>
+      <element name="layer6Deviation" type="sgr:ModbusLayer6Deviation" minOccurs="0">
+        <annotation>
+          <documentation>Correction for a non-standard data representation on the application layer (layer 6), e.g. a value combined from 2 registers.</documentation>
+        </annotation>
+      </element>
     </all>
   </complexType>
 
@@ -57,10 +70,15 @@ https://github.com/SmartgridReady/SGrSpecifications  -->
           <documentation>Start address of block</documentation>
         </annotation>
       </element>
-      <element name="size" type="int">
+      <element name="size">
         <annotation>
           <documentation>Block size in number of registers</documentation>
         </annotation>
+        <simpleType>
+          <restriction base="int">
+            <minInclusive value="1" />
+          </restriction>
+        </simpleType>
       </element>
       <element name="registerType" type="sgr:RegisterType">
         <annotation>
@@ -80,16 +98,36 @@ https://github.com/SmartgridReady/SGrSpecifications  -->
       <documentation>Modbus interface properties</documentation>
     </annotation>
     <sequence>
-      <element name="modbusInterfaceSelection" type="sgr:ModbusInterfaceSelection" />
-      <element name="modbusTcp" type="sgr:ModbusTcp" minOccurs="0" />
-      <element name="modbusRtu" type="sgr:ModbusRtu" minOccurs="0" />
+      <element name="modbusInterfaceSelection" type="sgr:ModbusInterfaceSelection">
+        <annotation>
+          <documentation>Modbus variant used by the device: RTU, RTU-ASCII, TCPIP, TCPIP-ASCII, RTU-TCPIP, UDPIP or UDPIP-ASCII.</documentation>
+        </annotation>
+      </element>
+      <element name="modbusTcp" type="sgr:ModbusTcp" minOccurs="0">
+        <annotation>
+          <documentation>Connection properties for Modbus over TCP-IP or UDP-IP.</documentation>
+        </annotation>
+      </element>
+      <element name="modbusRtu" type="sgr:ModbusRtu" minOccurs="0">
+        <annotation>
+          <documentation>Serial interface properties for Modbus RTU and RTU-ASCII.</documentation>
+        </annotation>
+      </element>
       <element name="firstRegisterAddressIsOne" type="boolean">
         <annotation>
           <documentation>True if the first register starts at 1</documentation>
         </annotation>
       </element>
-      <element name="bitOrder" type="sgr:BitOrder" />
-      <element name="masterFunctionsSupportedList" type="sgr:MasterFunctionsSupportedList" minOccurs="0" />
+      <element name="bitOrder" type="sgr:BitOrder">
+        <annotation>
+          <documentation>Bit order used to convert the data between the device and the generic interface.</documentation>
+        </annotation>
+      </element>
+      <element name="masterFunctionsSupportedList" type="sgr:MasterFunctionsSupportedList" minOccurs="0">
+        <annotation>
+          <documentation>Optional list of the Modbus function codes that a master (client) may use with the device.</documentation>
+        </annotation>
+      </element>
     </sequence>
   </complexType>
 
@@ -98,13 +136,41 @@ https://github.com/SmartgridReady/SGrSpecifications  -->
       <documentation>Type of Modbus interface</documentation>
     </annotation>
     <restriction base="string">
-      <enumeration value="RTU" />
-      <enumeration value="TCPIP" />
-      <enumeration value="UDPIP" />
-      <enumeration value="RTU-ASCII" />
-      <enumeration value="TCPIP-ASCII" />
-      <enumeration value="UDPIP-ASCII" />
-      <enumeration value="RTU-TCPIP" />
+      <enumeration value="RTU">
+        <annotation>
+          <documentation>Binary data communication via serial interface RS232 or RS485.</documentation>
+        </annotation>
+      </enumeration>
+      <enumeration value="TCPIP">
+        <annotation>
+          <documentation>Binary data communication via TCP-IP connection.</documentation>
+        </annotation>
+      </enumeration>
+      <enumeration value="UDPIP">
+        <annotation>
+          <documentation>Binary data communication via UDP-IP connection.</documentation>
+        </annotation>
+      </enumeration>
+      <enumeration value="RTU-ASCII">
+        <annotation>
+          <documentation>Communication via serial interface RS232 or RS485 using ASCII characters.</documentation>
+        </annotation>
+      </enumeration>
+      <enumeration value="TCPIP-ASCII">
+        <annotation>
+          <documentation>Communication via TCP-IP connection using ASCII characters.</documentation>
+        </annotation>
+      </enumeration>
+      <enumeration value="UDPIP-ASCII">
+        <annotation>
+          <documentation>Communication via UDP-IP connection using ASCII characters.</documentation>
+        </annotation>
+      </enumeration>
+      <enumeration value="RTU-TCPIP">
+        <annotation>
+          <documentation>Modbus RTU frames transported over a TCP-IP connection.</documentation>
+        </annotation>
+      </enumeration>
     </restriction>
   </simpleType>
 
@@ -113,7 +179,11 @@ https://github.com/SmartgridReady/SGrSpecifications  -->
       <documentation>Detailed configuration for modbus data point</documentation>
     </annotation>
     <sequence>
-      <element name="modbusDataType" type="sgr:ModbusDataType" />
+      <element name="modbusDataType" type="sgr:ModbusDataType">
+        <annotation>
+          <documentation>Data type representation of the data point value on the Modbus device.</documentation>
+        </annotation>
+      </element>
       <choice>
         <element name="address" type="nonNegativeInteger">
           <annotation>
@@ -125,61 +195,84 @@ https://github.com/SmartgridReady/SGrSpecifications  -->
           </annotation>
         </element>
         <sequence>
-          <element name="readAddress" type="nonNegativeInteger"/>
-          <element name="writeAddress" type="nonNegativeInteger"/>
+          <element name="readAddress" type="nonNegativeInteger">
+            <annotation>
+              <documentation>Modbus address used to read the data point on the device.</documentation>
+            </annotation>
+          </element>
+          <element name="writeAddress" type="nonNegativeInteger">
+            <annotation>
+              <documentation>Modbus address used to write the data point on the device.</documentation>
+            </annotation>
+          </element>
         </sequence>
       </choice>
-      <element name="bitRank" type="sgr:BitRank" minOccurs="0" />
+      <element name="bitRank" type="sgr:BitRank" minOccurs="0">
+        <annotation>
+          <documentation>Bit position (0 to 15) within the address, only used with Coil and DiscreteInput registers (bitAddress = address x 16 + bitRank).</documentation>
+        </annotation>
+      </element>
       <choice>
-        <element name="registerType" type="sgr:RegisterType" />
+        <element name="registerType" type="sgr:RegisterType">
+          <annotation>
+            <documentation>Modbus register type used to read and write the data point: Coil, DiscreteInput, InputRegister or HoldRegister.</documentation>
+          </annotation>
+        </element>
         <sequence>
-          <element name="readRegisterType" type="sgr:RegisterType"/>
-          <element name="writeRegisterType" type="sgr:RegisterType"/>
+          <element name="readRegisterType" type="sgr:RegisterType">
+            <annotation>
+              <documentation>Modbus register type used to read the data point.</documentation>
+            </annotation>
+          </element>
+          <element name="writeRegisterType" type="sgr:RegisterType">
+            <annotation>
+              <documentation>Modbus register type used to write the data point.</documentation>
+            </annotation>
+          </element>
         </sequence>
       </choice>
-      <element name="numberOfRegisters" type="int">
+      <element name="numberOfRegisters">
         <annotation>
           <documentation>Number of 16-bit registers of this data point</documentation>
         </annotation>
+        <simpleType>
+          <restriction base="int">
+            <minInclusive value="1" />
+          </restriction>
+        </simpleType>
       </element>
     </sequence>
   </complexType>
 
   <complexType name="MasterFunctionsSupportedList">
     <annotation>
-      <documentation>
-        Available function/command codes for Master / Clients The various reading, writing and other operations are categorized as follows. The most "primitive" reads and writes are
-        A number of sources use alternative terminology, for example Force Single Coil where the standard uses Write Single Coil.[11] Prominent entities within a Modbus slave are:
-        ReadDiscreteInputs (code: 2) ReadCoils (code: 1) WriteSingleCoil (code: 5) WriteMultipleCoils (code:15) ReadInputRegisters (code:4) ReadMultipleHoldingRegisters (code:3)
-        WriteSingleHoldingRegister (code:6) WriteMultipleHoldingRegisters (code:16) the enum "Primitives" means, that the current register Type supports Single Trasnactions If dpSizeNrRegistarts
-        is &gt;1, also the multiple access functions must be supported 
-      </documentation>
+      <documentation>List of Modbus function codes supported by the device (server/slave).</documentation>
     </annotation>
     <sequence>
-      <element name="masterFunctionsSupported" type="sgr:MasterFunctionsSupported" maxOccurs="unbounded"/>
+      <element name="masterFunctionsSupported" type="sgr:MasterFunctionsSupported" maxOccurs="unbounded">
+        <annotation>
+          <documentation>One Modbus function code that a master (client) may use with the device.</documentation>
+        </annotation>
+      </element>
     </sequence>
   </complexType>
 
   <simpleType name="MasterFunctionsSupported">
     <annotation>
-      <documentation> Available function/command codes for Master / Clients The various reading,
-        writing and other operations are categorized as follows. The most "primitive" reads and
-        writes are A number of sources use alternative terminology, for example Force Single
-        Coil where the standard uses Write Single Coil.[11] Prominent entities within a Modbus
-        slave are: ReadDiscreteInputs (code: 2) ReadCoils (code: 1) WriteSingleCoil (code: 5)
-        WriteMultipleCoils (code:15) ReadInputRegisters (code:4) ReadMultipleHoldingRegisters
-        (code:3) WriteSingleHoldingRegister (code:6) WriteMultipleHoldingRegisters (code:16) the
-        enum "Primitives" means, that the current register Type supports Single Trasnactions If
-        dpSizeNrRegistarts is &gt;1, also the multiple access functions must be supported </documentation>
+      <documentation>Modbus function code that a master (client) may use with the device. Each
+        value names one function code; "Primitives" stands for the basic read and write functions
+        of the addressed register type. If a data point spans more than one register
+        (numberOfRegisters &gt; 1), the corresponding multiple-register functions must be
+        supported as well.</documentation>
     </annotation>
     <restriction base="string">
       <enumeration value="Primitives">
         <annotation>
-          <documentation> "Primitives" support ReadDiscreteInputs (code: 2) ReadCoils (code: 1)
-            WriteSingleCoil (code: 5) ReadInputRegisters (code:4) WriteSingleHoldingRegister
-            (code:6) for single Register access if numberOfRegisters &gt; 1 "Primitives" supports
-            ReadMultipleHoldingRegisters (code:3) WriteMultipleCoils (code:15)
-            WriteMultipleHoldingRegisters (code:16) for the register Type being adressed </documentation>
+          <documentation>"Primitives": for single-register access, ReadCoils (code 1),
+            ReadDiscreteInputs (code 2), ReadInputRegisters (code 4), WriteSingleCoil (code 5) and
+            WriteSingleHoldingRegister (code 6). If numberOfRegisters &gt; 1, also
+            ReadMultipleHoldingRegisters (code 3), WriteMultipleCoils (code 15) and
+            WriteMultipleHoldingRegisters (code 16), for the register type being addressed.</documentation>
         </annotation>
       </enumeration>
       <enumeration value="ReadDiscreteInputs">
@@ -288,8 +381,16 @@ https://github.com/SmartgridReady/SGrSpecifications  -->
     </annotation>
     <sequence>
       <element name="modbusExceptionCode" type="sgr:ModbusExceptionCode" maxOccurs="unbounded"
-        minOccurs="1" />
-      <element name="isEnabled" type="boolean" />
+        minOccurs="1">
+        <annotation>
+          <documentation>Modbus exception code that a protected data point may return.</documentation>
+        </annotation>
+      </element>
+      <element name="isEnabled" type="boolean">
+        <annotation>
+          <documentation>If true, the listed exceptions are enabled; if false, they are disabled.</documentation>
+        </annotation>
+      </element>
     </sequence>
   </complexType>
 
@@ -321,33 +422,74 @@ https://github.com/SmartgridReady/SGrSpecifications  -->
         to a single interface (not redundant adresses RG1 and RG2) and information layer definitions </documentation>
     </annotation>
     <sequence>
-      <element name="port" type="sgr:unsignedIntParameter" />
-      <element name="address" type="sgr:ModbusIpAddress" />
-      <element name="slaveId" type="sgr:unsignedIntParameter" />
-      <element name="timeout" type="sgr:unsignedIntParameter" minOccurs="0" />
+      <element name="port" type="sgr:unsignedIntParameter">
+        <annotation>
+          <documentation>TCP or UDP port of the device, or a {{placeholder}}.</documentation>
+        </annotation>
+      </element>
+      <element name="address" type="sgr:ModbusIpAddress">
+        <annotation>
+          <documentation>IPv4 or IPv6 address or host name of the device, or a {{placeholder}}.</documentation>
+        </annotation>
+      </element>
+      <element name="slaveId" type="sgr:unsignedIntParameter">
+        <annotation>
+          <documentation>Modbus slave ID (unit ID) to be addressed, or a {{placeholder}}.</documentation>
+        </annotation>
+      </element>
+      <element name="timeout" type="sgr:unsignedIntParameter" minOccurs="0">
+        <annotation>
+          <documentation>Optional communication timeout, or a {{placeholder}}.</documentation>
+        </annotation>
+      </element>
     </sequence>
   </complexType>
 
   <simpleType name="ModbusIpAddress">
     <annotation>
-      <documentation>Modbus device address</documentation>
+      <documentation>Modbus device address: IPv4 address, IPv6 address, host name, or a
+        {{placeholder}}</documentation>
     </annotation>
     <restriction base="string">
-      <pattern value="\d+\.\d+\.\d+\.\d+|\{\{.*\}\}"></pattern>
+      <pattern value="\d+\.\d+\.\d+\.\d+|\{\{.+\}\}" />
+      <!-- IPv6 address (also compressed and IPv4-mapped forms) -->
+      <pattern value="[0-9A-Fa-f]{0,4}(:[0-9A-Fa-f]{0,4}){2,7}(:\d+\.\d+\.\d+\.\d+)?" />
+      <!-- host name (RFC 1123 labels) -->
+      <pattern value="[A-Za-z0-9]([A-Za-z0-9\-]{0,61}[A-Za-z0-9])?(\.[A-Za-z0-9]([A-Za-z0-9\-]{0,61}[A-Za-z0-9])?)*" />
     </restriction>
   </simpleType>
 
   <simpleType name="BitOrder">
     <annotation>
-      <documentation> Modbus bit orders are used to apply different conversion transformations to
-        data between Modbus device and IEC61850 devices. </documentation>
+      <documentation>Bit order used to convert the data between the Modbus device and the generic
+        interface.</documentation>
     </annotation>
     <restriction base="string">
-      <enumeration value="BigEndian" />
-      <enumeration value="ChangeDWordOrder" />
-      <enumeration value="ChangeWordOrder" />
-      <enumeration value="ChangeByteOrder" />
-      <enumeration value="ChangeBitOrder" />
+      <enumeration value="BigEndian">
+        <annotation>
+          <documentation>Big-endian order, the data is not converted.</documentation>
+        </annotation>
+      </enumeration>
+      <enumeration value="ChangeDWordOrder">
+        <annotation>
+          <documentation>Swaps the order of the double words (32 bit).</documentation>
+        </annotation>
+      </enumeration>
+      <enumeration value="ChangeWordOrder">
+        <annotation>
+          <documentation>Swaps the order of the words (16-bit registers).</documentation>
+        </annotation>
+      </enumeration>
+      <enumeration value="ChangeByteOrder">
+        <annotation>
+          <documentation>Swaps the order of the bytes within each register.</documentation>
+        </annotation>
+      </enumeration>
+      <enumeration value="ChangeBitOrder">
+        <annotation>
+          <documentation>Changes the order of the bits.</documentation>
+        </annotation>
+      </enumeration>
     </restriction>
   </simpleType>
 
@@ -361,10 +503,26 @@ https://github.com/SmartgridReady/SGrSpecifications  -->
         Registers: 16-bit word, Read-Only; Holding Registers: 16-bit word, Read-Write. </documentation>
     </annotation>
     <restriction base="string">
-      <enumeration value="Coil" />
-      <enumeration value="DiscreteInput" />
-      <enumeration value="InputRegister" />
-      <enumeration value="HoldRegister" />
+      <enumeration value="Coil">
+        <annotation>
+          <documentation>Coil: single bit, read-write.</documentation>
+        </annotation>
+      </enumeration>
+      <enumeration value="DiscreteInput">
+        <annotation>
+          <documentation>Discrete input: single bit, read-only.</documentation>
+        </annotation>
+      </enumeration>
+      <enumeration value="InputRegister">
+        <annotation>
+          <documentation>Input register: 16-bit word, read-only.</documentation>
+        </annotation>
+      </enumeration>
+      <enumeration value="HoldRegister">
+        <annotation>
+          <documentation>Holding register: 16-bit word, read-write.</documentation>
+        </annotation>
+      </enumeration>
     </restriction>
   </simpleType>
 
@@ -454,13 +612,41 @@ https://github.com/SmartgridReady/SGrSpecifications  -->
       <documentation> Modbus RTU serial port configuration</documentation>
     </annotation>
     <sequence>
-      <element name="slaveAddr" type="sgr:unsignedIntParameter" />
-      <element name="portName" type="string" />
-      <element name="baudRateSelected" type="sgr:BaudRateParameter" />
-      <element name="byteLenSelected" type="sgr:ByteLengthParameter" />
-      <element name="paritySelected" type="sgr:ParityParameter" />
-      <element name="stopBitLenSelected" type="sgr:StopBitLengthParameter" />
-      <element name="serialInterfaceCapability" type="sgr:SerialInterfaceCapability" />
+      <element name="slaveAddr" type="sgr:unsignedIntParameter">
+        <annotation>
+          <documentation>Modbus slave address of the device, or a {{placeholder}}.</documentation>
+        </annotation>
+      </element>
+      <element name="portName" type="string">
+        <annotation>
+          <documentation>Operating system name of the serial port to be used, e.g. COM3 or /dev/ttyS0.</documentation>
+        </annotation>
+      </element>
+      <element name="baudRateSelected" type="sgr:BaudRateParameter">
+        <annotation>
+          <documentation>Baud rate used for the serial communication.</documentation>
+        </annotation>
+      </element>
+      <element name="byteLenSelected" type="sgr:ByteLengthParameter">
+        <annotation>
+          <documentation>Number of data bits per byte used for the serial communication.</documentation>
+        </annotation>
+      </element>
+      <element name="paritySelected" type="sgr:ParityParameter">
+        <annotation>
+          <documentation>Parity calculation method used for the serial communication.</documentation>
+        </annotation>
+      </element>
+      <element name="stopBitLenSelected" type="sgr:StopBitLengthParameter">
+        <annotation>
+          <documentation>Number of stop bits used for the serial communication.</documentation>
+        </annotation>
+      </element>
+      <element name="serialInterfaceCapability" type="sgr:SerialInterfaceCapability">
+        <annotation>
+          <documentation>Read-only list of the baud rates, byte lengths, parity methods and stop bit numbers supported by the device.</documentation>
+        </annotation>
+      </element>
     </sequence>
   </complexType>
 
@@ -469,10 +655,18 @@ https://github.com/SmartgridReady/SGrSpecifications  -->
     <annotation>
       <documentation>Modbus specific boolean definition</documentation>
     </annotation>
-    <choice>
-      <element name="trueValue" type="unsignedShort" minOccurs="0" />
-      <element name="falseValue" type="unsignedShort"  minOccurs="0" />
-    </choice>
+    <sequence>
+      <element name="trueValue" type="unsignedShort" minOccurs="0">
+        <annotation>
+          <documentation>Register value that represents true.</documentation>
+        </annotation>
+      </element>
+      <element name="falseValue" type="unsignedShort" minOccurs="0">
+        <annotation>
+          <documentation>Register value that represents false.</documentation>
+        </annotation>
+      </element>
+    </sequence>
   </complexType>
 
   <complexType name="ModbusDataType">
@@ -480,21 +674,81 @@ https://github.com/SmartgridReady/SGrSpecifications  -->
       <documentation>Modbus specific data types</documentation>
     </annotation>
     <choice>
-      <element name="boolean" type="sgr:ModbusBoolean" />
-      <element name="int8" type="sgr:EmptyType" />
-      <element name="int16" type="sgr:EmptyType" />
-      <element name="int32" type="sgr:EmptyType" />
-      <element name="int64" type="sgr:EmptyType" />
-      <element name="int8U" type="sgr:EmptyType" />
-      <element name="int16U" type="sgr:EmptyType" />
-      <element name="int32U" type="sgr:EmptyType" />
-      <element name="int64U" type="sgr:EmptyType" />
-      <element name="float32" type="sgr:EmptyType" />
-      <element name="float64" type="sgr:EmptyType" />
-      <element name="dateTime" type="sgr:EmptyType" />
-      <element name="string" type="sgr:EmptyType" />
-      <element name="enum" type="sgr:Enum" />
-      <element name="bitmap" type="sgr:BitmapProduct" />
+      <element name="boolean" type="sgr:ModbusBoolean">
+        <annotation>
+          <documentation>Boolean value, optionally with the register values that represent true and false.</documentation>
+        </annotation>
+      </element>
+      <element name="int8" type="sgr:EmptyType">
+        <annotation>
+          <documentation>8-bit signed integer.</documentation>
+        </annotation>
+      </element>
+      <element name="int16" type="sgr:EmptyType">
+        <annotation>
+          <documentation>16-bit signed integer.</documentation>
+        </annotation>
+      </element>
+      <element name="int32" type="sgr:EmptyType">
+        <annotation>
+          <documentation>32-bit signed integer.</documentation>
+        </annotation>
+      </element>
+      <element name="int64" type="sgr:EmptyType">
+        <annotation>
+          <documentation>64-bit signed integer.</documentation>
+        </annotation>
+      </element>
+      <element name="int8U" type="sgr:EmptyType">
+        <annotation>
+          <documentation>8-bit unsigned integer.</documentation>
+        </annotation>
+      </element>
+      <element name="int16U" type="sgr:EmptyType">
+        <annotation>
+          <documentation>16-bit unsigned integer.</documentation>
+        </annotation>
+      </element>
+      <element name="int32U" type="sgr:EmptyType">
+        <annotation>
+          <documentation>32-bit unsigned integer.</documentation>
+        </annotation>
+      </element>
+      <element name="int64U" type="sgr:EmptyType">
+        <annotation>
+          <documentation>64-bit unsigned integer.</documentation>
+        </annotation>
+      </element>
+      <element name="float32" type="sgr:EmptyType">
+        <annotation>
+          <documentation>32-bit floating point number (float).</documentation>
+        </annotation>
+      </element>
+      <element name="float64" type="sgr:EmptyType">
+        <annotation>
+          <documentation>64-bit floating point number (double).</documentation>
+        </annotation>
+      </element>
+      <element name="dateTime" type="sgr:EmptyType">
+        <annotation>
+          <documentation>Date and time in a device-specific format.</documentation>
+        </annotation>
+      </element>
+      <element name="string" type="sgr:EmptyType">
+        <annotation>
+          <documentation>ASCII string.</documentation>
+        </annotation>
+      </element>
+      <element name="enum" type="sgr:Enum">
+        <annotation>
+          <documentation>Enumerated values; the mapping between generic and device values is defined in the data point configuration.</documentation>
+        </annotation>
+      </element>
+      <element name="bitmap" type="sgr:BitmapProduct">
+        <annotation>
+          <documentation>Bitmap values; the mapping between generic and device values is defined in the data point configuration.</documentation>
+        </annotation>
+      </element>
     </choice>
   </complexType>
 </schema>

@@ -1,9 +1,8 @@
 <?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<!-- Copyright (c) 2023, SmartGridready, Switzerland. All rights reserved. Source
-https://github.com/SmartgridReady/SGrSpecifications  -->
+<!-- Copyright (c) 2023 - 2026, SmartGridready, Switzerland. All rights reserved. Source https://github.com/SmartGridready/SGrSpecifications -->
 <schema xmlns="http://www.w3.org/2001/XMLSchema" xmlns:sgr="http://www.smartgridready.com/ns/V0/"
-        elementFormDefault="qualified"
-        targetNamespace="http://www.smartgridready.com/ns/V0/" version="0.2.2">
+        attributeFormDefault="unqualified" elementFormDefault="qualified"
+        targetNamespace="http://www.smartgridready.com/ns/V0/" version="0.2.3">
 
   <include schemaLocation="../Generic/BaseTypes.xsd" />
 
@@ -12,17 +11,44 @@ https://github.com/SmartgridReady/SGrSpecifications  -->
       <documentation>Messaging interface properties</documentation>
     </annotation>
     <sequence>
-      <element name="platform" type="sgr:MessagingPlatformType" />
-      <element name="messageBrokerList" type="sgr:MessageBrokerList" />
-      <element name="clientId" minOccurs="0" type="string" />
-      <element name="messageBrokerAuthentication" minOccurs="0" type="sgr:MessageBrokerAuthentication"/>
+      <element name="platform" type="sgr:MessagingPlatformType">
+        <annotation>
+          <documentation>Messaging platform used, one of MQTT5 or Kafka.</documentation>
+        </annotation>
+      </element>
+      <element name="messageBrokerList" type="sgr:MessageBrokerList">
+        <annotation>
+          <documentation>Message brokers to connect to.</documentation>
+        </annotation>
+      </element>
+      <element name="clientId" minOccurs="0" type="string">
+        <annotation>
+          <documentation>Client identifier used to connect to the message broker.</documentation>
+        </annotation>
+      </element>
+      <element name="messageBrokerAuthentication" minOccurs="0" type="sgr:MessageBrokerAuthentication">
+        <annotation>
+          <documentation>Authentication parameters for the message broker; if omitted, no authentication is used.</documentation>
+        </annotation>
+      </element>
     </sequence>
   </complexType>
 
   <complexType name="MessageBrokerAuthentication">
+    <annotation>
+      <documentation>Authentication parameters for the message broker, either basic or client certificate authentication.</documentation>
+    </annotation>
     <choice>
-      <element name="basicAuthentication" type="sgr:MessageBrokerAuthenticationBasic" />
-      <element name="clientCertificateAuthentication" type="sgr:MessageBrokerAuthenticationClientCertificate" />
+      <element name="basicAuthentication" type="sgr:MessageBrokerAuthenticationBasic">
+        <annotation>
+          <documentation>Authentication with username and password.</documentation>
+        </annotation>
+      </element>
+      <element name="clientCertificateAuthentication" type="sgr:MessageBrokerAuthenticationClientCertificate">
+        <annotation>
+          <documentation>Authentication with an SSL/TLS client certificate.</documentation>
+        </annotation>
+      </element>
     </choice>
   </complexType>
 
@@ -31,39 +57,103 @@ https://github.com/SmartgridReady/SGrSpecifications  -->
       <documentation>Type of the messaging platform</documentation>
     </annotation>
     <restriction base="string">
-      <enumeration value="MQTT5" />
-      <enumeration value="Kafka" />
+      <enumeration value="MQTT5">
+        <annotation>
+          <documentation>MQTT version 5.</documentation>
+        </annotation>
+      </enumeration>
+      <enumeration value="Kafka">
+        <annotation>
+          <documentation>Apache Kafka (not supported by the current SGr libraries).</documentation>
+        </annotation>
+      </enumeration>
     </restriction>
   </simpleType>
 
   <complexType name="MessageBrokerList">
+    <annotation>
+      <documentation>List of message brokers to connect to.</documentation>
+    </annotation>
     <sequence>
-      <element name="messageBrokerListElement" maxOccurs="unbounded" type="sgr:MessageBrokerListElement" />
+      <element name="messageBrokerListElement" maxOccurs="unbounded" type="sgr:MessageBrokerListElement">
+        <annotation>
+          <documentation>Connection parameters of one message broker.</documentation>
+        </annotation>
+      </element>
     </sequence>
   </complexType>
 
   <complexType name="MessageBrokerListElement">
+    <annotation>
+      <documentation>Connection parameters of one message broker.</documentation>
+    </annotation>
     <sequence>
-      <element name="host" type="string" />
-      <element name="port" type="string" />
-      <element name="tls" minOccurs="0" type="sgr:booleanParameter" />
-      <element name="tlsVerifyCertificate" minOccurs="0" type="sgr:booleanParameter" />
+      <element name="host" type="string">
+        <annotation>
+          <documentation>Host name or IP address of the message broker.</documentation>
+        </annotation>
+      </element>
+      <element name="port" type="sgr:unsignedIntParameter">
+        <annotation>
+          <documentation>Listening port of the message broker.</documentation>
+        </annotation>
+      </element>
+      <element name="tls" minOccurs="0" type="sgr:booleanParameter">
+        <annotation>
+          <documentation>If true, SSL/TLS is used to secure the connection; default is false.</documentation>
+        </annotation>
+      </element>
+      <element name="tlsVerifyCertificate" minOccurs="0" type="sgr:booleanParameter">
+        <annotation>
+          <documentation>If true, the client verifies the server certificate; if false, the server certificate is ignored.</documentation>
+        </annotation>
+      </element>
     </sequence>
   </complexType>
 
   <complexType name="MessageBrokerAuthenticationBasic">
+    <annotation>
+      <documentation>Authentication with username and password.</documentation>
+    </annotation>
     <sequence>
-      <element name="username" type="string" />
-      <element name="password" type="string" />
+      <element name="username" type="string">
+        <annotation>
+          <documentation>User name for the message broker.</documentation>
+        </annotation>
+      </element>
+      <element name="password" type="string">
+        <annotation>
+          <documentation>Password for the message broker.</documentation>
+        </annotation>
+      </element>
     </sequence>
   </complexType>
   
   <complexType name="MessageBrokerAuthenticationClientCertificate">
+    <annotation>
+      <documentation>Authentication with an SSL/TLS client certificate, using a keystore and a truststore.</documentation>
+    </annotation>
     <sequence>
-      <element name="keystorePath" type="string" />
-      <element name="keystorePassword" type="string" />
-      <element name="truststorePath" type="string" />
-      <element name="truststorePassword" type="string" />
+      <element name="keystorePath" type="string">
+        <annotation>
+          <documentation>Path to the keystore file that holds the client private key and certificate.</documentation>
+        </annotation>
+      </element>
+      <element name="keystorePassword" type="string">
+        <annotation>
+          <documentation>Password to access the keystore.</documentation>
+        </annotation>
+      </element>
+      <element name="truststorePath" type="string">
+        <annotation>
+          <documentation>Path to the truststore that holds the trusted root and intermediate certificates to verify the server certificate.</documentation>
+        </annotation>
+      </element>
+      <element name="truststorePassword" type="string">
+        <annotation>
+          <documentation>Password to access the truststore.</documentation>
+        </annotation>
+      </element>
     </sequence>
   </complexType>
 
@@ -72,54 +162,123 @@ https://github.com/SmartgridReady/SGrSpecifications  -->
       <documentation>Maps from generic interface to device specific values.</documentation>
     </annotation>
     <sequence>
-      <element name="mapping" type="sgr:ValueMapping" maxOccurs="unbounded" />
+      <element name="mapping" type="sgr:ValueMapping" maxOccurs="unbounded">
+        <annotation>
+          <documentation>Mapping between a generic value and a device-specific value.</documentation>
+        </annotation>
+      </element>
     </sequence>
   </complexType>
 
   <complexType name="OutMessage">
+    <annotation>
+      <documentation>Message sent to the device to read or write a data point value.</documentation>
+    </annotation>
     <sequence>
-      <element name="topic" type="string" />
-      <element name="template" type="string" />
-      <element name="templateQuery" type="sgr:ResponseQuery" minOccurs="0" />
-      <element name="valueMapping" type="sgr:MessagingValueMapping" minOccurs="0" />
+      <element name="topic" type="string">
+        <annotation>
+          <documentation>Topic the message is sent to.</documentation>
+        </annotation>
+      </element>
+      <element name="template" type="string">
+        <annotation>
+          <documentation>Template of the message to be sent; for a write command it must contain the placeholder [[value]], which is replaced with the written value.</documentation>
+        </annotation>
+      </element>
+      <element name="templateQuery" type="sgr:ResponseQuery" minOccurs="0">
+        <annotation>
+          <documentation>Query that maps the value from the generic interface to the device-specific message content.</documentation>
+        </annotation>
+      </element>
+      <element name="valueMapping" type="sgr:MessagingValueMapping" minOccurs="0">
+        <annotation>
+          <documentation>Mapping from generic values to device-specific values.</documentation>
+        </annotation>
+      </element>
     </sequence>
   </complexType>
 
   <complexType name="InMessage">
+    <annotation>
+      <documentation>Message subscription that receives a data point value.</documentation>
+    </annotation>
     <sequence>
-      <element name="topic" type="string" />
-      <element name="filter" minOccurs="0" type="sgr:MessageFilter" />
-      <element name="responseQuery" minOccurs="0" type="sgr:ResponseQuery" />
-      <element name="valueMapping" type="sgr:MessagingValueMapping" minOccurs="0" />
+      <element name="topic" type="string">
+        <annotation>
+          <documentation>Topic subscribed to for receiving messages.</documentation>
+        </annotation>
+      </element>
+      <element name="filter" minOccurs="0" type="sgr:MessageFilter">
+        <annotation>
+          <documentation>Filter for incoming messages; only messages that pass the filter are accepted.</documentation>
+        </annotation>
+      </element>
+      <element name="responseQuery" minOccurs="0" type="sgr:ResponseQuery">
+        <annotation>
+          <documentation>Query that extracts the data point value from the incoming message.</documentation>
+        </annotation>
+      </element>
+      <element name="valueMapping" type="sgr:MessagingValueMapping" minOccurs="0">
+        <annotation>
+          <documentation>Mapping from device-specific values to generic values.</documentation>
+        </annotation>
+      </element>
     </sequence>
   </complexType>
 
   <complexType name="MessagingDataPointConfiguration">
+    <annotation>
+      <documentation>Messages to read, write or receive a data point value.</documentation>
+    </annotation>
     <sequence>
-      <element name="messagingDataType"  type="sgr:MessagingDataType" />
-      <element name="readCmdMessage"    minOccurs="0" type="sgr:OutMessage" />
-      <element name="writeCmdMessage"   minOccurs="0" type="sgr:OutMessage" />
-      <element name="inMessage" minOccurs="0" type="sgr:InMessage" />
+      <element name="messagingDataType"  type="sgr:MessagingDataType">
+        <annotation>
+          <documentation>Data type of the message payload.</documentation>
+        </annotation>
+      </element>
+      <element name="readCmdMessage"    minOccurs="0" type="sgr:OutMessage">
+        <annotation>
+          <documentation>Message that triggers the device to send the data point value, which is then received by inMessage.</documentation>
+        </annotation>
+      </element>
+      <element name="writeCmdMessage"   minOccurs="0" type="sgr:OutMessage">
+        <annotation>
+          <documentation>Message that writes a value to the device.</documentation>
+        </annotation>
+      </element>
+      <element name="inMessage" minOccurs="0" type="sgr:InMessage">
+        <annotation>
+          <documentation>Message subscription that receives the data point value.</documentation>
+        </annotation>
+      </element>
     </sequence>
   </complexType>
 
   <complexType name="MessagingDataType">
     <annotation>
-      <documentation>
-        Messaging API specific data types.
-        <ul>
-          <li>number: message payload is a plain number</li>
-          <li>string: message payload us a plain string</li>
-          <li>JSON_array: message payload is a JSON array</li>
-          <li>JSON_object: message payload is a JSON object</li>
-        </ul>
-      </documentation>
+      <documentation>Data type of the message payload: a plain number, a plain string, a JSON array or a JSON object.</documentation>
     </annotation>
     <choice>
-      <element name="number" type="sgr:EmptyType" />
-      <element name="string" type="sgr:EmptyType" />
-      <element name="JSON_array" type="sgr:EmptyType"  />
-      <element name="JSON_object" type="sgr:EmptyType"   />
+      <element name="number" type="sgr:EmptyType">
+        <annotation>
+          <documentation>Message payload is a plain number.</documentation>
+        </annotation>
+      </element>
+      <element name="string" type="sgr:EmptyType">
+        <annotation>
+          <documentation>Message payload is a plain string.</documentation>
+        </annotation>
+      </element>
+      <element name="JSON_array" type="sgr:EmptyType">
+        <annotation>
+          <documentation>Message payload is a JSON array.</documentation>
+        </annotation>
+      </element>
+      <element name="JSON_object" type="sgr:EmptyType">
+        <annotation>
+          <documentation>Message payload is a JSON object.</documentation>
+        </annotation>
+      </element>
     </choice>
   </complexType>
 

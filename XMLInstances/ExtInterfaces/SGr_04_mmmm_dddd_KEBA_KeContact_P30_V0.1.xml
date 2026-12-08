@@ -751,7 +751,7 @@
                   <p>
                     For the data points <em>EMSCurrentLimit</em> and <em>SafeCurrent</em>, 
                     the <em>SmoothTransition</em> sub data points can be utilized to specify the transition process from an old to a new setpoint following the reception of a new limit value by the charging station.
-                    (See <a href="https://github.com/SmartGridready/SGrSpecifications/blob/Consolidation_of_EVSE_Specification/doc/FP_EVSE/EVSE.md#smoothtransition-sub-data-points">Smooth Transition Sub Data Points</a>.)
+                    (See <a href="https://smartgridready.github.io/docs/content/functional-profile-categories/evse.html#smoothtransition-sub-data-points">Smooth Transition Sub Data Points</a>.)
                   </p>
                 ]]>
               </textElement>
@@ -771,7 +771,7 @@
                   <p>
                     Für die Datenpunkte <em>EMSCurrentLimit</em> und <em>SafeCurrent</em> können <em>SmoothTransition</em> Unterdatenpunkte angegeben werden, die den Prozess des
                     Übergangs von einem alten auf einen neuen Sollwert nach dem Empfang eines neuen Grenzwerts durch die Ladestation näher spezifizieren.
-                    (Siehe <a href="https://github.com/SmartGridready/SGrSpecifications/blob/Consolidation_of_EVSE_Specification/doc/FP_EVSE/EVSE.md#smoothtransition-sub-data-points">Smooth Transition Sub Data Points</a>.)
+                    (Siehe <a href="https://smartgridready.github.io/docs/content/functional-profile-categories/evse.html#smoothtransition-sub-data-points">Smooth Transition Sub Data Points</a>.)
                   </p>
                 ]]>
               </textElement>
@@ -955,7 +955,7 @@
                   <textElement>
                     <![CDATA[
                       The <em>MaxReceiveTimeSec</em> data point signifies the timeout for the
-                      <a href="https://github.com/SmartGridready/SGrSpecifications/blob/Consolidation_of_EVSE_Specification/doc/FP_EVSE/EVSE.md#smoothtransition-sub-data-points">stability fallback</a>.
+                      <a href="https://smartgridready.github.io/docs/content/functional-profile-categories/evse.html#smoothtransition-sub-data-points">stability fallback</a>.
                       If the EVSE does not receive communication within the specified <em>MaxReceiveTimeSec</em>, it will automatically limit the current to the <em>SafeCurrent</em> value.
                       <p>If the device requires different data points for writing and reading, the data direction of this data point
                       can be changed to W and the data point <em>MaxReceiveTimeSecFeedback</em> can be used to define a data point for reading the timeout.</p>
@@ -967,7 +967,7 @@
                   <textElement>
                     <![CDATA[
                       Der Datenpunkt <em>MaxReceiveTimeSec</em> definiert den Timeout für den
-                      <a href="https://github.com/SmartGridready/SGrSpecifications/blob/Consolidation_of_EVSE_Specification/doc/FP_EVSE/EVSE.md#smoothtransition-sub-data-points">Stabilitäts-Fallback</a>.
+                      <a href="https://smartgridready.github.io/docs/content/functional-profile-categories/evse.html#smoothtransition-sub-data-points">Stabilitäts-Fallback</a>.
                       Falls das EVSE innerhalb der <em>MaxReceiveTimeSec</em> nicht kommunizieren kann, wird der Strom automatisch auf <em>SafeCurrent</em> begrenzt.
                       <p>Falls der Controller unterschiedliche Datenpunkte zum Schreiben und zum Lesen benutzt, kann die Richtung dieses Datenpunktes auf W geändert werden,
                       und <em>MaxReceiveTimeSecFeedback</em> kann zum Auslesen des Timeouts benutzt werden.</p>
@@ -997,7 +997,7 @@
                   <textElement>
                     <![CDATA[
                       Reads the timeout for the
-                      <a href="https://github.com/SmartGridready/SGrSpecifications/blob/Consolidation_of_EVSE_Specification/doc/FP_EVSE/EVSE.md#smoothtransition-sub-data-points">stability fallback</a>.
+                      <a href="https://smartgridready.github.io/docs/content/functional-profile-categories/evse.html#smoothtransition-sub-data-points">stability fallback</a>.
                     ]]>
                   </textElement>
                   <language>en</language>
@@ -1006,7 +1006,7 @@
                   <textElement>
                     <![CDATA[
                       Liest den Timeout für den
-                      <a href="https://github.com/SmartGridready/SGrSpecifications/blob/Consolidation_of_EVSE_Specification/doc/FP_EVSE/EVSE.md#smoothtransition-sub-data-points">Stabilitäts-Fallback</a>.
+                      <a href="https://smartgridready.github.io/docs/content/functional-profile-categories/evse.html#smoothtransition-sub-data-points">Stabilitäts-Fallback</a>.
                     ]]>
                   </textElement>
                   <language>de</language>
