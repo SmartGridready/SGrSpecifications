@@ -1,0 +1,928 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?xml-stylesheet type="text/xsl" href="/xsl/SGr.xsl"?>
+<FunctionalProfileFrame xmlns="http://www.smartgridready.com/ns/V0/"
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:schemaLocation="http://www.smartgridready.com/ns/V0/ ../../SchemaDatabase/SGr/SGrIncluder.xsd">
+  <releaseNotes>
+    <state>Draft</state>
+    <changeLog>
+      <version>0.1.0</version>
+      <date>2026-10-14</date>
+      <author>SGr/kar</author>
+      <comment>Initial draft</comment>
+    </changeLog>
+    <changeLog>
+      <version>0.2.0</version>
+      <date>2026-12-02</date>
+      <author>SGr/kar</author>
+      <comment>Review feedback incorporated</comment>
+    </changeLog>
+  </releaseNotes>
+  <functionalProfile>
+    <functionalProfileIdentification>
+      <specificationOwnerIdentification>0</specificationOwnerIdentification>
+      <functionalProfileCategory>SGCP</functionalProfileCategory>
+      <functionalProfileType>FlexibilityPortfolioManagement</functionalProfileType>
+      <levelOfOperation>6m</levelOfOperation>
+      <versionNumber>
+        <primaryVersionNumber>0</primaryVersionNumber>
+        <secondaryVersionNumber>2</secondaryVersionNumber>
+        <subReleaseVersionNumber>0</subReleaseVersionNumber>
+      </versionNumber>
+    </functionalProfileIdentification>
+    <legibleDescription>
+      <textElement>
+        <![CDATA[
+<p><b>Controlling functional profile for the dynamic restriction of the aggregated power of a flexibility portfolio</b></p>
+<p>This functional profile is used by a flexibility manager, for example a DSO, to control a flexibility portfolio manager (portfolio manager for short). A portfolio manager, commonly called orchestrator or aggregator platform, bundles many prosumer sites behind one aggregated interface. It distributes a restriction across its sites, enforces it for the portfolio as a whole and aggregates the data of the sites. For a single grid connection point the functional profile LoadCurtailment applies, for a single energy management system FlexMgmt. The level of operation is 6m because restrictions can be issued relative to the forecast of the portfolio manager.</p>
+<p>The data points form four groups: metadata, current data, restriction command and forecast. The forecast group is recommended, the other groups contain the mandatory data points. A product declaration may implement each group as one block, for example as one JSON object per REST endpoint.</p>
+<p>Active power at the portfolio boundary is positive for consumption and negative for feed-in. This applies to measured values, limits, schedules and ForecastBaseline. Installed capacities, the PV production and all flexibilities are magnitudes. Positive flexibility is the amount by which the portfolio can increase its power (consume more or feed in less), negative flexibility the amount by which it can decrease its power, both relative to ActivePowerMeasuredPortfolio. AvailableCapacityPositive and AvailableCapacityNegative give the remaining energy in these directions. ForecastFlexibilityPositiveEnergy and ForecastFlexibilityNegativeEnergy give the energy that each slot could absorb or release if the flexibility were activated.</p>
+<p>A restriction is a band from ActivePowerMin to ActivePowerMax. A band from 0 to 0 blocks consumption and feed-in. RestrictionMode selects IMMEDIATE (band for RestrictionDuration), SCHEDULE_ABSOLUTE (schedule of absolute limits) or SCHEDULE_DELTA (schedule of offsets from ForecastBaseline). Every product supports IMMEDIATE and SCHEDULE_ABSOLUTE. Support of SCHEDULE_DELTA is not required and presupposes ForecastBaseline. IMMEDIATE overrides an active schedule for RestrictionDuration. A new schedule replaces the previous one, after its last slot no restriction applies. If commands of the same kind overlap, the latest applies. RestrictionActive set to false clears all commands. RestrictionInEffect and RestrictionSource acknowledge the active command. A limit applies only if RestrictionInEffect and, for schedules, ScheduleRestrictionActive of the slot are true.</p>
+<p>Slot i of a schedule or forecast covers the interval from start + i × resolution (inclusive) to start + (i+1) × resolution (exclusive). ScheduleRestrictionActive, ScheduleActivePowerMin and ScheduleActivePowerMax have the same length, a slot with ScheduleRestrictionActive set to false has no restriction. Forecast arrays have the length ForecastHorizon divided by ForecastResolution. Past slots of a schedule are ignored. With SCHEDULE_DELTA, the limit of a slot is ForecastBaseline plus the schedule value, the baseline and ForecastBaselineQuantile being frozen when the command is received. A new baseline only applies with a new schedule. Schedule and forecast then use the same resolution and aligned slots, otherwise the command may be rejected. A product providing a forecast time series also provides ForecastTimestamp, ForecastStartTimestamp, ForecastHorizon and ForecastResolution.</p>
+<p>WriteAccess is the authorisation of the customer at runtime, not a capability of the product. ConnectionStatus and DataTimestamp show availability and age of the data.</p>
+        ]]>
+      </textElement>
+      <language>en</language>
+    </legibleDescription>
+    <legibleDescription>
+      <textElement>
+        <![CDATA[
+<p><b>Steuerndes Funktionsprofil für die dynamische Begrenzung der aggregierten Leistung eines Flexibilitätsportfolios</b></p>
+<p>Dieses Funktionsprofil wird von einem Flexibilitätsmanager, zum Beispiel einem VNB, verwendet, um einen Flexibilitätsportfolio-Manager (kurz Portfolio-Manager) anzusteuern. Ein Portfolio-Manager, üblicherweise Orchestrator- oder Aggregator-Plattform genannt, bündelt viele Prosumer-Standorte hinter einer aggregierten Schnittstelle. Er verteilt eine Begrenzung auf seine Standorte, setzt sie für das Portfolio als Ganzes durch und fasst die Daten der Standorte zusammen. Für einen einzelnen Netzanschlusspunkt gilt das Funktionsprofil LoadCurtailment, für ein einzelnes Energiemanagementsystem FlexMgmt. Der Level of Operation ist 6m, weil Begrenzungen relativ zur Prognose des Portfolio-Managers vorgegeben werden können.</p>
+<p>Die Datenpunkte bilden vier Gruppen: Metadaten, aktuelle Daten, Begrenzungsbefehl und Prognose. Die Prognose-Gruppe ist empfohlen, die übrigen Gruppen enthalten die Pflicht-Datenpunkte. Eine Produktdeklaration darf jede Gruppe als einen Block umsetzen, zum Beispiel als ein JSON-Objekt pro REST-Endpoint.</p>
+<p>Wirkleistung an der Portfoliogrenze ist positiv bei Bezug und negativ bei Einspeisung. Das gilt für Messwerte, Grenzwerte, Fahrpläne und ForecastBaseline. Installierte Leistungen, die PV-Produktion und alle Flexibilitäten sind Beträge. Positive Flexibilität ist der Betrag, um den das Portfolio seine Leistung erhöhen kann (mehr beziehen oder weniger einspeisen), negative Flexibilität der Betrag, um den es sie senken kann, beide bezogen auf ActivePowerMeasuredPortfolio. AvailableCapacityPositive und AvailableCapacityNegative geben die verbleibende Energie in diesen Richtungen an. ForecastFlexibilityPositiveEnergy und ForecastFlexibilityNegativeEnergy geben die Energie an, die jeder Slot bei Abruf der Flexibilität aufnehmen oder abgeben könnte.</p>
+<p>Eine Begrenzung ist ein Band von ActivePowerMin bis ActivePowerMax. Ein Band von 0 bis 0 blockiert Bezug und Einspeisung. RestrictionMode wählt IMMEDIATE (Band für RestrictionDuration), SCHEDULE_ABSOLUTE (Fahrplan mit absoluten Grenzwerten) oder SCHEDULE_DELTA (Fahrplan mit Abweichungen von ForecastBaseline). Jedes Produkt unterstützt IMMEDIATE und SCHEDULE_ABSOLUTE. SCHEDULE_DELTA ist nicht verlangt und setzt ForecastBaseline voraus. IMMEDIATE überschreibt einen aktiven Fahrplan für RestrictionDuration. Ein neuer Fahrplan ersetzt den bisherigen, nach seinem letzten Slot gilt keine Begrenzung. Überlappen sich gleichartige Befehle, gilt der zuletzt empfangene. RestrictionActive auf false löscht alle Befehle. RestrictionInEffect und RestrictionSource quittieren den aktiven Befehl. Eine Grenze wirkt nur, wenn RestrictionInEffect und bei Fahrplänen ScheduleRestrictionActive des Slots true sind.</p>
+<p>Slot i eines Fahrplans oder einer Prognose deckt das Intervall von Start + i × Auflösung (inklusive) bis Start + (i+1) × Auflösung (exklusive) ab. ScheduleRestrictionActive, ScheduleActivePowerMin und ScheduleActivePowerMax sind gleich lang, ein Slot mit ScheduleRestrictionActive auf false hat keine Begrenzung. Prognose-Arrays haben die Länge ForecastHorizon geteilt durch ForecastResolution. Vergangene Slots eines Fahrplans werden ignoriert. Bei SCHEDULE_DELTA ist der Grenzwert eines Slots ForecastBaseline plus der Fahrplanwert, wobei die Basislinie und ForecastBaselineQuantile beim Empfang des Befehls eingefroren werden. Eine neue Basislinie gilt erst mit einem neuen Fahrplan. Fahrplan und Prognose haben dann dieselbe Auflösung und deckungsgleiche Slots, sonst darf der Befehl abgelehnt werden. Ein Produkt mit Prognose-Zeitreihen stellt auch ForecastTimestamp, ForecastStartTimestamp, ForecastHorizon und ForecastResolution bereit.</p>
+<p>WriteAccess ist die Freigabe des Kunden zur Laufzeit, nicht eine Fähigkeit des Produkts. ConnectionStatus und DataTimestamp zeigen Verfügbarkeit und Alter der Daten.</p>
+        ]]>
+      </textElement>
+      <language>de</language>
+    </legibleDescription>
+  </functionalProfile>
+  <dataPointList>
+    <!-- Metadata -->
+    <dataPointListElement>
+      <dataPoint>
+        <dataPointName>PortfolioId</dataPointName>
+        <dataDirection>R</dataDirection>
+        <presenceLevel>M</presenceLevel>
+        <dataType>
+          <string />
+        </dataType>
+        <unit>NONE</unit>
+        <legibleDescription>
+          <textElement>Unique identifier of the portfolio manager instance</textElement>
+          <language>en</language>
+        </legibleDescription>
+        <legibleDescription>
+          <textElement>Eindeutige Kennung der Portfolio-Manager-Instanz</textElement>
+          <language>de</language>
+        </legibleDescription>
+      </dataPoint>
+    </dataPointListElement>
+    <dataPointListElement>
+      <dataPoint>
+        <dataPointName>ManagedSites</dataPointName>
+        <dataDirection>R</dataDirection>
+        <presenceLevel>R</presenceLevel>
+        <dataType>
+          <string />
+        </dataType>
+        <unit>NONE</unit>
+        <arrayLength>-1</arrayLength>
+        <legibleDescription>
+          <textElement>List of identifiers of the sites managed by the portfolio manager</textElement>
+          <language>en</language>
+        </legibleDescription>
+        <legibleDescription>
+          <textElement>Liste der Kennungen der vom Portfolio-Manager verwalteten Standorte</textElement>
+          <language>de</language>
+        </legibleDescription>
+      </dataPoint>
+    </dataPointListElement>
+    <dataPointListElement>
+      <dataPoint>
+        <dataPointName>AvailableFlexibilities</dataPointName>
+        <dataDirection>R</dataDirection>
+        <presenceLevel>M</presenceLevel>
+        <dataType>
+          <string />
+        </dataType>
+        <unit>NONE</unit>
+        <arrayLength>-1</arrayLength>
+        <legibleDescription>
+          <textElement>List of flexibility types available in the portfolio (PV = photovoltaics, HP = heat pumps, EV = EV chargers, BESS = battery storage)</textElement>
+          <language>en</language>
+        </legibleDescription>
+        <legibleDescription>
+          <textElement>Liste der im Portfolio verfügbaren Flexibilitätsarten (PV = Photovoltaik, HP = Wärmepumpen, EV = Ladestationen, BESS = Batteriespeicher)</textElement>
+          <language>de</language>
+        </legibleDescription>
+      </dataPoint>
+    </dataPointListElement>
+    <dataPointListElement>
+      <dataPoint>
+        <dataPointName>BatteryCapacity</dataPointName>
+        <dataDirection>R</dataDirection>
+        <presenceLevel>R</presenceLevel>
+        <dataType>
+          <float64 />
+        </dataType>
+        <unit>KILOWATT_HOURS</unit>
+        <legibleDescription>
+          <textElement>Sum of the usable energy capacity of all batteries in the portfolio</textElement>
+          <language>en</language>
+        </legibleDescription>
+        <legibleDescription>
+          <textElement>Summe der nutzbaren Energiekapazität aller Batterien im Portfolio</textElement>
+          <language>de</language>
+        </legibleDescription>
+      </dataPoint>
+    </dataPointListElement>
+    <dataPointListElement>
+      <dataPoint>
+        <dataPointName>BatteryChargePowerMax</dataPointName>
+        <dataDirection>R</dataDirection>
+        <presenceLevel>R</presenceLevel>
+        <dataType>
+          <float64 />
+        </dataType>
+        <unit>KILOWATTS</unit>
+        <legibleDescription>
+          <textElement>Sum of the maximum charging power of all batteries in the portfolio</textElement>
+          <language>en</language>
+        </legibleDescription>
+        <legibleDescription>
+          <textElement>Summe der maximalen Ladeleistung aller Batterien im Portfolio</textElement>
+          <language>de</language>
+        </legibleDescription>
+      </dataPoint>
+    </dataPointListElement>
+    <dataPointListElement>
+      <dataPoint>
+        <dataPointName>BatteryDischargePowerMax</dataPointName>
+        <dataDirection>R</dataDirection>
+        <presenceLevel>R</presenceLevel>
+        <dataType>
+          <float64 />
+        </dataType>
+        <unit>KILOWATTS</unit>
+        <legibleDescription>
+          <textElement>Sum of the maximum discharging power of all batteries in the portfolio</textElement>
+          <language>en</language>
+        </legibleDescription>
+        <legibleDescription>
+          <textElement>Summe der maximalen Entladeleistung aller Batterien im Portfolio</textElement>
+          <language>de</language>
+        </legibleDescription>
+      </dataPoint>
+    </dataPointListElement>
+    <dataPointListElement>
+      <dataPoint>
+        <dataPointName>PVPowerMax</dataPointName>
+        <dataDirection>R</dataDirection>
+        <presenceLevel>R</presenceLevel>
+        <dataType>
+          <float64 />
+        </dataType>
+        <unit>KILOWATTS</unit>
+        <legibleDescription>
+          <textElement>Sum of the DC peak power of all PV systems in the portfolio</textElement>
+          <language>en</language>
+        </legibleDescription>
+        <legibleDescription>
+          <textElement>Summe der DC-Spitzenleistung aller PV-Anlagen im Portfolio</textElement>
+          <language>de</language>
+        </legibleDescription>
+      </dataPoint>
+    </dataPointListElement>
+    <dataPointListElement>
+      <dataPoint>
+        <dataPointName>HeatPumpPowerMax</dataPointName>
+        <dataDirection>R</dataDirection>
+        <presenceLevel>R</presenceLevel>
+        <dataType>
+          <float64 />
+        </dataType>
+        <unit>KILOWATTS</unit>
+        <legibleDescription>
+          <textElement>Sum of the maximum electrical power of all heat pumps in the portfolio</textElement>
+          <language>en</language>
+        </legibleDescription>
+        <legibleDescription>
+          <textElement>Summe der maximalen elektrischen Leistung aller Wärmepumpen im Portfolio</textElement>
+          <language>de</language>
+        </legibleDescription>
+      </dataPoint>
+    </dataPointListElement>
+    <dataPointListElement>
+      <dataPoint>
+        <dataPointName>EVChargerPowerMax</dataPointName>
+        <dataDirection>R</dataDirection>
+        <presenceLevel>R</presenceLevel>
+        <dataType>
+          <float64 />
+        </dataType>
+        <unit>KILOWATTS</unit>
+        <legibleDescription>
+          <textElement>Sum of the maximum charging power of all EV chargers in the portfolio</textElement>
+          <language>en</language>
+        </legibleDescription>
+        <legibleDescription>
+          <textElement>Summe der maximalen Ladeleistung aller Ladestationen im Portfolio</textElement>
+          <language>de</language>
+        </legibleDescription>
+      </dataPoint>
+    </dataPointListElement>
+    <dataPointListElement>
+      <dataPoint>
+        <dataPointName>WriteAccess</dataPointName>
+        <dataDirection>R</dataDirection>
+        <presenceLevel>M</presenceLevel>
+        <dataType>
+          <boolean />
+        </dataType>
+        <unit>NONE</unit>
+        <legibleDescription>
+          <textElement>Indicates whether the customer has authorised the flexibility manager to send restriction commands (true = authorised, false = read only)</textElement>
+          <language>en</language>
+        </legibleDescription>
+        <legibleDescription>
+          <textElement>Gibt an, ob der Kunde den Flexibilitätsmanager berechtigt hat, Begrenzungsbefehle zu senden (true = berechtigt, false = nur lesend)</textElement>
+          <language>de</language>
+        </legibleDescription>
+      </dataPoint>
+    </dataPointListElement>
+    <!-- Current data -->
+    <dataPointListElement>
+      <dataPoint>
+        <dataPointName>ConnectionStatus</dataPointName>
+        <dataDirection>R</dataDirection>
+        <presenceLevel>M</presenceLevel>
+        <dataType>
+          <enum>
+            <enumEntry>
+              <literal>ONLINE</literal>
+            </enumEntry>
+            <enumEntry>
+              <literal>OFFLINE</literal>
+            </enumEntry>
+            <enumEntry>
+              <literal>CONNECTION_FAULT</literal>
+            </enumEntry>
+          </enum>
+        </dataType>
+        <unit>NONE</unit>
+        <legibleDescription>
+          <textElement>Overall status of the portfolio manager: ONLINE = fully functional, OFFLINE = not functional, CONNECTION_FAULT = some sites not working, reduced flexibility</textElement>
+          <language>en</language>
+        </legibleDescription>
+        <legibleDescription>
+          <textElement>Gesamtstatus des Portfolio-Managers: ONLINE = voll funktionsfähig, OFFLINE = nicht funktionsfähig, CONNECTION_FAULT = einzelne Standorte ausgefallen, reduzierte Flexibilität</textElement>
+          <language>de</language>
+        </legibleDescription>
+      </dataPoint>
+    </dataPointListElement>
+    <dataPointListElement>
+      <dataPoint>
+        <dataPointName>DataTimestamp</dataPointName>
+        <dataDirection>R</dataDirection>
+        <presenceLevel>M</presenceLevel>
+        <dataType>
+          <dateTime />
+        </dataType>
+        <unit>NONE</unit>
+        <legibleDescription>
+          <textElement>UTC timestamp for which the aggregated values of this group apply</textElement>
+          <language>en</language>
+        </legibleDescription>
+        <legibleDescription>
+          <textElement>UTC-Zeitstempel, für den die aggregierten Werte dieser Gruppe gelten</textElement>
+          <language>de</language>
+        </legibleDescription>
+      </dataPoint>
+    </dataPointListElement>
+    <dataPointListElement>
+      <dataPoint>
+        <dataPointName>ActivePowerMeasuredPortfolio</dataPointName>
+        <dataDirection>R</dataDirection>
+        <presenceLevel>M</presenceLevel>
+        <dataType>
+          <float64 />
+        </dataType>
+        <unit>KILOWATTS</unit>
+        <legibleDescription>
+          <textElement>Measured active power of the portfolio, sum at the grid connection points of all sites (positive for consumption, negative for feed-in)</textElement>
+          <language>en</language>
+        </legibleDescription>
+        <legibleDescription>
+          <textElement>Gemessene Wirkleistung des Portfolios, Summe an den Netzanschlusspunkten aller Standorte (positiv bei Bezug, negativ bei Einspeisung)</textElement>
+          <language>de</language>
+        </legibleDescription>
+      </dataPoint>
+    </dataPointListElement>
+    <dataPointListElement>
+      <dataPoint>
+        <dataPointName>ActivePowerMeasuredPV</dataPointName>
+        <dataDirection>R</dataDirection>
+        <presenceLevel>R</presenceLevel>
+        <dataType>
+          <float64 />
+        </dataType>
+        <unit>KILOWATTS</unit>
+        <legibleDescription>
+          <textElement>Measured PV production of all sites as a magnitude (zero or positive)</textElement>
+          <language>en</language>
+        </legibleDescription>
+        <legibleDescription>
+          <textElement>Gemessene PV-Produktion aller Standorte als Betrag (null oder positiv)</textElement>
+          <language>de</language>
+        </legibleDescription>
+      </dataPoint>
+    </dataPointListElement>
+    <dataPointListElement>
+      <dataPoint>
+        <dataPointName>BatteryStateOfCharge</dataPointName>
+        <dataDirection>R</dataDirection>
+        <presenceLevel>R</presenceLevel>
+        <dataType>
+          <float64 />
+        </dataType>
+        <unit>PERCENT</unit>
+        <legibleDescription>
+          <textElement>Capacity weighted average state of charge of all batteries in the portfolio (0 to 100 percent)</textElement>
+          <language>en</language>
+        </legibleDescription>
+        <legibleDescription>
+          <textElement>Kapazitätsgewichteter mittlerer Ladezustand aller Batterien im Portfolio (0 bis 100 Prozent)</textElement>
+          <language>de</language>
+        </legibleDescription>
+      </dataPoint>
+    </dataPointListElement>
+    <dataPointListElement>
+      <dataPoint>
+        <dataPointName>AvailableFlexibilityPositive</dataPointName>
+        <dataDirection>R</dataDirection>
+        <presenceLevel>M</presenceLevel>
+        <dataType>
+          <float64 />
+        </dataType>
+        <unit>KILOWATTS</unit>
+        <legibleDescription>
+          <textElement>Amount by which the portfolio can currently increase its power (consume more or feed in less), as a magnitude</textElement>
+          <language>en</language>
+        </legibleDescription>
+        <legibleDescription>
+          <textElement>Betrag, um den das Portfolio seine Leistung aktuell erhöhen kann (mehr beziehen oder weniger einspeisen)</textElement>
+          <language>de</language>
+        </legibleDescription>
+      </dataPoint>
+    </dataPointListElement>
+    <dataPointListElement>
+      <dataPoint>
+        <dataPointName>AvailableFlexibilityNegative</dataPointName>
+        <dataDirection>R</dataDirection>
+        <presenceLevel>M</presenceLevel>
+        <dataType>
+          <float64 />
+        </dataType>
+        <unit>KILOWATTS</unit>
+        <legibleDescription>
+          <textElement>Amount by which the portfolio can currently decrease its power (consume less or feed in more), as a magnitude</textElement>
+          <language>en</language>
+        </legibleDescription>
+        <legibleDescription>
+          <textElement>Betrag, um den das Portfolio seine Leistung aktuell senken kann (weniger beziehen oder mehr einspeisen)</textElement>
+          <language>de</language>
+        </legibleDescription>
+      </dataPoint>
+    </dataPointListElement>
+    <dataPointListElement>
+      <dataPoint>
+        <dataPointName>AvailableCapacityPositive</dataPointName>
+        <dataDirection>R</dataDirection>
+        <presenceLevel>R</presenceLevel>
+        <dataType>
+          <float64 />
+        </dataType>
+        <unit>KILOWATT_HOURS</unit>
+        <legibleDescription>
+          <textElement>Energy that the portfolio can currently absorb in addition, for example by charging batteries, as a magnitude</textElement>
+          <language>en</language>
+        </legibleDescription>
+        <legibleDescription>
+          <textElement>Energie, die das Portfolio aktuell zusätzlich aufnehmen kann, zum Beispiel durch Laden von Batterien, als Betrag</textElement>
+          <language>de</language>
+        </legibleDescription>
+      </dataPoint>
+    </dataPointListElement>
+    <dataPointListElement>
+      <dataPoint>
+        <dataPointName>AvailableCapacityNegative</dataPointName>
+        <dataDirection>R</dataDirection>
+        <presenceLevel>R</presenceLevel>
+        <dataType>
+          <float64 />
+        </dataType>
+        <unit>KILOWATT_HOURS</unit>
+        <legibleDescription>
+          <textElement>Energy that the portfolio can currently release or avoid, for example by discharging batteries, as a magnitude</textElement>
+          <language>en</language>
+        </legibleDescription>
+        <legibleDescription>
+          <textElement>Energie, die das Portfolio aktuell abgeben oder vermeiden kann, zum Beispiel durch Entladen von Batterien, als Betrag</textElement>
+          <language>de</language>
+        </legibleDescription>
+      </dataPoint>
+    </dataPointListElement>
+    <dataPointListElement>
+      <dataPoint>
+        <dataPointName>RestrictionInEffect</dataPointName>
+        <dataDirection>R</dataDirection>
+        <presenceLevel>R</presenceLevel>
+        <dataType>
+          <boolean />
+        </dataType>
+        <unit>NONE</unit>
+        <legibleDescription>
+          <textElement>Indicates whether a restriction command is active (true = active, also in schedule slots without restriction, false = no active command, RestrictionSource is then NONE)</textElement>
+          <language>en</language>
+        </legibleDescription>
+        <legibleDescription>
+          <textElement>Gibt an, ob ein Begrenzungsbefehl aktiv ist (true = aktiv, auch in Fahrplan-Slots ohne Begrenzung, false = kein aktiver Befehl, RestrictionSource ist dann NONE)</textElement>
+          <language>de</language>
+        </legibleDescription>
+      </dataPoint>
+    </dataPointListElement>
+    <dataPointListElement>
+      <dataPoint>
+        <dataPointName>RestrictionSource</dataPointName>
+        <dataDirection>R</dataDirection>
+        <presenceLevel>R</presenceLevel>
+        <dataType>
+          <enum>
+            <enumEntry>
+              <literal>IMMEDIATE</literal>
+            </enumEntry>
+            <enumEntry>
+              <literal>SCHEDULE_ABSOLUTE</literal>
+            </enumEntry>
+            <enumEntry>
+              <literal>SCHEDULE_DELTA</literal>
+            </enumEntry>
+            <enumEntry>
+              <literal>NONE</literal>
+            </enumEntry>
+          </enum>
+        </dataType>
+        <unit>NONE</unit>
+        <legibleDescription>
+          <textElement>Mode of the active command, mirrored as acknowledgement, NONE if no command is active</textElement>
+          <language>en</language>
+        </legibleDescription>
+        <legibleDescription>
+          <textElement>Modus des aktiven Befehls, als Quittung gespiegelt, NONE wenn kein Befehl aktiv ist</textElement>
+          <language>de</language>
+        </legibleDescription>
+      </dataPoint>
+    </dataPointListElement>
+    <dataPointListElement>
+      <dataPoint>
+        <dataPointName>ActivePowerMinEffective</dataPointName>
+        <dataDirection>R</dataDirection>
+        <presenceLevel>R</presenceLevel>
+        <dataType>
+          <float64 />
+        </dataType>
+        <unit>KILOWATTS</unit>
+        <legibleDescription>
+          <textElement>Lower limit of the active power currently in effect (positive for consumption, negative for feed-in), only meaningful if a limit applies in the current slot</textElement>
+          <language>en</language>
+        </legibleDescription>
+        <legibleDescription>
+          <textElement>Aktuell wirksamer unterer Grenzwert der Wirkleistung (positiv bei Bezug, negativ bei Einspeisung), nur gültig, wenn im aktuellen Slot eine Grenze wirkt</textElement>
+          <language>de</language>
+        </legibleDescription>
+      </dataPoint>
+    </dataPointListElement>
+    <dataPointListElement>
+      <dataPoint>
+        <dataPointName>ActivePowerMaxEffective</dataPointName>
+        <dataDirection>R</dataDirection>
+        <presenceLevel>R</presenceLevel>
+        <dataType>
+          <float64 />
+        </dataType>
+        <unit>KILOWATTS</unit>
+        <legibleDescription>
+          <textElement>Upper limit of the active power currently in effect (positive for consumption, negative for feed-in), only meaningful if a limit applies in the current slot</textElement>
+          <language>en</language>
+        </legibleDescription>
+        <legibleDescription>
+          <textElement>Aktuell wirksamer oberer Grenzwert der Wirkleistung (positiv bei Bezug, negativ bei Einspeisung), nur gültig, wenn im aktuellen Slot eine Grenze wirkt</textElement>
+          <language>de</language>
+        </legibleDescription>
+      </dataPoint>
+    </dataPointListElement>
+    <!-- Restriction command -->
+    <dataPointListElement>
+      <dataPoint>
+        <dataPointName>RestrictionActive</dataPointName>
+        <dataDirection>W</dataDirection>
+        <presenceLevel>M</presenceLevel>
+        <dataType>
+          <boolean />
+        </dataType>
+        <unit>NONE</unit>
+        <legibleDescription>
+          <textElement>Main switch. True applies the command, false clears every schedule and every IMMEDIATE command so that no restriction applies</textElement>
+          <language>en</language>
+        </legibleDescription>
+        <legibleDescription>
+          <textElement>Hauptschalter. True wendet den Befehl an, false löscht jeden Fahrplan und jeden IMMEDIATE-Befehl, danach gilt keine Begrenzung</textElement>
+          <language>de</language>
+        </legibleDescription>
+      </dataPoint>
+    </dataPointListElement>
+    <dataPointListElement>
+      <dataPoint>
+        <dataPointName>RestrictionMode</dataPointName>
+        <dataDirection>W</dataDirection>
+        <presenceLevel>M</presenceLevel>
+        <dataType>
+          <enum>
+            <enumEntry>
+              <literal>IMMEDIATE</literal>
+            </enumEntry>
+            <enumEntry>
+              <literal>SCHEDULE_ABSOLUTE</literal>
+            </enumEntry>
+            <enumEntry>
+              <literal>SCHEDULE_DELTA</literal>
+            </enumEntry>
+          </enum>
+        </dataType>
+        <unit>NONE</unit>
+        <legibleDescription>
+          <textElement>Restriction mode: IMMEDIATE, SCHEDULE_ABSOLUTE or SCHEDULE_DELTA, see profile description</textElement>
+          <language>en</language>
+        </legibleDescription>
+        <legibleDescription>
+          <textElement>Begrenzungsmodus: IMMEDIATE, SCHEDULE_ABSOLUTE oder SCHEDULE_DELTA, siehe Profilbeschreibung</textElement>
+          <language>de</language>
+        </legibleDescription>
+      </dataPoint>
+    </dataPointListElement>
+    <dataPointListElement>
+      <dataPoint>
+        <dataPointName>ActivePowerMin</dataPointName>
+        <dataDirection>W</dataDirection>
+        <presenceLevel>M</presenceLevel>
+        <dataType>
+          <float64 />
+        </dataType>
+        <unit>KILOWATTS</unit>
+        <legibleDescription>
+          <textElement>Limit for the minimum active power of the portfolio for IMMEDIATE (positive for consumption, negative for feed-in). ActivePowerMin is less than or equal to ActivePowerMax</textElement>
+          <language>en</language>
+        </legibleDescription>
+        <legibleDescription>
+          <textElement>Grenzwert für die minimale Wirkleistung des Portfolios bei IMMEDIATE (positiv bei Bezug, negativ bei Einspeisung). ActivePowerMin ist kleiner oder gleich ActivePowerMax</textElement>
+          <language>de</language>
+        </legibleDescription>
+      </dataPoint>
+    </dataPointListElement>
+    <dataPointListElement>
+      <dataPoint>
+        <dataPointName>ActivePowerMax</dataPointName>
+        <dataDirection>W</dataDirection>
+        <presenceLevel>M</presenceLevel>
+        <dataType>
+          <float64 />
+        </dataType>
+        <unit>KILOWATTS</unit>
+        <legibleDescription>
+          <textElement>Limit for the maximum active power of the portfolio for IMMEDIATE (positive for consumption, negative for feed-in). A band from 0 to 0 blocks consumption and feed-in</textElement>
+          <language>en</language>
+        </legibleDescription>
+        <legibleDescription>
+          <textElement>Grenzwert für die maximale Wirkleistung des Portfolios bei IMMEDIATE (positiv bei Bezug, negativ bei Einspeisung). Ein Band von 0 bis 0 blockiert Bezug und Einspeisung</textElement>
+          <language>de</language>
+        </legibleDescription>
+      </dataPoint>
+    </dataPointListElement>
+    <dataPointListElement>
+      <dataPoint>
+        <dataPointName>RestrictionDuration</dataPointName>
+        <dataDirection>W</dataDirection>
+        <presenceLevel>M</presenceLevel>
+        <dataType>
+          <int32 />
+        </dataType>
+        <unit>MINUTES</unit>
+        <legibleDescription>
+          <textElement>Duration for which an IMMEDIATE command stays in effect, counted from its receipt</textElement>
+          <language>en</language>
+        </legibleDescription>
+        <legibleDescription>
+          <textElement>Dauer, während der ein IMMEDIATE-Befehl ab Empfang wirkt</textElement>
+          <language>de</language>
+        </legibleDescription>
+      </dataPoint>
+    </dataPointListElement>
+    <dataPointListElement>
+      <dataPoint>
+        <dataPointName>ScheduleStartTimestamp</dataPointName>
+        <dataDirection>W</dataDirection>
+        <presenceLevel>M</presenceLevel>
+        <dataType>
+          <dateTime />
+        </dataType>
+        <unit>NONE</unit>
+        <legibleDescription>
+          <textElement>UTC start of the first slot of the schedule (slot 0)</textElement>
+          <language>en</language>
+        </legibleDescription>
+        <legibleDescription>
+          <textElement>UTC-Beginn des ersten Slots des Fahrplans (Slot 0)</textElement>
+          <language>de</language>
+        </legibleDescription>
+      </dataPoint>
+    </dataPointListElement>
+    <dataPointListElement>
+      <dataPoint>
+        <dataPointName>ScheduleResolution</dataPointName>
+        <dataDirection>W</dataDirection>
+        <presenceLevel>M</presenceLevel>
+        <dataType>
+          <int32 />
+        </dataType>
+        <unit>MINUTES</unit>
+        <legibleDescription>
+          <textElement>Duration of each slot of the schedule</textElement>
+          <language>en</language>
+        </legibleDescription>
+        <legibleDescription>
+          <textElement>Dauer jedes Slots des Fahrplans</textElement>
+          <language>de</language>
+        </legibleDescription>
+      </dataPoint>
+    </dataPointListElement>
+    <dataPointListElement>
+      <dataPoint>
+        <dataPointName>ScheduleRestrictionActive</dataPointName>
+        <dataDirection>W</dataDirection>
+        <presenceLevel>M</presenceLevel>
+        <dataType>
+          <boolean />
+        </dataType>
+        <unit>NONE</unit>
+        <arrayLength>-1</arrayLength>
+        <legibleDescription>
+          <textElement>Restriction per slot. True applies ScheduleActivePowerMin and ScheduleActivePowerMax, false means no restriction in this slot</textElement>
+          <language>en</language>
+        </legibleDescription>
+        <legibleDescription>
+          <textElement>Begrenzung pro Slot. True wendet ScheduleActivePowerMin und ScheduleActivePowerMax an, false bedeutet keine Begrenzung in diesem Slot</textElement>
+          <language>de</language>
+        </legibleDescription>
+      </dataPoint>
+    </dataPointListElement>
+    <dataPointListElement>
+      <dataPoint>
+        <dataPointName>ScheduleActivePowerMin</dataPointName>
+        <dataDirection>W</dataDirection>
+        <presenceLevel>M</presenceLevel>
+        <dataType>
+          <float64 />
+        </dataType>
+        <unit>KILOWATTS</unit>
+        <arrayLength>-1</arrayLength>
+        <legibleDescription>
+          <textElement>Limit for the minimum active power per slot, absolute for SCHEDULE_ABSOLUTE, offset from ForecastBaseline for SCHEDULE_DELTA. Must be less than or equal to ScheduleActivePowerMax.</textElement>
+          <language>en</language>
+        </legibleDescription>
+        <legibleDescription>
+          <textElement>Grenzwert für die minimale Wirkleistung pro Slot, absolut bei SCHEDULE_ABSOLUTE, Abweichung von ForecastBaseline bei SCHEDULE_DELTA. Muss kleiner oder gleich ScheduleActivePowerMax sein.</textElement>
+          <language>de</language>
+        </legibleDescription>
+      </dataPoint>
+    </dataPointListElement>
+    <dataPointListElement>
+      <dataPoint>
+        <dataPointName>ScheduleActivePowerMax</dataPointName>
+        <dataDirection>W</dataDirection>
+        <presenceLevel>M</presenceLevel>
+        <dataType>
+          <float64 />
+        </dataType>
+        <unit>KILOWATTS</unit>
+        <arrayLength>-1</arrayLength>
+        <legibleDescription>
+          <textElement>Limit for the maximum active power per slot, absolute for SCHEDULE_ABSOLUTE, offset from ForecastBaseline for SCHEDULE_DELTA. ScheduleActivePowerMin must be less than or equal to ScheduleActivePowerMax.</textElement>
+          <language>en</language>
+        </legibleDescription>
+        <legibleDescription>
+          <textElement>Grenzwert für die maximale Wirkleistung pro Slot, absolut bei SCHEDULE_ABSOLUTE, Abweichung von ForecastBaseline bei SCHEDULE_DELTA. ScheduleActivePowerMin muss kleiner oder gleich ScheduleActivePowerMax sein.</textElement>
+          <language>de</language>
+        </legibleDescription>
+      </dataPoint>
+    </dataPointListElement>
+    <!-- Forecast -->
+    <dataPointListElement>
+      <dataPoint>
+        <dataPointName>ForecastTimestamp</dataPointName>
+        <dataDirection>R</dataDirection>
+        <presenceLevel>R</presenceLevel>
+        <dataType>
+          <dateTime />
+        </dataType>
+        <unit>NONE</unit>
+        <legibleDescription>
+          <textElement>UTC timestamp at which the forecast was generated</textElement>
+          <language>en</language>
+        </legibleDescription>
+        <legibleDescription>
+          <textElement>UTC-Zeitstempel, zu dem die Prognose erstellt wurde</textElement>
+          <language>de</language>
+        </legibleDescription>
+      </dataPoint>
+    </dataPointListElement>
+    <dataPointListElement>
+      <dataPoint>
+        <dataPointName>ForecastStartTimestamp</dataPointName>
+        <dataDirection>R</dataDirection>
+        <presenceLevel>R</presenceLevel>
+        <dataType>
+          <dateTime />
+        </dataType>
+        <unit>NONE</unit>
+        <legibleDescription>
+          <textElement>UTC start of the first slot of the forecast (slot 0)</textElement>
+          <language>en</language>
+        </legibleDescription>
+        <legibleDescription>
+          <textElement>UTC-Beginn des ersten Slots der Prognose (Slot 0)</textElement>
+          <language>de</language>
+        </legibleDescription>
+      </dataPoint>
+    </dataPointListElement>
+    <dataPointListElement>
+      <dataPoint>
+        <dataPointName>ForecastHorizon</dataPointName>
+        <dataDirection>R</dataDirection>
+        <presenceLevel>R</presenceLevel>
+        <dataType>
+          <int32 />
+        </dataType>
+        <unit>MINUTES</unit>
+        <legibleDescription>
+          <textElement>Time span covered by the forecast</textElement>
+          <language>en</language>
+        </legibleDescription>
+        <legibleDescription>
+          <textElement>Zeitraum, den die Prognose abdeckt</textElement>
+          <language>de</language>
+        </legibleDescription>
+      </dataPoint>
+    </dataPointListElement>
+    <dataPointListElement>
+      <dataPoint>
+        <dataPointName>ForecastResolution</dataPointName>
+        <dataDirection>R</dataDirection>
+        <presenceLevel>R</presenceLevel>
+        <dataType>
+          <int32 />
+        </dataType>
+        <unit>MINUTES</unit>
+        <legibleDescription>
+          <textElement>Duration of each slot of the forecast</textElement>
+          <language>en</language>
+        </legibleDescription>
+        <legibleDescription>
+          <textElement>Dauer jedes Slots der Prognose</textElement>
+          <language>de</language>
+        </legibleDescription>
+      </dataPoint>
+    </dataPointListElement>
+    <dataPointListElement>
+      <dataPoint>
+        <dataPointName>ForecastFlexibilityPositive</dataPointName>
+        <dataDirection>R</dataDirection>
+        <presenceLevel>R</presenceLevel>
+        <dataType>
+          <float64 />
+        </dataType>
+        <unit>KILOWATTS</unit>
+        <arrayLength>-1</arrayLength>
+        <legibleDescription>
+          <textElement>Forecast of the positive flexibility per slot, as a magnitude</textElement>
+          <language>en</language>
+        </legibleDescription>
+        <legibleDescription>
+          <textElement>Prognose der positiven Flexibilität pro Slot, als Betrag</textElement>
+          <language>de</language>
+        </legibleDescription>
+      </dataPoint>
+    </dataPointListElement>
+    <dataPointListElement>
+      <dataPoint>
+        <dataPointName>ForecastFlexibilityNegative</dataPointName>
+        <dataDirection>R</dataDirection>
+        <presenceLevel>R</presenceLevel>
+        <dataType>
+          <float64 />
+        </dataType>
+        <unit>KILOWATTS</unit>
+        <arrayLength>-1</arrayLength>
+        <legibleDescription>
+          <textElement>Forecast of the negative flexibility per slot, as a magnitude</textElement>
+          <language>en</language>
+        </legibleDescription>
+        <legibleDescription>
+          <textElement>Prognose der negativen Flexibilität pro Slot, als Betrag</textElement>
+          <language>de</language>
+        </legibleDescription>
+      </dataPoint>
+    </dataPointListElement>
+    <dataPointListElement>
+      <dataPoint>
+        <dataPointName>ForecastFlexibilityPositiveEnergy</dataPointName>
+        <dataDirection>R</dataDirection>
+        <presenceLevel>O</presenceLevel>
+        <dataType>
+          <float64 />
+        </dataType>
+        <unit>KILOWATT_HOURS</unit>
+        <arrayLength>-1</arrayLength>
+        <legibleDescription>
+          <textElement>Energy that could be absorbed in addition within each slot if the positive flexibility were activated, as a magnitude</textElement>
+          <language>en</language>
+        </legibleDescription>
+        <legibleDescription>
+          <textElement>Energie, die in jedem Slot zusätzlich aufgenommen werden könnte, wenn die positive Flexibilität abgerufen würde, als Betrag</textElement>
+          <language>de</language>
+        </legibleDescription>
+      </dataPoint>
+    </dataPointListElement>
+    <dataPointListElement>
+      <dataPoint>
+        <dataPointName>ForecastFlexibilityNegativeEnergy</dataPointName>
+        <dataDirection>R</dataDirection>
+        <presenceLevel>O</presenceLevel>
+        <dataType>
+          <float64 />
+        </dataType>
+        <unit>KILOWATT_HOURS</unit>
+        <arrayLength>-1</arrayLength>
+        <legibleDescription>
+          <textElement>Energy that could be released or avoided within each slot if the negative flexibility were activated, as a magnitude</textElement>
+          <language>en</language>
+        </legibleDescription>
+        <legibleDescription>
+          <textElement>Energie, die in jedem Slot abgegeben oder vermieden werden könnte, wenn die negative Flexibilität abgerufen würde, als Betrag</textElement>
+          <language>de</language>
+        </legibleDescription>
+      </dataPoint>
+    </dataPointListElement>
+    <dataPointListElement>
+      <dataPoint>
+        <dataPointName>ForecastBaseline</dataPointName>
+        <dataDirection>R</dataDirection>
+        <presenceLevel>R</presenceLevel>
+        <dataType>
+          <float64 />
+        </dataType>
+        <unit>KILOWATTS</unit>
+        <arrayLength>-1</arrayLength>
+        <legibleDescription>
+          <textElement>Forecast of ActivePowerMeasuredPortfolio per slot without restriction (positive for consumption, negative for feed-in), baseline for SCHEDULE_DELTA</textElement>
+          <language>en</language>
+        </legibleDescription>
+        <legibleDescription>
+          <textElement>Prognose von ActivePowerMeasuredPortfolio pro Slot ohne Begrenzung (positiv bei Bezug, negativ bei Einspeisung), Basislinie für SCHEDULE_DELTA</textElement>
+          <language>de</language>
+        </legibleDescription>
+      </dataPoint>
+    </dataPointListElement>
+    <dataPointListElement>
+      <dataPoint>
+        <dataPointName>ForecastBaselineQuantile</dataPointName>
+        <dataDirection>R</dataDirection>
+        <presenceLevel>R</presenceLevel>
+        <dataType>
+          <float64 />
+        </dataType>
+        <unit>NONE</unit>
+        <legibleDescription>
+          <textElement>Quantile level of ForecastBaseline (0 to 1): the real ActivePowerMeasuredPortfolio without restriction is at or below ForecastBaseline with this probability. Example: 0.7 means ForecastBaseline is the q70 forecast</textElement>
+          <language>en</language>
+        </legibleDescription>
+        <legibleDescription>
+          <textElement>Quantil von ForecastBaseline (0 bis 1): Die tatsächliche ActivePowerMeasuredPortfolio ohne Begrenzung liegt mit dieser Wahrscheinlichkeit auf oder unter ForecastBaseline. Beispiel: 0.7 bedeutet, ForecastBaseline ist die q70-Prognose</textElement>
+          <language>de</language>
+        </legibleDescription>
+      </dataPoint>
+    </dataPointListElement>
+  </dataPointList>
+</FunctionalProfileFrame>
