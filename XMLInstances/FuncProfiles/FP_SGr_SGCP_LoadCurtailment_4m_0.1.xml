@@ -17,6 +17,12 @@
       <author>SGr/kar</author>
       <comment>Workshop 2: Fallback values mandatory, energy datapoints removed, text on communication failure clarified</comment>
     </changeLog>
+    <changeLog>
+      <version>0.1.2</version>
+      <date>2026-12-09</date>
+      <author>SGr/kar</author>
+      <comment>Wording and consistency corrections after review</comment>
+    </changeLog>
   </releaseNotes>
   <functionalProfile>
     <functionalProfileIdentification>
@@ -27,7 +33,7 @@
       <versionNumber>
         <primaryVersionNumber>0</primaryVersionNumber>
         <secondaryVersionNumber>1</secondaryVersionNumber>
-        <subReleaseVersionNumber>1</subReleaseVersionNumber>
+        <subReleaseVersionNumber>2</subReleaseVersionNumber>
       </versionNumber>
     </functionalProfileIdentification>
     <legibleDescription>
@@ -41,9 +47,9 @@
 
           <p>The limitation can be given as an absolute value in kilowatts (ActivePowerMaxLoad) or as a percentage (ActivePowerMaxPercentLoad) of the maximum permissible power at the grid connection point (ConnectionPowerLimit). Both are mandatory (M) and form an alternative requirement group. At least one must be supported.</p>
 
-          <p>Measured values carry a location suffix (GridConnectionPoint or FlexLoad), as they are captured at different locations. Setpoints carry no suffix, as they always act on the grid connection point.</p>
+          <p>Power measurements carry a location suffix (GridConnectionPoint or FlexLoad), as they are captured at different locations. Setpoints carry no suffix, as they always act on the grid connection point.</p>
 
-          <p>On communication failure, the fallback limitation applies. The fallback data points (ActivePowerMaxLoadFallback, ActivePowerMaxPercentLoadFallback) are mandatory (M) and let the flexibility manager define the value that then applies, and thus a safe system state. As with the limitation, the fallback matching the supported variant must be provided. After an auxiliary power failure, the limitation and fallback values are restored from non-volatile memory. The Health data point (mandatory) reports operational readiness. The periodically updated HeartbeatTimestamp can additionally confirm reachability.</p>
+          <p>On communication failure, the fallback limitation applies. The fallback data points (ActivePowerMaxLoadFallback, ActivePowerMaxPercentLoadFallback) are mandatory (M). The flexibility manager sets them in advance, and the controlled system applies them on its own when communication fails. As with the limitation, the fallback matching the supported variant must be provided. After an auxiliary power failure, the limitation and fallback values are restored from non-volatile memory. The Health data point (mandatory) reports operational readiness. The periodically updated HeartbeatTimestamp can additionally confirm reachability.</p>
 
           <p>Further data points are recommended and depend on the use case, for example the reactive power setpoints (ReactivePowerSetpoint, PowerFactorSetpoint). In particular, the voltage measurement should be provided, as this quantity can be important for control by the superordinate system. In a product declaration, read/write data points may map to the same logical endpoint or be split into separate setpoint and actual values. If a voltage measurement is implemented, one of the following variants shall be used:</p>
           <ul>
@@ -66,9 +72,9 @@
 
           <p>Die Begrenzung kann entweder als absoluter Wert in Kilowatt (ActivePowerMaxLoad) oder als Prozentwert (ActivePowerMaxPercentLoad) der maximal zulässigen Leistung am Netzanschlusspunkt (ConnectionPowerLimit) erfolgen. Beide sind Mandatory (M) und bilden eine alternative Anforderungsgruppe. Mindestens einer muss unterstützt werden.</p>
 
-          <p>Messwerte tragen einen Ortssuffix (GridConnectionPoint oder FlexLoad), da sie an unterschiedlichen Orten erfasst werden. Sollwerte tragen keinen Suffix, da sie immer auf den Netzanschlusspunkt wirken.</p>
+          <p>Leistungsmesswerte tragen einen Ortssuffix (GridConnectionPoint oder FlexLoad), da sie an unterschiedlichen Orten erfasst werden. Sollwerte tragen keinen Suffix, da sie immer auf den Netzanschlusspunkt wirken.</p>
 
-          <p>Bei einem Kommunikationsausfall gilt der Fallback-Wert. Die Fallback-Datenpunkte (ActivePowerMaxLoadFallback, ActivePowerMaxPercentLoadFallback) sind Mandatory (M) und legen den dann geltenden Wert und damit einen sicheren Systemzustand fest. Wie bei der Begrenzung muss der Fallback zur unterstützten Variante vorhanden sein. Nach einem Hilfsspannungsausfall werden die Begrenzungs- und Fallback-Werte aus einem nichtflüchtigen Speicher wiederhergestellt. Der Datenpunkt Health (Pflicht) zeigt die Betriebsbereitschaft an. Der zyklisch aktualisierte HeartbeatTimestamp kann zusätzlich die Erreichbarkeit bestätigen.</p>
+          <p>Bei einem Kommunikationsausfall gilt der Fallback-Wert. Die Fallback-Datenpunkte (ActivePowerMaxLoadFallback, ActivePowerMaxPercentLoadFallback) sind Mandatory (M). Der Flexibilitätsmanager setzt sie im Voraus, bei einem Ausfall wendet das gesteuerte System sie selbständig an. Wie bei der Begrenzung muss der Fallback zur unterstützten Variante vorhanden sein. Nach einem Hilfsspannungsausfall werden die Begrenzungs- und Fallback-Werte aus einem nichtflüchtigen Speicher wiederhergestellt. Der Datenpunkt Health (Pflicht) zeigt die Betriebsbereitschaft an. Der zyklisch aktualisierte HeartbeatTimestamp kann zusätzlich die Erreichbarkeit bestätigen.</p>
 
           <p>Weitere Datenpunkte sind empfohlen und hängen vom Anwendungsfall ab, zum Beispiel die Blindleistungs-Sollwerte (ReactivePowerSetpoint, PowerFactorSetpoint). Insbesondere die Spannungsmessung sollte vorgesehen werden, da diese Messgrösse für die Regelung durch das übergeordnete System wichtig sein kann. In einer Produktdeklaration können Lese-/Schreib-Datenpunkte auf denselben logischen Endpunkt abgebildet oder in getrennte Soll- und Istwerte aufgeteilt werden. Falls eine Spannungsmessung implementiert wird, ist eine der folgenden Varianten umzusetzen:</p>
           <ul>
@@ -150,11 +156,11 @@
         </dataType>
         <unit>PERCENT</unit>
         <legibleDescription>
-          <textElement>Fallback limit for the maximum active power drawn, as a percentage of the maximum permissible power at the grid connection point, if the controlling system is unreachable</textElement>
+          <textElement>Fallback limit for the maximum active power drawn, as a percentage of the maximum permissible power at the grid connection point (ConnectionPowerLimit) [0%...100%], if the controlling system is unreachable</textElement>
           <language>en</language>
         </legibleDescription>
         <legibleDescription>
-          <textElement>Rückfall-Grenzwert für die maximale bezogene Wirkleistung als Prozentwert der maximal zulässigen Leistung am Netzanschlusspunkt, wenn das steuernde System nicht erreicht werden kann</textElement>
+          <textElement>Rückfall-Grenzwert für die maximale bezogene Wirkleistung als Prozentwert der maximal zulässigen Leistung am Netzanschlusspunkt (ConnectionPowerLimit) [0%...100%], wenn das steuernde System nicht erreicht werden kann</textElement>
           <language>de</language>
         </legibleDescription>
       </dataPoint>
@@ -170,11 +176,11 @@
         </dataType>
         <unit>KILOWATTS</unit>
         <legibleDescription>
-          <textElement>Maximum permissible (contractual) load active power at the grid connection point (reference value for ActivePowerMaxPercentLoad)</textElement>
+          <textElement>Maximum permissible (contractual) load active power at the grid connection point. Reference value for ActivePowerMaxPercentLoad and basis for setting absolute limits</textElement>
           <language>en</language>
         </legibleDescription>
         <legibleDescription>
-          <textElement>Maximal zulässige (vertragliche) bezogene Wirkleistung am Netzanschlusspunkt (Referenzwert für ActivePowerMaxPercentLoad)</textElement>
+          <textElement>Maximal zulässige (vertragliche) bezogene Wirkleistung am Netzanschlusspunkt. Referenzwert für ActivePowerMaxPercentLoad und Grundlage für absolute Grenzwerte</textElement>
           <language>de</language>
         </legibleDescription>
       </dataPoint>
@@ -399,7 +405,7 @@
         </dataType>
         <unit>NONE</unit>
         <legibleDescription>
-          <textElement>Setpoint for the power factor cos&#966; [-0.9...0.9] at the grid connection point, &gt;0 inductive, &lt;0: capacitive. Alternative to ReactivePowerSetpoint</textElement>
+          <textElement>Setpoint for the power factor cos&#966; [-0.9...0.9] at the grid connection point, &gt;0: inductive, &lt;0: capacitive. Alternative to ReactivePowerSetpoint</textElement>
           <language>en</language>
         </legibleDescription>
         <legibleDescription>
