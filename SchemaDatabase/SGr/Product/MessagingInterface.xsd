@@ -1,19 +1,25 @@
 <?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<!-- Copyright (c) 2023, SmartGridready, Switzerland. All rights reserved. Source
-https://github.com/SmartgridReady/SGrSpecifications  -->
+<!-- Copyright (c) 2023 - 2026, SmartGridready, Switzerland. All rights reserved. Source https://github.com/SmartGridready/SGrSpecifications -->
 <schema xmlns="http://www.w3.org/2001/XMLSchema" xmlns:sgr="http://www.smartgridready.com/ns/V0/"
-        elementFormDefault="qualified"
-        targetNamespace="http://www.smartgridready.com/ns/V0/" version="0.2.2">
+        attributeFormDefault="unqualified" elementFormDefault="qualified"
+        targetNamespace="http://www.smartgridready.com/ns/V0/" version="0.2.3">
 
   <include schemaLocation="../Generic/DataPoint.xsd" />
   <include schemaLocation="../Generic/FunctionalProfile.xsd" />
   <include schemaLocation="MessagingTypes.xsd" />
 
   <complexType name="MessagingDataPoint">
+    <annotation>
+      <documentation>Data point of a messaging interface, with its messaging configuration.</documentation>
+    </annotation>
     <complexContent>
       <extension base="sgr:DataPointBase">
         <sequence>
-          <element name="messagingDataPointConfiguration" type="sgr:MessagingDataPointConfiguration" />
+          <element name="messagingDataPointConfiguration" type="sgr:MessagingDataPointConfiguration">
+            <annotation>
+              <documentation>Messages to read, write or receive the data point value.</documentation>
+            </annotation>
+          </element>
         </sequence>
       </extension>
     </complexContent>
@@ -23,14 +29,25 @@ https://github.com/SmartgridReady/SGrSpecifications  -->
       <documentation>List of data points</documentation>
     </annotation>
     <sequence>
-      <element name="dataPointListElement" type="sgr:MessagingDataPoint" maxOccurs="unbounded" />
+      <element name="dataPointListElement" type="sgr:MessagingDataPoint" maxOccurs="unbounded">
+        <annotation>
+          <documentation>Data point of the functional profile, with its messaging configuration.</documentation>
+        </annotation>
+      </element>
     </sequence>
   </complexType>
   <complexType name="MessagingFunctionalProfile">
+    <annotation>
+      <documentation>Functional profile of a messaging interface, with its data points.</documentation>
+    </annotation>
     <complexContent>
       <extension base="sgr:FunctionalProfileBase">
         <sequence>
-          <element name="dataPointList" type="sgr:MessageDataPointList" />
+          <element name="dataPointList" type="sgr:MessageDataPointList">
+            <annotation>
+              <documentation>Data points of the functional profile.</documentation>
+            </annotation>
+          </element>
         </sequence>
       </extension>
     </complexContent>
@@ -41,18 +58,28 @@ https://github.com/SmartgridReady/SGrSpecifications  -->
     </annotation>
     <sequence>
       <element name="functionalProfileListElement" type="sgr:MessagingFunctionalProfile"
-               maxOccurs="unbounded" />
+               maxOccurs="unbounded">
+        <annotation>
+          <documentation>Functional profile supported by the messaging interface, with its data points.</documentation>
+        </annotation>
+      </element>
     </sequence>
   </complexType>
   <complexType name="MessagingInterface">
     <annotation>
-      <documentation>Container for a modbus device</documentation>
+      <documentation>Container for a messaging device</documentation>
     </annotation>
     <sequence>
-      <sequence>
-        <element name="messagingInterfaceDescription" type="sgr:MessagingInterfaceDescription" />
-        <element name="functionalProfileList" type="sgr:MessagingFunctionalProfileList" />
-      </sequence>
+      <element name="messagingInterfaceDescription" type="sgr:MessagingInterfaceDescription">
+        <annotation>
+          <documentation>Communication settings of the messaging interface, such as platform, message brokers and authentication.</documentation>
+        </annotation>
+      </element>
+      <element name="functionalProfileList" type="sgr:MessagingFunctionalProfileList">
+        <annotation>
+          <documentation>Functional profiles supported by the messaging interface.</documentation>
+        </annotation>
+      </element>
     </sequence>
   </complexType>
 </schema>

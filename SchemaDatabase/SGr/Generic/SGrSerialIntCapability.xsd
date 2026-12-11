@@ -1,75 +1,209 @@
 <?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<!-- Copyright (c) 2023, SmartGridready, Switzerland. All rights reserved. Source
-https://github.com/SmartgridReady/SGrSpecifications  -->
+<!-- Copyright (c) 2023 - 2026, SmartGridready, Switzerland. All rights reserved. Source https://github.com/SmartGridready/SGrSpecifications -->
 <schema xmlns="http://www.w3.org/2001/XMLSchema" xmlns:sgr="http://www.smartgridready.com/ns/V0/"
   attributeFormDefault="unqualified" elementFormDefault="qualified"
-  targetNamespace="http://www.smartgridready.com/ns/V0/" version="0.2.2">
+  targetNamespace="http://www.smartgridready.com/ns/V0/" version="0.2.3">
 
   <simpleType name="BaudRate">
+    <annotation>
+      <documentation>Baud rate of a serial interface.</documentation>
+    </annotation>
     <restriction base="string">
-      <enumeration value="300" />
-      <enumeration value="600" />
-      <enumeration value="1200" />
-      <enumeration value="2400" />
-      <enumeration value="4800" />
-      <enumeration value="5600" />
-      <enumeration value="9600" />
-      <enumeration value="14400" />
-      <enumeration value="19200" />
-      <enumeration value="38400" />
-      <enumeration value="57600" />
-      <enumeration value="115200" />
-      <enumeration value="128000" />
-      <enumeration value="230400" />
-      <enumeration value="256000" />
+      <enumeration value="300">
+        <annotation>
+          <documentation>300 baud.</documentation>
+        </annotation>
+      </enumeration>
+      <enumeration value="600">
+        <annotation>
+          <documentation>600 baud.</documentation>
+        </annotation>
+      </enumeration>
+      <enumeration value="1200">
+        <annotation>
+          <documentation>1200 baud.</documentation>
+        </annotation>
+      </enumeration>
+      <enumeration value="2400">
+        <annotation>
+          <documentation>2400 baud.</documentation>
+        </annotation>
+      </enumeration>
+      <enumeration value="4800">
+        <annotation>
+          <documentation>4800 baud.</documentation>
+        </annotation>
+      </enumeration>
+      <enumeration value="5600">
+        <annotation>
+          <documentation>5600 baud.</documentation>
+        </annotation>
+      </enumeration>
+      <enumeration value="9600">
+        <annotation>
+          <documentation>9600 baud.</documentation>
+        </annotation>
+      </enumeration>
+      <enumeration value="14400">
+        <annotation>
+          <documentation>14400 baud.</documentation>
+        </annotation>
+      </enumeration>
+      <enumeration value="19200">
+        <annotation>
+          <documentation>19200 baud.</documentation>
+        </annotation>
+      </enumeration>
+      <enumeration value="38400">
+        <annotation>
+          <documentation>38400 baud.</documentation>
+        </annotation>
+      </enumeration>
+      <enumeration value="57600">
+        <annotation>
+          <documentation>57600 baud.</documentation>
+        </annotation>
+      </enumeration>
+      <enumeration value="115200">
+        <annotation>
+          <documentation>115200 baud.</documentation>
+        </annotation>
+      </enumeration>
+      <enumeration value="128000">
+        <annotation>
+          <documentation>128000 baud.</documentation>
+        </annotation>
+      </enumeration>
+      <enumeration value="230400">
+        <annotation>
+          <documentation>230400 baud.</documentation>
+        </annotation>
+      </enumeration>
+      <enumeration value="256000">
+        <annotation>
+          <documentation>256000 baud.</documentation>
+        </annotation>
+      </enumeration>
     </restriction>
   </simpleType>
   <simpleType name="BaudRateParameter">
+    <annotation>
+      <documentation>Baud rate of a serial interface, or a {{placeholder}}.</documentation>
+    </annotation>
     <restriction base="string">
       <pattern value="\{\{.+\}\}|300|600|1200|2400|4800|5600|9600|14400|19200|38400|57600|115200|128000|230400|256000" />
     </restriction>
   </simpleType>
   <simpleType name="ByteLength">
+    <annotation>
+      <documentation>Byte length (number of data bits) of a serial interface.</documentation>
+    </annotation>
     <restriction base="string">
-      <enumeration value="7" />
-      <enumeration value="8" />
+      <enumeration value="7">
+        <annotation>
+          <documentation>7 data bits.</documentation>
+        </annotation>
+      </enumeration>
+      <enumeration value="8">
+        <annotation>
+          <documentation>8 data bits.</documentation>
+        </annotation>
+      </enumeration>
     </restriction>
   </simpleType>
   <simpleType name="ByteLengthParameter">
+    <annotation>
+      <documentation>Byte length (number of data bits) of a serial interface, or a {{placeholder}}.</documentation>
+    </annotation>
     <restriction base="string">
       <pattern value="\{\{.+\}\}|7|8" />
     </restriction>
   </simpleType>
   <simpleType name="Parity">
+    <annotation>
+      <documentation>Parity calculation method of a serial interface.</documentation>
+    </annotation>
     <restriction base="string">
-      <enumeration value="EVEN" />
-      <enumeration value="ODD" />
-      <enumeration value="NONE" />
+      <enumeration value="EVEN">
+        <annotation>
+          <documentation>Even parity.</documentation>
+        </annotation>
+      </enumeration>
+      <enumeration value="ODD">
+        <annotation>
+          <documentation>Odd parity.</documentation>
+        </annotation>
+      </enumeration>
+      <enumeration value="NONE">
+        <annotation>
+          <documentation>No parity.</documentation>
+        </annotation>
+      </enumeration>
     </restriction>
   </simpleType>
   <simpleType name="ParityParameter">
+    <annotation>
+      <documentation>Parity calculation method of a serial interface, or a {{placeholder}}.</documentation>
+    </annotation>
     <restriction base="string">
-      <pattern value="(\{\{.+\}\})|(^\d+$)|EVEN|ODD|NONE" />
+      <pattern value="\{\{.+\}\}|EVEN|ODD|NONE" />
     </restriction>
   </simpleType>
   <simpleType name="StopBitLength">
+    <annotation>
+      <documentation>Number of stop bits of a serial interface.</documentation>
+    </annotation>
     <restriction base="string">
-      <enumeration value="1" />
-      <enumeration value="1.5" />
-      <enumeration value="2" />
+      <enumeration value="1">
+        <annotation>
+          <documentation>1 stop bit.</documentation>
+        </annotation>
+      </enumeration>
+      <enumeration value="1.5">
+        <annotation>
+          <documentation>1.5 stop bits.</documentation>
+        </annotation>
+      </enumeration>
+      <enumeration value="2">
+        <annotation>
+          <documentation>2 stop bits.</documentation>
+        </annotation>
+      </enumeration>
     </restriction>
   </simpleType>
   <simpleType name="StopBitLengthParameter">
+    <annotation>
+      <documentation>Number of stop bits of a serial interface, or a {{placeholder}}.</documentation>
+    </annotation>
     <restriction base="string">
-      <pattern value="(\{\{.+\}\})|0|1|1.5|2" />
+      <pattern value="\{\{.+\}\}|1|1\.5|2" />
     </restriction>
   </simpleType>
   <complexType name="SerialInterfaceCapability">
+    <annotation>
+      <documentation>Read-only serial interface capabilities of the device: supported baud rates, byte lengths, parity methods and stop bit numbers.</documentation>
+    </annotation>
     <sequence>
-      <element name="baudRatesSupported" type="sgr:BaudRate" maxOccurs="unbounded" />
-      <element name="byteLenSupported" type="sgr:ByteLength" maxOccurs="unbounded" />
-      <element name="paritySupported" type="sgr:Parity" maxOccurs="unbounded" />
-      <element name="stopBitLenSupported" type="sgr:StopBitLength" maxOccurs="unbounded" />
+      <element name="baudRatesSupported" type="sgr:BaudRate" maxOccurs="unbounded">
+        <annotation>
+          <documentation>Baud rate supported by the device serial interface, one element per supported value.</documentation>
+        </annotation>
+      </element>
+      <element name="byteLenSupported" type="sgr:ByteLength" maxOccurs="unbounded">
+        <annotation>
+          <documentation>Byte length (number of data bits, 7 or 8) supported by the device serial interface, one element per supported value.</documentation>
+        </annotation>
+      </element>
+      <element name="paritySupported" type="sgr:Parity" maxOccurs="unbounded">
+        <annotation>
+          <documentation>Parity method (EVEN, ODD or NONE) supported by the device serial interface, one element per supported value.</documentation>
+        </annotation>
+      </element>
+      <element name="stopBitLenSupported" type="sgr:StopBitLength" maxOccurs="unbounded">
+        <annotation>
+          <documentation>Number of stop bits (1, 1.5 or 2) supported by the device serial interface, one element per supported value.</documentation>
+        </annotation>
+      </element>
     </sequence>
   </complexType>
 </schema>

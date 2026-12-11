@@ -1,9 +1,8 @@
 <?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<!-- Copyright (c) 2023, SmartGridready, Switzerland. All rights reserved. Source
-https://github.com/SmartgridReady/SGrSpecifications  -->
+<!-- Copyright (c) 2023 - 2026, SmartGridready, Switzerland. All rights reserved. Source https://github.com/SmartGridready/SGrSpecifications -->
 <schema xmlns="http://www.w3.org/2001/XMLSchema" xmlns:sgr="http://www.smartgridready.com/ns/V0/"
   attributeFormDefault="unqualified" elementFormDefault="qualified"
-  targetNamespace="http://www.smartgridready.com/ns/V0/" version="0.2.2">
+  targetNamespace="http://www.smartgridready.com/ns/V0/" version="0.2.3">
 
   <include schemaLocation="../Generic/DataPoint.xsd" />
   <include schemaLocation="../Generic/FunctionalProfile.xsd" />
@@ -13,14 +12,25 @@ https://github.com/SmartgridReady/SGrSpecifications  -->
       <documentation>List of data points</documentation>
     </annotation>
     <sequence>
-      <element name="dataPointListElement" type="sgr:DataPointBase" maxOccurs="unbounded" />
+      <element name="dataPointListElement" type="sgr:DataPointBase" maxOccurs="unbounded">
+        <annotation>
+          <documentation>Data point; generic interface data points have no interface-specific configuration.</documentation>
+        </annotation>
+      </element>
     </sequence>
   </complexType>
   <complexType name="GenericFunctionalProfile">
+    <annotation>
+      <documentation>Functional profile of a generic interface, with its data points.</documentation>
+    </annotation>
     <complexContent>
       <extension base="sgr:FunctionalProfileBase">
         <sequence>
-          <element name="dataPointList" type="sgr:GenericDataPointList" />
+          <element name="dataPointList" type="sgr:GenericDataPointList">
+            <annotation>
+              <documentation>List of the data points of this functional profile.</documentation>
+            </annotation>
+          </element>
         </sequence>
       </extension>
     </complexContent>
@@ -30,7 +40,11 @@ https://github.com/SmartgridReady/SGrSpecifications  -->
       <documentation>List of functional profiles</documentation>
     </annotation>
     <sequence>
-      <element name="functionalProfileListElement" type="sgr:GenericFunctionalProfile" maxOccurs="unbounded" />
+      <element name="functionalProfileListElement" type="sgr:GenericFunctionalProfile" maxOccurs="unbounded">
+        <annotation>
+          <documentation>Functional profile supported by the generic interface.</documentation>
+        </annotation>
+      </element>
     </sequence>
   </complexType>
   <complexType name="GenericInterface">
@@ -38,7 +52,11 @@ https://github.com/SmartgridReady/SGrSpecifications  -->
       <documentation>Container for a device without supported transport service</documentation>
     </annotation>
     <sequence>
-      <element name="functionalProfileList" type="sgr:GenericFunctionalProfileList" />
+      <element name="functionalProfileList" type="sgr:GenericFunctionalProfileList">
+        <annotation>
+          <documentation>List of the functional profiles supported by the generic interface.</documentation>
+        </annotation>
+      </element>
     </sequence>
   </complexType>
 </schema>

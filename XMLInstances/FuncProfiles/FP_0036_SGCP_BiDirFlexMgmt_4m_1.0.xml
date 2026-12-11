@@ -41,7 +41,7 @@
           </ul>
           The interface can be used for any energy storage systems that can support electrical flexibility.
           The other data points enable optional reactive power, storage level display, charging and discharging profiles, and
-          specification of the available flexibility range (min/max kW / kVAR).
+          specification of the available flexibility range (min/max kW / kVAr).
           Power specifications are from the consumer's perspective (+ corresponds to energy consumption
           from the grid or increase in consumption).</p>
         ]]>
@@ -65,7 +65,7 @@
           </ul>
           Die Schnittstelle ist für beliebige Energiespeicher, welche elektrische Flexibilität unterstützen können,
           nutzbar. Die weiteren Datenpunkte ermöglichen optional Blindleistung, Speicherstands-Anzeige, Lade- und Entladeprofile sowie die
-          Angabe des verfügbaren Flexibilitätsbereiches (min/max kW / kVAR). Leistungsangaben sind aus Sicht Bezüger (+ entspricht Energiebezug
+          Angabe des verfügbaren Flexibilitätsbereiches (min/max kW / kVAr). Leistungsangaben sind aus Sicht Bezüger (+ entspricht Energiebezug
           aus dem Netz oder Erhöhung des Bezugs).</p>
         ]]>
       </textElement>

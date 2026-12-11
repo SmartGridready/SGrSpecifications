@@ -22,7 +22,7 @@
           Produktbeschreibung für die CTA Wärmepumpen OptiHeat Inverta TWW und Eco mit inverter-gesteuertem Verdichter
           <p>CTA Wärmepumpen mit Optiheat Inverta TWW 4esr, Eco 9e und Eco 17e und
           SmartGridready Anbindung ermöglichen einen umweltfreundlichen Betrieb mit hohem Komfort.</p>
-          Für mehr Informationen siehe <a href="https://github.com/SmartGridready/SGrSpecifications/blob/master/doc/HeatPumpAppliances.md#heat-pump-functional-profiles-in-cta-product-eid">CTA HeatPumpAppliance</a>
+          Für mehr Informationen siehe <a href="https://smartgridready.github.io/docs/content/functional-profile-categories/heatpump-control.html#heat-pump-functional-profiles-in-cta-product-eid">CTA HeatPumpAppliance</a>
         ]]>
       </textElement>
       <language>de</language>

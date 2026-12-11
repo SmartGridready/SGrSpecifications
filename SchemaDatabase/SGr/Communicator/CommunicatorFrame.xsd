@@ -1,9 +1,8 @@
 <?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<!-- Copyright (c) 2023, SmartGridready, Switzerland. All rights reserved. Source
-https://github.com/SmartgridReady/SGrSpecifications  -->
+<!-- Copyright (c) 2023 - 2026, SmartGridready, Switzerland. All rights reserved. Source https://github.com/SmartGridready/SGrSpecifications -->
 <schema xmlns="http://www.w3.org/2001/XMLSchema" xmlns:sgr="http://www.smartgridready.com/ns/V0/"
   attributeFormDefault="unqualified" elementFormDefault="qualified"
-  targetNamespace="http://www.smartgridready.com/ns/V0/" version="0.2.2">
+  targetNamespace="http://www.smartgridready.com/ns/V0/" version="0.2.3">
   
   <include schemaLocation="../Generic/FunctionalProfile.xsd" />
   <include schemaLocation="../Generic/DataPoint.xsd" />
@@ -17,7 +16,12 @@ https://github.com/SmartgridReady/SGrSpecifications  -->
     <complexContent>
       <extension base="sgr:FunctionalProfileDescription">
         <sequence>
-          <element name="dataPointListElement" type="sgr:DataPointBase" minOccurs="0" maxOccurs="unbounded" />
+          <element name="dataPointListElement" type="sgr:DataPointBase" minOccurs="0" maxOccurs="unbounded">
+            <annotation>
+              <documentation>A data point of the functional profile, with its generic description and optional generic
+                attributes.</documentation>
+            </annotation>
+          </element>
         </sequence>
       </extension>
     </complexContent>
@@ -30,7 +34,11 @@ https://github.com/SmartgridReady/SGrSpecifications  -->
       <extension base="sgr:CommunicatorBase">
         <sequence>
           <element name="functionalProfileListElement" type="sgr:CommunicatorFunctionalProfile"
-            maxOccurs="unbounded" />
+            maxOccurs="unbounded">
+            <annotation>
+              <documentation>A functional profile supported by the communicator.</documentation>
+            </annotation>
+          </element>
         </sequence>
       </extension>
     </complexContent>
